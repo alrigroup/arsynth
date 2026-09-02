@@ -1,5 +1,5 @@
 module.exports = {
-  name: 'ready',
+  name: 'clientReady',
   once: true,
   execute(client, bot) {
     bot.log.info(`Logged in as ${client.user.tag} (${client.user.id})`);
