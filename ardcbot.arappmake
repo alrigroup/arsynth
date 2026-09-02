@@ -1,0 +1,29 @@
+ALRIGROUP@APPMAKE
+{
+  "name": "ardcbot",
+  "bin": "ardcbot.arapp",
+  "version": "1.0.0",
+  "runtime": "node",
+  "entry": "src/index.js",
+  "platforms": {
+    "windows": {"entry": "src/index.js"},
+    "linux": {"entry": "src/index.js"},
+    "linux-x64": {"entry": "src/index.js"},
+    "linux-arm64": {"entry": "src/index.js"}
+  },
+  "build": {
+    "staging": "$ARCORE/.staging/$APP_NAME",
+    "steps": [
+      {
+        "name": "npm",
+        "cmd": "npm install --production --ignore-scripts"
+      }
+    ]
+  },
+  "files": [
+    "src/",
+    "config/",
+    "plugins/",
+    "package.json"
+  ]
+}

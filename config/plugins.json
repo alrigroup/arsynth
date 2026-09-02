@@ -1,0 +1,4 @@
+{
+  "enabled": ["ticket", "welcome"],
+  "disabled": []
+}

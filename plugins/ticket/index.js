@@ -1,0 +1,182 @@
+const { EmbedBuilder, ActionRowBuilder, ButtonBuilder, ButtonStyle, ChannelType, PermissionFlagsBits } = require('discord.js');
+
+let api;
+
+module.exports = {
+  async onLoad(pluginApi) {
+    api = pluginApi;
+    api.log('info', 'Ticket plugin loaded');
+
+    api.registerCommand('ticket', handleTicket, {
+      description: 'Open a support ticket',
+      usage: '.ticket [reason]'
+    });
+
+    api.registerCommand('close', handleClose, {
+      description: 'Close the current ticket',
+      usage: '.close [reason]',
+      permissions: ['MANAGE_CHANNELS']
+    });
+
+    api.registerCommand('ticketsetup', handleSetup, {
+      description: 'Set up the ticket panel',
+      usage: '.ticketsetup #channel',
+      permissions: ['MANAGE_GUILD']
+    });
+
+    api.registerEvent('interactionCreate', handleInteraction);
+  },
+
+  async onUnload() {
+    api.log('info', 'Ticket plugin unloaded');
+  }
+};
+
+async function handleTicket(message, args, bot) {
+  const guild = message.guild;
+  const config = api.getGuildData(guild.id, 'config') || {};
+  const categoryId = config.category_id;
+
+  const userTickets = api.getGuildData(guild.id, `user_${message.author.id}`) || 0;
+  const maxTickets = config.max_tickets || 5;
+
+  if (userTickets >= maxTickets) {
+    return message.reply(`You already have ${userTickets} open tickets (max: ${maxTickets})`);
+  }
+
+  const channel = await guild.channels.create({
+    name: `ticket-${message.author.username}`,
+    type: ChannelType.GuildText,
+    parent: categoryId || null,
+    permissionOverwrites: [
+      { id: guild.id, deny: [PermissionFlagsBits.ViewChannel] },
+      { id: message.author.id, allow: [PermissionFlagsBits.ViewChannel, PermissionFlagsBits.SendMessages] },
+      ...(config.staff_role ? [{ id: config.staff_role, allow: [PermissionFlagsBits.ViewChannel, PermissionFlagsBits.SendMessages] }] : [])
+    ]
+  });
+
+  api.setGuildData(guild.id, `user_${message.author.id}`, userTickets + 1);
+  api.setGuildData(guild.id, `ticket_${channel.id}`, {
+    user_id: message.author.id,
+    opened_at: Date.now(),
+    reason: args.join(' ') || 'No reason provided'
+  });
+
+  const embed = new EmbedBuilder()
+    .setTitle('Ticket Opened')
+    .setDescription(`Hello ${message.author}! A staff member will be with you shortly.\n\n**Reason:** ${args.join(' ') || 'No reason provided'}`)
+    .setColor(0xffaa00)
+    .setTimestamp();
+
+  const row = new ActionRowBuilder().addComponents(
+    new ButtonBuilder()
+      .setCustomId('ticket_close')
+      .setLabel('Close Ticket')
+      .setStyle(ButtonStyle.Danger)
+  );
+
+  channel.send({ embeds: [embed], components: [row] });
+  message.reply(`Ticket opened: ${channel}`);
+}
+
+async function handleClose(message, args, bot) {
+  const guild = message.guild;
+  const config = api.getGuildData(guild.id, 'config') || {};
+  const logChannel = config.log_channel ? guild.channels.cache.get(config.log_channel) : null;
+
+  const ticketData = api.getGuildData(guild.id, `ticket_${message.channel.id}`);
+  if (!ticketData) return message.reply('This is not a ticket channel.');
+
+  const embed = new EmbedBuilder()
+    .setTitle('Ticket Closed')
+    .setDescription(`Closed by ${message.author}\n**Reason:** ${args.join(' ') || 'No reason'}`)
+    .setColor(0xff0000)
+    .setTimestamp();
+
+  if (logChannel) {
+    logChannel.send({ embeds: [embed] });
+  }
+
+  const userId = ticketData.user_id;
+  const userTickets = api.getGuildData(guild.id, `user_${userId}`) || 0;
+  api.setGuildData(guild.id, `user_${userId}`, Math.max(0, userTickets - 1));
+  api.deleteGuildData(guild.id, `ticket_${message.channel.id}`);
+
+  message.channel.send('Closing in 5 seconds...').then(() => {
+    setTimeout(() => message.channel.delete().catch(() => {}), 5000);
+  });
+}
+
+async function handleSetup(message, args, bot) {
+  const channel = message.mentions.channels.first();
+  if (!channel) return message.reply('Usage: `.ticketsetup #channel`');
+
+  const embed = new EmbedBuilder()
+    .setTitle('Support Tickets')
+    .setDescription('Click the button below to open a support ticket.')
+    .setColor(0x00aaff)
+    .setTimestamp();
+
+  const row = new ActionRowBuilder().addComponents(
+    new ButtonBuilder()
+      .setCustomId('ticket_create')
+      .setLabel('Open Ticket')
+      .setStyle(ButtonStyle.Primary)
+  );
+
+  await channel.send({ embeds: [embed], components: [row] });
+
+  const config = api.getGuildData(message.guild.id, 'config') || {};
+  config.ticket_panel = channel.id;
+  api.setGuildData(message.guild.id, 'config', config);
+
+  message.reply(`Ticket panel sent to ${channel}`);
+}
+
+async function handleInteraction(interaction, bot) {
+  if (!interaction.isButton()) return;
+
+  if (interaction.customId === 'ticket_create') {
+    const guild = interaction.guild;
+    const config = api.getGuildData(guild.id, 'config') || {};
+
+    const userTickets = api.getGuildData(guild.id, `user_${interaction.user.id}`) || 0;
+    if (userTickets >= (config.max_tickets || 5)) {
+      return interaction.reply({ content: 'You have too many open tickets.', ephemeral: true });
+    }
+
+    const channel = await guild.channels.create({
+      name: `ticket-${interaction.user.username}`,
+      type: ChannelType.GuildText,
+      parent: config.category_id || null,
+      permissionOverwrites: [
+        { id: guild.id, deny: [PermissionFlagsBits.ViewChannel] },
+        { id: interaction.user.id, allow: [PermissionFlagsBits.ViewChannel, PermissionFlagsBits.SendMessages] }
+      ]
+    });
+
+    api.setGuildData(guild.id, `user_${interaction.user.id}`, userTickets + 1);
+    api.setGuildData(guild.id, `ticket_${channel.id}`, {
+      user_id: interaction.user.id,
+      opened_at: Date.now(),
+      reason: 'Created via button'
+    });
+
+    interaction.reply({ content: `Ticket created: ${channel}`, ephemeral: true });
+
+    const embed = new EmbedBuilder()
+      .setTitle('Ticket Opened')
+      .setDescription(`Hello ${interaction.user}! A staff member will assist you.`)
+      .setColor(0xffaa00);
+
+    const row = new ActionRowBuilder().addComponents(
+      new ButtonBuilder().setCustomId('ticket_close').setLabel('Close').setStyle(ButtonStyle.Danger)
+    );
+
+    channel.send({ embeds: [embed], components: [row] });
+  }
+
+  if (interaction.customId === 'ticket_close') {
+    await handleClose(interaction, [], bot);
+  }
+}
