@@ -1,6 +1,6 @@
 {
   "bot": {
-    "token": "YOUR_DISCORD_TOKEN_HERE",
+    "token": "",
     "prefix": ".",
     "status": "online",
     "status_text": "ALRIOS | .help",
