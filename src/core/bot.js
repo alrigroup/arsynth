@@ -52,9 +52,9 @@ class Bot {
     await this.eventLoader.loadAll();
     await this.pluginLoader.loadAll();
 
-    const token = this.config.get('bot.token');
+    const token = this.config.get('bot.token') || process.env.DISCORD_TOKEN;
     if (!token) {
-      this.log.error('No bot token configured! Set bot.token in config/config.json');
+      this.log.error('No bot token! Set DISCORD_TOKEN in .env or bot.token in config/config.json');
       process.exit(1);
     }
 
