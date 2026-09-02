@@ -15,15 +15,24 @@ ALRIGROUP@APPMAKE
     "staging": "$ARCORE/.staging/$APP_NAME",
     "steps": [
       {
+        "name": "copy",
+        "cmd": "cp -r src/ $STAGING/src/ && cp -r config/ $STAGING/config/ && cp -r plugins/ $STAGING/plugins/ && cp .env* $STAGING/ 2>/dev/null; true"
+      },
+      {
         "name": "npm",
-        "cmd": "npm install --production --ignore-scripts"
+        "cmd": "cd $STAGING && npm install --production --ignore-scripts"
       }
     ]
   },
   "files": [
-    "src/",
+    "src/index.js",
+    "src/core/",
+    "src/commands/",
+    "src/events/",
+    "src/plugins/",
     "config/",
     "plugins/",
-    "package.json"
+    "package.json",
+    "node_modules/"
   ]
 }
