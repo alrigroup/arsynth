@@ -40,7 +40,7 @@ module.exports = {
   name: PLUGIN_NAME,
   version: '1.0.0',
 
-  async load(api) {
+  async onLoad(api) {
     const config = api.config;
     const webhookChannelId = config.get('plugins.github-relay.webhook_channel_id', '1544561624722047046');
     const categoryId = config.get('plugins.github-relay.category_id', '1501322337528844358');
@@ -139,7 +139,7 @@ module.exports = {
     api.log.info('info', 'Plugin loaded');
   },
 
-  async unload(api) {
+  async onUnload(api) {
     api.log.info('info', 'Plugin unloaded');
   }
 };

@@ -17,5 +17,10 @@
   "plugins": {
     "dir": "./plugins",
     "auto_load": true
+  },
+  "logging": {
+    "discord_channel_id": "1544573268831244308",
+    "discord_min_level": "info",
+    "batch_ms": 1500
   }
 }
