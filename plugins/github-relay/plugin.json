@@ -1,0 +1,16 @@
+{
+  "name": "github-relay",
+  "version": "1.0.0",
+  "description": "Relays GitHub webhook messages to per-repo channels",
+  "author": "ALRI Group",
+  "runtime": "js",
+  "entry": "index.js",
+  "permissions": ["MANAGE_CHANNELS", "SEND_MESSAGES", "MANAGE_MESSAGES", "EMBED_LINKS"],
+  "commands": ["ghset"],
+  "config": {
+    "webhook_channel_id": "1544561624722047046",
+    "category_id": "1501322337528844358",
+    "org": "alrigroup",
+    "channel_prefix": "\ud83d\udcc1\u30fbgithub"
+  }
+}
