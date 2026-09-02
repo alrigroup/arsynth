@@ -2,51 +2,32 @@ const { ChannelType } = require('discord.js');
 
 const PLUGIN_NAME = 'github-relay';
 
-function parseGitHubMessage(content) {
-  const lines = content.split('\n').map(l => l.trim()).filter(Boolean);
+function parseEmbed(message) {
+  const embed = message.embeds[0];
+  if (!embed) return null;
 
-  let repo = null;
-  let branch = null;
-  let author = null;
-  let commitLines = [];
+  const title = embed.title || '';
+  const titleMatch = title.match(/\[([^\]]+):([^\]]+)\]/);
+  if (!titleMatch) return null;
 
-  for (const line of lines) {
-    const repoMatch = line.match(/\[([^\]]+):([^\]]+)\]/);
-    if (repoMatch) {
-      repo = repoMatch[1];
-      branch = repoMatch[2];
-      continue;
-    }
+  const repo = titleMatch[1];
+  const branch = titleMatch[2];
 
-    const commitMatch = line.match(/^([0-9a-f]{7,40})\s+(.+?)\s*-\s*(.+)$/);
+  const commits = [];
+  const descLines = (embed.description || '').split('\n');
+  for (const line of descLines) {
+    const commitMatch = line.match(/\[`([0-9a-f]{7,40})`\]\(([^)]+)\)\s*(.+)/);
     if (commitMatch) {
-      commitLines.push({
-        hash: commitMatch[1],
-        message: commitMatch[2],
-        author: commitMatch[3]
-      });
-      continue;
-    }
-
-    if (line.match(/^GitHub/i) || line === 'APP') continue;
-    if (line.match(/^\d{2}\/\d{2}\/\d{4}/)) continue;
-    if (line.match(/^\d+ new commits?$/i)) continue;
-
-    const timeMatch = line.match(/^—\s*\d{2}\/\d{2}\/\d{4}/);
-    if (timeMatch) continue;
-
-    if (!repo && !author && !line.match(/^[\d\s\-:,\/]+$/) && line.length > 2) {
-      author = line;
+      const parts = commitMatch[3].split(' - ');
+      const msg = parts.slice(0, -1).join(' - ').trim();
+      const author = parts[parts.length - 1]?.trim() || '';
+      commits.push({ hash: commitMatch[1], url: commitMatch[2], message: msg, author });
     }
   }
 
-  if (!repo || !branch) return null;
+  const author = embed.author?.name || (commits[0]?.author) || 'unknown';
 
-  if (commitLines.length > 0 && !author) {
-    author = commitLines[0].author;
-  }
-
-  return { repo, branch, author: author || 'unknown', commits: commitLines };
+  return { repo, branch, author, commits, url: embed.url };
 }
 
 function buildChannelName(org, repo, branch) {
@@ -72,9 +53,9 @@ module.exports = {
         if (message.channel.id !== webhookChannelId) return;
         if (message.author?.bot && !message.webhookId) return;
 
-        const parsed = parseGitHubMessage(message.content);
+        const parsed = parseEmbed(message);
         if (!parsed) {
-          api.log.warn('warn', 'Could not parse message');
+          api.log.warn('warn', `Could not parse embed title: "${message.embeds[0]?.title}"`);
           return;
         }
 
