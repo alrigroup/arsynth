@@ -28,7 +28,7 @@ function parseGitHubMessage(content) {
       continue;
     }
 
-    if (line.match(/^GitHub/i)) continue;
+    if (line.match(/^GitHub/i) || line === 'APP') continue;
     if (line.match(/^\d{2}\/\d{2}\/\d{4}/)) continue;
     if (line.match(/^\d+ new commits?$/i)) continue;
 
@@ -69,8 +69,8 @@ module.exports = {
 
     api.registerEvent('messageCreate', async (message) => {
       try {
-        if (message.author?.bot) return;
         if (message.channel.id !== webhookChannelId) return;
+        if (message.author?.bot && !message.webhookId) return;
 
         const parsed = parseGitHubMessage(message.content);
         if (!parsed) {
