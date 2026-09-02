@@ -60,6 +60,18 @@ class Bot {
 
     await this.client.login(token);
     this._running = true;
+
+    const logCfg = this.config.get('logging', {});
+    if (logCfg.discord_channel_id) {
+      this.log.setDiscordSink(
+        this.client,
+        logCfg.discord_channel_id,
+        logCfg.discord_min_level || 'info',
+        logCfg.batch_ms || 1500
+      );
+      this.log.info(`Discord log channel enabled: ${logCfg.discord_channel_id}`);
+    }
+
     this.log.info('ARDCBOT is online');
   }
 

@@ -16,6 +16,60 @@ class Logger {
     this.prefix = opts.prefix || 'ARDCBOT';
     this.logDir = opts.logDir || path.join(process.cwd(), 'logs');
     this._stream = null;
+    this._discordClient = null;
+    this._discordChannelId = null;
+    this._discordMinLevel = 1;
+    this._dcQueue = [];
+    this._dcFlushTimer = null;
+    this._dcBatchMs = 1500;
+    this._dcFailed = 0;
+  }
+
+  setDiscordSink(client, channelId, minLevel = 'info', batchMs = 1500) {
+    this._discordClient = client;
+    this._discordChannelId = channelId;
+    this._discordMinLevel = LEVELS[minLevel] ?? 1;
+    this._dcBatchMs = batchMs;
+  }
+
+  _dcPush(lvl, line) {
+    if (!this._discordClient || !this._discordChannelId) return;
+    if (LEVELS[lvl] < this._discordMinLevel) return;
+    this._dcQueue.push(`\`\`\`ansi\n\x1b[${lvl === 'error' ? 31 : lvl === 'warn' ? 33 : 36}m${line}\n\`\`\``);
+    if (this._dcQueue.length >= 8) { this._dcFlush(); return; }
+    if (!this._dcFlushTimer) {
+      this._dcFlushTimer = setTimeout(() => { this._dcFlush(); }, this._dcBatchMs);
+    }
+  }
+
+  async _dcFlush() {
+    if (this._dcFlushTimer) { clearTimeout(this._dcFlushTimer); this._dcFlushTimer = null; }
+    if (!this._dcQueue.length) return;
+    const batch = this._dcQueue.splice(0, this._dcQueue.length).join('\n');
+    if (batch.length > 1900) {
+      const chunks = [];
+      let cur = '';
+      for (const block of batch.split('\n')) {
+        if ((cur + '\n' + block).length > 1900) { chunks.push(cur); cur = block; }
+        else cur = cur ? cur + '\n' + block : block;
+      }
+      if (cur) chunks.push(cur);
+      for (const c of chunks) {
+        try { await this._discordClient.channels.cache.get(this._discordChannelId)?.send(c); this._dcFailed = 0; }
+        catch (_) { this._dcFailed++; if (this._dcFailed >= 3) { this._dcQueue = []; return; } }
+      }
+      return;
+    }
+    try {
+      await this._discordClient.channels.cache.get(this._discordChannelId)?.send(batch);
+      this._dcFailed = 0;
+    } catch (_) {
+      this._dcFailed++;
+      if (this._dcFailed >= 3) { this._dcQueue = []; return; }
+      if (this._dcQueue.length < 8 && this._dcBatchMs) {
+        setTimeout(() => this._dcFlush(), 2000);
+      }
+    }
   }
 
   _ts() {
@@ -33,6 +87,7 @@ class Logger {
     const line = this._fmt(lvl, msg, extra);
     console.log(line);
     this._toFile(lvl, msg, extra);
+    this._dcPush(lvl, line.replace(/\x1b\[[0-9;]*m/g, ''));
   }
 
   _toFile(lvl, msg, extra) {
