@@ -36,7 +36,7 @@ class Bot {
     this.config.load();
 
     this.db = new DB(this.config, this.log);
-    this.db.init();
+    await this.db.init();
 
     const intents = (this.config.get('bot.intents') || [])
       .map(i => INTENT_MAP[i])

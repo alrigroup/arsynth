@@ -1,4 +1,4 @@
-const Database = require('better-sqlite3');
+const initSqlJs = require('sql.js');
 const path = require('path');
 const fs = require('fs');
 
@@ -6,75 +6,118 @@ class DB {
   constructor(config, logger) {
     this.log = logger.child('database');
     this.config = config;
-    this.sqlite = null;
+    this.db = null;
+    this.dbPath = null;
   }
 
-  init() {
-    const dbPath = this.config.get('database.path', './data/ardcbot.db');
-    const dir = path.dirname(dbPath);
+  async init() {
+    this.dbPath = this.config.get('database.path', './data/ardcbot.db');
+    const dir = path.dirname(this.dbPath);
     if (!fs.existsSync(dir)) fs.mkdirSync(dir, { recursive: true });
 
-    this.sqlite = new Database(dbPath);
-    this.sqlite.pragma('journal_mode = WAL');
-    this.sqlite.pragma('foreign_keys = ON');
+    const SQL = await initSqlJs();
+
+    if (fs.existsSync(this.dbPath)) {
+      const buffer = fs.readFileSync(this.dbPath);
+      this.db = new SQL.Database(buffer);
+    } else {
+      this.db = new SQL.Database();
+    }
+
+    this.db.run('PRAGMA foreign_keys = ON');
     this._migrate();
-    this.log.info('Database initialized', { path: dbPath });
+    this.log.info('Database initialized', { path: this.dbPath });
     return this;
   }
 
   _migrate() {
-    this.sqlite.exec(`
+    this.db.run(`
       CREATE TABLE IF NOT EXISTS guild_config (
         guild_id TEXT PRIMARY KEY,
-        config JSON NOT NULL DEFAULT '{}',
+        config TEXT NOT NULL DEFAULT '{}',
         created_at DATETIME DEFAULT CURRENT_TIMESTAMP,
         updated_at DATETIME DEFAULT CURRENT_TIMESTAMP
-      );
+      )
+    `);
+    this.db.run(`
       CREATE TABLE IF NOT EXISTS plugin_data (
         plugin TEXT NOT NULL,
         guild_id TEXT NOT NULL,
         key TEXT NOT NULL,
-        value JSON,
+        value TEXT,
         PRIMARY KEY (plugin, guild_id, key)
-      );
+      )
     `);
+    this._save();
+  }
+
+  _save() {
+    if (this.db && this.dbPath) {
+      const data = this.db.export();
+      const buffer = Buffer.from(data);
+      fs.writeFileSync(this.dbPath, buffer);
+    }
+  }
+
+  _query(sql, params = []) {
+    const stmt = this.db.prepare(sql);
+    stmt.bind(params);
+    const results = [];
+    while (stmt.step()) {
+      results.push(stmt.getAsObject());
+    }
+    stmt.free();
+    return results;
+  }
+
+  _run(sql, params = []) {
+    this.db.run(sql, params);
+    this._save();
   }
 
   getGuildConfig(guildId) {
-    const row = this.sqlite.prepare('SELECT config FROM guild_config WHERE guild_id = ?').get(guildId);
-    return row ? JSON.parse(row.config) : {};
+    const rows = this._query('SELECT config FROM guild_config WHERE guild_id = ?', [guildId]);
+    return rows.length ? JSON.parse(rows[0].config) : {};
   }
 
   setGuildConfig(guildId, config) {
-    this.sqlite.prepare(`
-      INSERT INTO guild_config (guild_id, config, updated_at) VALUES (?, ?, CURRENT_TIMESTAMP)
-      ON CONFLICT(guild_id) DO UPDATE SET config = ?, updated_at = CURRENT_TIMESTAMP
-    `).run(guildId, JSON.stringify(config), JSON.stringify(config));
+    const json = JSON.stringify(config);
+    this._run(
+      'INSERT OR REPLACE INTO guild_config (guild_id, config, updated_at) VALUES (?, ?, CURRENT_TIMESTAMP)',
+      [guildId, json]
+    );
   }
 
   getPluginData(plugin, guildId, key) {
-    const row = this.sqlite.prepare(
-      'SELECT value FROM plugin_data WHERE plugin = ? AND guild_id = ? AND key = ?'
-    ).get(plugin, guildId, key);
-    return row ? JSON.parse(row.value) : null;
+    const rows = this._query(
+      'SELECT value FROM plugin_data WHERE plugin = ? AND guild_id = ? AND key = ?',
+      [plugin, guildId, key]
+    );
+    return rows.length ? JSON.parse(rows[0].value) : null;
   }
 
   setPluginData(plugin, guildId, key, value) {
-    this.sqlite.prepare(`
-      INSERT INTO plugin_data (plugin, guild_id, key, value) VALUES (?, ?, ?, ?)
-      ON CONFLICT(plugin, guild_id, key) DO UPDATE SET value = ?
-    `).run(plugin, guildId, key, JSON.stringify(value), JSON.stringify(value));
+    const json = JSON.stringify(value);
+    this._run(
+      'INSERT OR REPLACE INTO plugin_data (plugin, guild_id, key, value) VALUES (?, ?, ?, ?)',
+      [plugin, guildId, key, json]
+    );
   }
 
   deletePluginData(plugin, guildId, key) {
-    this.sqlite.prepare('DELETE FROM plugin_data WHERE plugin = ? AND guild_id = ? AND key = ?')
-      .run(plugin, guildId, key);
+    this._run(
+      'DELETE FROM plugin_data WHERE plugin = ? AND guild_id = ? AND key = ?',
+      [plugin, guildId, key]
+    );
   }
 
-  raw() { return this.sqlite; }
+  raw() { return this.db; }
 
   close() {
-    if (this.sqlite) this.sqlite.close();
+    if (this.db) {
+      this._save();
+      this.db.close();
+    }
   }
 }
 
