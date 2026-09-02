@@ -39,6 +39,7 @@ ALRIGROUP@APPMAKE
     "plugins/ticket/index.js",
     "plugins/welcome/plugin.json",
     "plugins/welcome/index.js",
-    "package.json"
+    "package.json",
+    ".env"
   ]
 }
