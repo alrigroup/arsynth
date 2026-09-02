@@ -1,0 +1,21 @@
+{
+  "bot": {
+    "token": "YOUR_DISCORD_TOKEN_HERE",
+    "prefix": ".",
+    "status": "online",
+    "status_text": "ALRIOS | .help",
+    "intents": ["Guilds", "GuildMessages", "GuildMembers", "MessageContent"]
+  },
+  "database": {
+    "type": "sqlite",
+    "path": "./data/ardcbot.db"
+  },
+  "permissions": {
+    "owner_ids": [],
+    "admin_role": null
+  },
+  "plugins": {
+    "dir": "./plugins",
+    "auto_load": true
+  }
+}
