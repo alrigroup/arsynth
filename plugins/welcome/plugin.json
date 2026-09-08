@@ -1,12 +1,19 @@
 {
   "name": "welcome",
-  "version": "1.0.0",
+  "version": "0.2.0",
   "description": "Welcome messages and auto-role for new members",
   "author": "ALRI Group",
   "runtime": "js",
   "entry": "index.js",
-  "permissions": ["SEND_MESSAGES", "MANAGE_ROLES"],
-  "commands": ["welcome", "setwelcome", "setrole"],
+  "permissions": [
+    "SEND_MESSAGES",
+    "MANAGE_ROLES"
+  ],
+  "commands": [
+    "welcome",
+    "setwelcome",
+    "setrole"
+  ],
   "config": {
     "welcome_channel": null,
     "welcome_message": "Welcome to **{server}**, {user}! You are member #{count}.",
