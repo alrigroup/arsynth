@@ -1,6 +1,6 @@
 {
   "name": "ardcbot",
-  "version": "0.2.0",
+  "version": "0.2.01",
   "description": "ALRI Discord Bot - Modular bot with plugin system for ALRIOS ecosystem",
   "main": "src/index.js",
   "scripts": {

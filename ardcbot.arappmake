@@ -2,14 +2,22 @@ ALRIGROUP@APPMAKE
 {
   "name": "ardcbot",
   "bin": "ardcbot.arapp",
-  "version": "0.2.0",
+  "version": "0.2.01",
   "runtime": "node",
   "entry": "src/index.js",
   "platforms": {
-    "windows": {"entry": "src/index.js"},
-    "linux": {"entry": "src/index.js"},
-    "linux-x64": {"entry": "src/index.js"},
-    "linux-arm64": {"entry": "src/index.js"}
+    "windows": {
+      "entry": "src/index.js"
+    },
+    "linux": {
+      "entry": "src/index.js"
+    },
+    "linux-x64": {
+      "entry": "src/index.js"
+    },
+    "linux-arm64": {
+      "entry": "src/index.js"
+    }
   },
   "build": {
     "staging": "$ARCORE/.staging/$APP_NAME",
@@ -43,5 +51,12 @@ ALRIGROUP@APPMAKE
     "plugins/github-relay/index.js",
     "package.json",
     ".env"
+  ],
+  "description": "Bot de Integracao Discord e Automacao da Comunidade",
+  "commands": [
+    "status",
+    "plugins",
+    "reload",
+    "ping"
   ]
 }
