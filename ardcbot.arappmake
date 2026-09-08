@@ -21,9 +21,27 @@ ALRIGROUP@APPMAKE
     ]
   },
   "files": [
-    "src/",
-    "config/",
-    "plugins/",
-    "package.json"
+    "src/index.js",
+    "src/core/bot.js",
+    "src/core/config.js",
+    "src/core/database.js",
+    "src/core/logger.js",
+    "src/commands/loader.js",
+    "src/commands/ping.js",
+    "src/commands/help.js",
+    "src/events/loader.js",
+    "src/events/ready.js",
+    "src/events/messageCreate.js",
+    "src/plugins/loader.js",
+    "config/config.json",
+    "config/plugins.json",
+    "plugins/ticket/plugin.json",
+    "plugins/ticket/index.js",
+    "plugins/welcome/plugin.json",
+    "plugins/welcome/index.js",
+    "plugins/github-relay/plugin.json",
+    "plugins/github-relay/index.js",
+    "package.json",
+    ".env"
   ]
 }

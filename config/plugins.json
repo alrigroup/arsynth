@@ -1,4 +1,4 @@
 {
-  "enabled": ["ticket", "welcome"],
+  "enabled": ["ticket", "welcome", "github-relay"],
   "disabled": []
 }
