@@ -1,12 +1,20 @@
 {
   "name": "ticket",
-  "version": "1.0.0",
+  "version": "0.2.0",
   "description": "Ticket support system with categories and panels",
   "author": "ALRI Group",
   "runtime": "js",
   "entry": "index.js",
-  "permissions": ["MANAGE_CHANNELS", "SEND_MESSAGES", "EMBED_LINKS"],
-  "commands": ["ticket", "close", "ticketsetup"],
+  "permissions": [
+    "MANAGE_CHANNELS",
+    "SEND_MESSAGES",
+    "EMBED_LINKS"
+  ],
+  "commands": [
+    "ticket",
+    "close",
+    "ticketsetup"
+  ],
   "config": {
     "category_id": null,
     "log_channel": null,
