@@ -1,6 +1,16 @@
-# ARDCBOT — ALRI Discord Bot
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="https://cdn.alrigroup.com/ALRIDEV-SF-W.png">
+    <source media="(prefers-color-scheme: light)" srcset="https://cdn.alrigroup.com/ALRIDEV-SF-B.png">
+    <img alt="ALRI Development Logo" src="https://cdn.alrigroup.com/ALRIDEV-SF-W.png" width="280">
+  </picture>
+</p>
 
-**ARDCBOT** is the sovereign, modular Discord automation and integration engine designed for the **ALRIOS** operating ecosystem and the **ALRI Group** corporate community. Built with enterprise-grade modularity, event-driven scalability, and an isolated hot-reloadable plugin architecture, ARDCBOT serves as the communications backbone connecting Discord guilds, webhooks, internal security vaults, and external developer pipelines.
+<h1 align="center">ARDCBOT — ALRI Discord Bot</h1>
+
+<p align="center">
+  <em>The Sovereign Modular Automation & Integration Engine for Discord</em>
+</p>
 
 ---
 
@@ -43,7 +53,7 @@ ARDCBOT was architected from the ground up by ALRI Development to replace brittl
 ### 1. Clone and Install Dependencies
 
 ```bash
-cd /home/alexsar/Documents/ALRIGROUP/code-space/src-arapps/ardcbot
+cd ardcbot
 npm install --production --ignore-scripts
 ```
 
@@ -342,11 +352,11 @@ After=network.target
 [Service]
 Type=simple
 User=alrios
-WorkingDirectory=/home/alexsar/Documents/ALRIGROUP/code-space/src-arapps/ardcbot
+WorkingDirectory=./
 ExecStart=/usr/bin/node src/index.js
 Restart=always
 RestartSec=5
-EnvironmentFile=/home/alexsar/Documents/ALRIGROUP/code-space/src-arapps/ardcbot/.env
+EnvironmentFile=./.env
 
 [Install]
 WantedBy=multi-user.target
@@ -360,4 +370,11 @@ WantedBy=multi-user.target
 - **Holding & Asset Management**: **[ALRI Group](https://alrigroup.com)** *(Holding Company)*
 - **Licensing**: Governed by **ARGLP** owned by ALRI Group.
 
-<p align="center">© 2026 ALRI Group and its affiliates. Engineered by ALRI Development.</p>
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="https://cdn.alrigroup.com/ARD-SF-W.png">
+    <source media="(prefers-color-scheme: light)" srcset="https://cdn.alrigroup.com/ARD-SF-B.png">
+    <img alt="ARD Seal" src="https://cdn.alrigroup.com/ARD-SF-W.png" width="80">
+  </picture><br>
+  <sub>© 2026 ALRI Group and its affiliates. Engineered by ALRI Development.</sub>
+</p>
