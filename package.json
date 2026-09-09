@@ -7,11 +7,12 @@
     "start": "node src/index.js",
     "dev": "node --watch src/index.js"
   },
-  "author": "ALRI Group",
+  "author": "ALRI Development <dev@alrigroup.com>",
   "license": "ARGLP",
   "dependencies": {
     "discord.js": "^14.14.0",
     "sql.js": "^1.10.0",
     "dotenv": "^16.4.0"
-  }
+  },
+  "copyright": "ALRI GROUP"
 }
