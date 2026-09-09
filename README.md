@@ -354,4 +354,10 @@ WantedBy=multi-user.target
 
 ---
 
-<p align="center">© 2020-2026 ALRI Group — Sovereign Technology & Engineering. All rights reserved.</p>
+## 🏢 Credits & Governance
+
+- **Engineering & Architecture**: **[ALRI Development](https://alrigroup.com)** *(Software & Systems Division)*
+- **Holding & Asset Management**: **[ALRI Group](https://alrigroup.com)** *(Holding Company)*
+- **Licensing**: Governed by **ARGLP** owned by ALRI Group.
+
+<p align="center">© 2026 ALRI Group and its affiliates. Engineered by ALRI Development.</p>
