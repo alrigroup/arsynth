@@ -1,6 +1,6 @@
 # ARDCBOT — Technical Reference Manual
 
-**Product Version:** `0.2.01`  
+**Product Version:** `0.2.02`  
 **License:** `ARGLP` (ALRI Group License Permissive)  
 **Author:** ALRI Development (`alrigroup.com`)  
 **Target Platform:** ALRIOS Linux / Node.js 18+  
