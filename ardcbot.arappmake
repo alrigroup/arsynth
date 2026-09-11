@@ -2,7 +2,7 @@ ALRIGROUP@APPMAKE
 {
   "name": "ardcbot",
   "bin": "ardcbot.arapp",
-  "version": "0.2.01",
+  "version": "0.2.02",
   "runtime": "node",
   "entry": "src/index.js",
   "platforms": {
