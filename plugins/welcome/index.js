@@ -10,19 +10,19 @@ module.exports = {
     api.registerCommand('welcome', handleTest, {
       description: 'Test the welcome message',
       usage: '.welcome',
-      permissions: ['MANAGE_GUILD']
+      permissions: ['ManageGuild']
     });
 
     api.registerCommand('setwelcome', handleSetWelcome, {
       description: 'Set the welcome channel',
       usage: '.setwelcome #channel',
-      permissions: ['MANAGE_GUILD']
+      permissions: ['ManageGuild']
     });
 
     api.registerCommand('setrole', handleSetRole, {
       description: 'Set the auto-role for new members',
       usage: '.setrole @role',
-      permissions: ['MANAGE_GUILD']
+      permissions: ['ManageGuild']
     });
 
     api.registerEvent('guildMemberAdd', handleMemberAdd);
@@ -36,10 +36,10 @@ module.exports = {
 
 function formatMessage(template, member) {
   return template
-    .replace('{user}', `<@${member.id}>`)
-    .replace('{username}', member.user.username)
-    .replace('{server}', member.guild.name)
-    .replace('{count}', member.guild.memberCount);
+    .replaceAll('{user}', `<@${member.id}>`)
+    .replaceAll('{username}', member.user.username)
+    .replaceAll('{server}', member.guild.name)
+    .replaceAll('{count}', String(member.guild.memberCount));
 }
 
 async function handleMemberAdd(member, bot) {

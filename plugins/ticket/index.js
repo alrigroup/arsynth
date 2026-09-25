@@ -15,13 +15,13 @@ module.exports = {
     api.registerCommand('close', handleClose, {
       description: 'Close the current ticket',
       usage: '.close [reason]',
-      permissions: ['MANAGE_CHANNELS']
+      permissions: ['ManageChannels']
     });
 
     api.registerCommand('ticketsetup', handleSetup, {
       description: 'Set up the ticket panel',
       usage: '.ticketsetup #channel',
-      permissions: ['MANAGE_GUILD']
+      permissions: ['ManageGuild']
     });
 
     api.registerEvent('interactionCreate', handleInteraction);
@@ -79,32 +79,46 @@ async function handleTicket(message, args, bot) {
   message.reply(`Ticket opened: ${channel}`);
 }
 
-async function handleClose(message, args, bot) {
-  const guild = message.guild;
+async function handleClose(message, args) {
+  return closeTicket({
+    guild: message.guild,
+    channel: message.channel,
+    actor: message.author,
+    reason: args.join(' ') || 'No reason',
+    reject: content => message.reply(content)
+  });
+}
+
+async function closeTicket({ guild, channel, actor, reason, reject }) {
   const config = api.getGuildData(guild.id, 'config') || {};
   const logChannel = config.log_channel ? guild.channels.cache.get(config.log_channel) : null;
-
-  const ticketData = api.getGuildData(guild.id, `ticket_${message.channel.id}`);
-  if (!ticketData) return message.reply('This is not a ticket channel.');
+  const ticketData = api.getGuildData(guild.id, `ticket_${channel.id}`);
+  if (!ticketData) return reject('This is not a ticket channel.');
 
   const embed = new EmbedBuilder()
     .setTitle('Ticket Closed')
-    .setDescription(`Closed by ${message.author}\n**Reason:** ${args.join(' ') || 'No reason'}`)
+    .setDescription(`Closed by ${actor}\n**Reason:** ${reason}`)
     .setColor(0xff0000)
     .setTimestamp();
 
   if (logChannel) {
-    logChannel.send({ embeds: [embed] });
+    await logChannel.send({ embeds: [embed] }).catch(error => {
+      api.log('warn', 'Failed to write ticket close audit log', { error: error.message });
+    });
   }
 
   const userId = ticketData.user_id;
   const userTickets = api.getGuildData(guild.id, `user_${userId}`) || 0;
   api.setGuildData(guild.id, `user_${userId}`, Math.max(0, userTickets - 1));
-  api.deleteGuildData(guild.id, `ticket_${message.channel.id}`);
+  api.deleteGuildData(guild.id, `ticket_${channel.id}`);
 
-  message.channel.send('Closing in 5 seconds...').then(() => {
-    setTimeout(() => message.channel.delete().catch(() => {}), 5000);
-  });
+  await channel.send('Closing in 5 seconds...');
+  const closeTimer = setTimeout(() => {
+    channel.delete().catch(error => {
+      api.log('warn', 'Failed to delete closed ticket channel', { error: error.message });
+    });
+  }, 5000);
+  closeTimer.unref();
 }
 
 async function handleSetup(message, args, bot) {
@@ -177,6 +191,15 @@ async function handleInteraction(interaction, bot) {
   }
 
   if (interaction.customId === 'ticket_close') {
-    await handleClose(interaction, [], bot);
+    if (!interaction.guild || !interaction.channel) return;
+    await interaction.deferReply({ ephemeral: true });
+    await closeTicket({
+      guild: interaction.guild,
+      channel: interaction.channel,
+      actor: interaction.user,
+      reason: 'Closed from ticket button',
+      reject: content => interaction.editReply({ content })
+    });
+    await interaction.editReply({ content: 'Ticket is closing.' });
   }
 }

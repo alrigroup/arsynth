@@ -49,8 +49,7 @@ ALRIGROUP@APPMAKE
     "plugins/welcome/index.js",
     "plugins/github-relay/plugin.json",
     "plugins/github-relay/index.js",
-    "package.json",
-    ".env"
+    "package.json"
   ],
   "description": "Bot de Integracao Discord e Automacao da Comunidade",
   "commands": [

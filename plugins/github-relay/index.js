@@ -42,11 +42,21 @@ module.exports = {
 
   async onLoad(api) {
     const config = api.config;
-    const webhookChannelId = config.get('plugins.github-relay.webhook_channel_id', '1544561624722047046');
-    const categoryId = config.get('plugins.github-relay.category_id', '1501322337528844358');
+    const webhookChannelId = config.get('plugins.github-relay.webhook_channel_id', null);
+    const categoryId = config.get('plugins.github-relay.category_id', null);
     const org = config.get('plugins.github-relay.org', 'alrigroup');
 
-    api.log.info('info', `Watching channel ${webhookChannelId}`);
+    if (webhookChannelId && !/^\d{17,20}$/.test(webhookChannelId)) {
+      throw new Error('github-relay webhook_channel_id must be a Discord snowflake');
+    }
+    if (categoryId && !/^\d{17,20}$/.test(categoryId)) {
+      throw new Error('github-relay category_id must be a Discord snowflake');
+    }
+    if (!/^[A-Za-z0-9_-]{1,39}$/.test(org)) {
+      throw new Error('github-relay org is invalid');
+    }
+
+    api.log('info', webhookChannelId ? `Watching channel ${webhookChannelId}` : 'Webhook channel is not configured');
 
     api.registerEvent('messageCreate', async (message) => {
       try {
@@ -55,11 +65,11 @@ module.exports = {
 
         const parsed = parseEmbed(message);
         if (!parsed) {
-          api.log.warn('warn', `Could not parse embed title: "${message.embeds[0]?.title}"`);
+          api.log('warn', `Could not parse embed title: "${message.embeds[0]?.title}"`);
           return;
         }
 
-        api.log.info('info', `Parsed: ${parsed.repo}:${parsed.branch} by ${parsed.author} (${parsed.commits.length} commits)`);
+        api.log('info', `Parsed: ${parsed.repo}:${parsed.branch} by ${parsed.author} (${parsed.commits.length} commits)`);
 
         const channelName = buildChannelName(org, parsed.repo, parsed.branch);
 
@@ -75,9 +85,9 @@ module.exports = {
               parent: categoryId,
               reason: `GitHub relay for ${parsed.repo}:${parsed.branch}`
             });
-            api.log.info('info', `Created channel: ${channelName}`);
+            api.log('info', `Created channel: ${channelName}`);
           } catch (err) {
-            api.log.error('error', `Failed to create channel: ${err.message}`);
+            api.log('error', `Failed to create channel: ${err.message}`);
             return;
           }
         }
@@ -105,41 +115,46 @@ module.exports = {
         try {
           await targetChannel.send({ embeds: [embed] });
         } catch (err) {
-          api.log.error('error', `Failed to send embed: ${err.message}`);
+          api.log('error', `Failed to send embed: ${err.message}`);
           return;
         }
 
         try {
           await message.delete();
-          api.log.info('info', `Deleted original message`);
+          api.log('info', `Deleted original message`);
         } catch (err) {
-          api.log.warn('warn', `Could not delete original message: ${err.message}`);
+          api.log('warn', `Could not delete original message: ${err.message}`);
         }
 
       } catch (err) {
-        api.log.error('error', `Error: ${err.message}`);
+        api.log('error', `Error: ${err.message}`);
       }
     });
 
     api.registerCommand('ghset', async (message, args) => {
-      if (args[0] === 'channel' && args[1]) {
-        config.set('plugins.github-relay.webhook_channel_id', args[1]);
-        await message.reply(`Webhook channel set to <#${args[1]}>`);
-      } else if (args[0] === 'category' && args[1]) {
-        config.set('plugins.github-relay.category_id', args[1]);
-        await message.reply(`Category set to <#${args[1]}>`);
-      } else if (args[0] === 'org' && args[1]) {
-        config.set('plugins.github-relay.org', args[1]);
-        await message.reply(`Org set to ${args[1]}`);
+      const [setting, value] = args;
+      if ((setting === 'channel' || setting === 'category') && value) {
+        if (!/^\d{17,20}$/.test(value)) {
+          return message.reply('Discord channel/category IDs must be valid snowflakes.');
+        }
+        const key = setting === 'channel' ? 'webhook_channel_id' : 'category_id';
+        config.set(`plugins.github-relay.${key}`, value);
+        await message.reply(`${setting === 'channel' ? 'Webhook channel' : 'Category'} set to <#${value}>`);
+      } else if (setting === 'org' && value) {
+        if (!/^[A-Za-z0-9_-]{1,39}$/.test(value)) {
+          return message.reply('GitHub organization name is invalid.');
+        }
+        config.set('plugins.github-relay.org', value);
+        await message.reply(`Org set to ${value}`);
       } else {
         await message.reply('Usage: `.ghset channel <id>` | `.ghset category <id>` | `.ghset org <name>`');
       }
-    }, { description: 'Configure github-relay', usage: '.ghset channel <id>', permissions: ['MANAGE_GUILD'] });
+    }, { description: 'Configure github-relay', usage: '.ghset channel <id>', permissions: ['ManageGuild'] });
 
-    api.log.info('info', 'Plugin loaded');
+    api.log('info', 'Plugin loaded');
   },
 
   async onUnload(api) {
-    api.log.info('info', 'Plugin unloaded');
+    api.log('info', 'Plugin unloaded');
   }
 };

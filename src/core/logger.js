@@ -105,7 +105,12 @@ class Logger {
   error(msg, extra) { this._write('error', msg, extra); }
 
   child(prefix) {
-    return new Logger({ level: Object.keys(LEVELS)[this.level], prefix: `${this.prefix}:${prefix}`, logDir: this.logDir });
+    const child = new Logger({ level: Object.keys(LEVELS)[this.level], prefix: `${this.prefix}:${prefix}`, logDir: this.logDir });
+    child._discordClient = this._discordClient;
+    child._discordChannelId = this._discordChannelId;
+    child._discordMinLevel = this._discordMinLevel;
+    child._dcBatchMs = this._dcBatchMs;
+    return child;
   }
 }
 

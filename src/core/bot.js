@@ -28,6 +28,8 @@ class Bot {
     this.eventLoader = null;
     this.pluginLoader = null;
     this._running = false;
+    this._stopping = false;
+    this._cooldownSweep = null;
   }
 
   async start() {
@@ -52,14 +54,20 @@ class Bot {
     await this.eventLoader.loadAll();
     await this.pluginLoader.loadAll();
 
-    const token = this.config.get('bot.token') || process.env.DISCORD_TOKEN;
+    const token = process.env.DISCORD_TOKEN;
     if (!token) {
-      this.log.error('No bot token! Set DISCORD_TOKEN in .env or bot.token in config/config.json');
-      process.exit(1);
+      throw new Error('DISCORD_TOKEN is required and must be injected at runtime');
     }
 
     await this.client.login(token);
     this._running = true;
+    this._cooldownSweep = setInterval(() => {
+      const cutoff = Date.now() - 3600000;
+      for (const [key, timestamp] of this.cooldowns) {
+        if (timestamp < cutoff) this.cooldowns.delete(key);
+      }
+    }, 300000);
+    this._cooldownSweep.unref();
 
     const logCfg = this.config.get('logging', {});
     if (logCfg.discord_channel_id) {
@@ -76,11 +84,18 @@ class Bot {
   }
 
   async stop() {
+    if (this._stopping) return;
+    this._stopping = true;
     this.log.info('Shutting down ARDCBOT...');
     this._running = false;
-    await this.pluginLoader.unloadAll();
-    this.client.destroy();
-    this.db.close();
+    if (this._cooldownSweep) {
+      clearInterval(this._cooldownSweep);
+      this._cooldownSweep = null;
+    }
+    if (this.pluginLoader) await this.pluginLoader.unloadAll();
+    if (this.eventLoader) this.eventLoader.unloadAll();
+    if (this.client) this.client.destroy();
+    if (this.db) this.db.close();
     this.log.info('ARDCBOT stopped');
   }
 

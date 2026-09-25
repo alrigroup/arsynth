@@ -25,9 +25,9 @@ class EventLoader {
   }
 
   _register(event) {
-    const handler = (...args) => {
+    const handler = async (...args) => {
       try {
-        event.execute(...args, this.bot);
+        await event.execute(...args, this.bot);
       } catch (e) {
         this.log.error(`Event ${event.name} error`, { error: e.message });
       }
