@@ -1,9 +1,10 @@
 const fs = require('fs');
 const path = require('path');
 
+const FORBIDDEN_PATH_SEGMENTS = new Set(['__proto__', 'prototype', 'constructor']);
+
 const DEFAULT_CONFIG = {
   bot: {
-    token: '',
     prefix: '.',
     status: 'online',
     status_text: 'ALRIOS | .help',
@@ -45,15 +46,36 @@ class Config {
     try {
       if (!fs.existsSync(filePath)) {
         fs.mkdirSync(path.dirname(filePath), { recursive: true });
-        fs.writeFileSync(filePath, JSON.stringify(defaults, null, 2));
-        return { ...defaults };
+        fs.writeFileSync(filePath, JSON.stringify(defaults, null, 2), { mode: 0o600 });
+        return structuredClone(defaults);
       }
       const raw = fs.readFileSync(filePath, 'utf8');
-      return { ...defaults, ...JSON.parse(raw) };
+      return this._merge(defaults, JSON.parse(raw));
     } catch (e) {
       this.log.error(`Failed to read ${filePath}`, { error: e.message });
-      return { ...defaults };
+      return structuredClone(defaults);
     }
+  }
+
+  _merge(defaults, supplied) {
+    if (!supplied || typeof supplied !== 'object' || Array.isArray(supplied)) {
+      throw new TypeError('Configuration root must be a JSON object');
+    }
+
+    const result = structuredClone(defaults);
+    for (const [key, value] of Object.entries(supplied)) {
+      if (FORBIDDEN_PATH_SEGMENTS.has(key)) {
+        throw new Error(`Forbidden configuration key: ${key}`);
+      }
+      const defaultValue = result[key];
+      if (value && typeof value === 'object' && !Array.isArray(value) &&
+          defaultValue && typeof defaultValue === 'object' && !Array.isArray(defaultValue)) {
+        result[key] = this._merge(defaultValue, value);
+      } else {
+        result[key] = value;
+      }
+    }
+    return result;
   }
 
   save() {
@@ -75,9 +97,21 @@ class Config {
   }
 
   set(key, value) {
+    if (typeof key !== 'string' || !key.length) {
+      throw new TypeError('Configuration key must be a non-empty string');
+    }
     const keys = key.split('.');
+    if (keys.some(segment => !segment || FORBIDDEN_PATH_SEGMENTS.has(segment))) {
+      throw new Error('Configuration key contains a forbidden path segment');
+    }
     const last = keys.pop();
-    const target = keys.reduce((o, k) => o[k] = o[k] || {}, this.data);
+    const target = keys.reduce((obj, segment) => {
+      const current = obj[segment];
+      if (!current || typeof current !== 'object' || Array.isArray(current)) {
+        obj[segment] = Object.create(null);
+      }
+      return obj[segment];
+    }, this.data);
     target[last] = value;
     this.save();
   }

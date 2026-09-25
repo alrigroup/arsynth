@@ -24,9 +24,8 @@ class PluginAPI {
   }
 
   registerEvent(name, handler, opts = {}) {
-    const event = { name, execute: handler, once: opts.once || false };
-    const handlerWrap = (...args) => {
-      try { handler(...args, this.bot); }
+    const handlerWrap = async (...args) => {
+      try { await handler(...args, this.bot); }
       catch (e) { this.bot.log.error(`[${this.pluginName}] Event ${name} error`, { error: e.message }); }
     };
     if (opts.once) this.client.once(name, handlerWrap);
@@ -60,7 +59,14 @@ class PluginAPI {
     this.db.setPluginData(this.pluginName, guildId, key, value);
   }
 
+  deleteGuildData(guildId, key) {
+    this.db.deletePluginData(this.pluginName, guildId, key);
+  }
+
   log(level, msg, extra) {
+    if (!['debug', 'info', 'warn', 'error'].includes(level)) {
+      throw new Error(`Invalid log level: ${level}`);
+    }
     this.bot.log[level](`[${this.pluginName}] ${msg}`, extra);
   }
 }
@@ -123,7 +129,7 @@ class PluginLoader {
 
     try {
       if (plugin.module.onUnload) {
-        await plugin.module.onUnload();
+        await plugin.module.onUnload(plugin.api);
       }
       plugin.api.unregisterEvents();
 

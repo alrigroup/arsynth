@@ -61,13 +61,16 @@ class DB {
 
   _query(sql, params = []) {
     const stmt = this.db.prepare(sql);
-    stmt.bind(params);
     const results = [];
-    while (stmt.step()) {
-      results.push(stmt.getAsObject());
+    try {
+      stmt.bind(params);
+      while (stmt.step()) {
+        results.push(stmt.getAsObject());
+      }
+      return results;
+    } finally {
+      stmt.free();
     }
-    stmt.free();
-    return results;
   }
 
   _run(sql, params = []) {
