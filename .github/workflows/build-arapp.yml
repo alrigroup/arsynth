@@ -19,11 +19,7 @@ jobs:
         with:
           repository: alrigroup/alrios
           path: alrios
-          ref: beta-v0.2.0
-
-      - name: Checkout ARWE Web Runtime
-        run: |
-          git clone --depth 1 https://github.com/alrigroup/arwe.git alrios/src/apps/arwe
+          ref: beta-v0.2.03
 
       - name: Checkout app repository
         uses: actions/checkout@v4
@@ -41,15 +37,15 @@ jobs:
           sudo apt-get install -y build-essential cmake gcc make libssl-dev pkg-config
           cd alrios
           cmake -S . -B build-tools -DCMAKE_BUILD_TYPE=Release
-          cmake --build build-tools --target arkernel armake arwe_build -j$(nproc)
-          chmod +x arcore/armake arcore/arcore arcore/arwe 2>/dev/null || true
+          cmake --build build-tools --target arkernel armake -j$(nproc)
+          chmod +x arcore/armake arcore/arcore 2>/dev/null || true
 
       - name: Package into Sovereign .arapp
         run: |
           APP_NAME="${{ github.event.repository.name }}"
           echo "==> Empacotando app web ${APP_NAME}..."
           cd alrios
-          ./arcore/armake build "src/apps/${APP_NAME}" "../${APP_NAME}.arapp"
+          ./arcore/armake build "src/apps/${APP_NAME}" "../${APP_NAME}.arapp" --force
           cd ..
           cp "${APP_NAME}.arapp" "${APP_NAME}-linux-x64.arapp"
           cp "${APP_NAME}.arapp" "${APP_NAME}-windows-x64.arapp"
