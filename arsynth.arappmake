@@ -1,8 +1,8 @@
 ALRIGROUP@APPMAKE
 {
-  "name": "ardcbot",
-  "bin": "ardcbot.arapp",
-  "version": "0.2.02",
+  "name": "arsynth",
+  "bin": "arsynth.arapp",
+  "version": "0.3.00",
   "runtime": "node",
   "entry": "src/index.js",
   "platforms": {
@@ -49,9 +49,11 @@ ALRIGROUP@APPMAKE
     "plugins/welcome/index.js",
     "plugins/github-relay/plugin.json",
     "plugins/github-relay/index.js",
+    "plugins/verification/plugin.json",
+    "plugins/verification/index.js",
     "package.json"
   ],
-  "description": "Bot de Integracao Discord e Automacao da Comunidade",
+  "description": "ARSYNTH (Synth) - Plataforma de Orquestracao de Bots e Portaria Anti-Alt ALRIOS",
   "commands": [
     "status",
     "plugins",

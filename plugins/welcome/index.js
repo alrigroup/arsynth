@@ -20,8 +20,8 @@ module.exports = {
     });
 
     api.registerCommand('setrole', handleSetRole, {
-      description: 'Set the auto-role for new members',
-      usage: '.setrole @role',
+      description: 'Define os cargos padrão para novos membros (aceita múltiplos cargos)',
+      usage: '.setrole @cargo1 [@cargo2...]',
       permissions: ['ManageGuild']
     });
 
@@ -47,12 +47,29 @@ async function handleMemberAdd(member, bot) {
 
   const config = api.getGuildData(member.guild.id, 'config') || {};
 
+  // 1. Atribui os cargos configurados no Welcome
   if (config.auto_role) {
-    try {
-      const role = member.guild.roles.cache.get(config.auto_role);
-      if (role) await member.roles.add(role);
-    } catch (e) {
-      api.log('error', `Failed to auto-role: ${e.message}`);
+    const roleIds = Array.isArray(config.auto_role) ? config.auto_role : [config.auto_role];
+    for (const rId of roleIds) {
+      try {
+        const role = member.guild.roles.cache.get(rId);
+        if (role) await member.roles.add(role);
+      } catch (e) {
+        api.log('error', `Failed to auto-role ${rId}: ${e.message}`);
+      }
+    }
+  }
+
+  // 2. Integração com cargos iniciais da portaria do Verification (se configurados)
+  const verifConfig = api.bot.db.getPluginData('verification', member.guild.id, 'config') || {};
+  if (verifConfig.roles?.initial_add && Array.isArray(verifConfig.roles.initial_add)) {
+    for (const rId of verifConfig.roles.initial_add) {
+      try {
+        const role = member.guild.roles.cache.get(rId);
+        if (role && !member.roles.cache.has(rId)) await member.roles.add(role);
+      } catch (e) {
+        api.log('error', `Failed to add initial verif role ${rId}: ${e.message}`);
+      }
     }
   }
 
@@ -120,12 +137,25 @@ async function handleSetWelcome(message, args, bot) {
 }
 
 async function handleSetRole(message, args, bot) {
-  const role = message.mentions.roles.first();
-  if (!role) return message.reply('Usage: `.setrole @role`');
+  const roles = [...message.mentions.roles.values()];
+  if (!roles.length) return message.reply('Uso: `.setrole @cargo1 [@cargo2...]`');
+
+  const botMember = message.guild.members.me;
+  const validRoleIds = [];
+
+  for (const role of roles) {
+    if (role.managed) {
+      return message.reply(`❌ O cargo ${role} é gerenciado por uma integração/bot e não pode ser atribuído automaticamente.`);
+    }
+    if (botMember && role.position >= botMember.roles.highest.position) {
+      return message.reply(`❌ O cargo ${role} está acima ou na mesma posição do cargo do bot.`);
+    }
+    validRoleIds.push(role.id);
+  }
 
   const config = api.getGuildData(message.guild.id, 'config') || {};
-  config.auto_role = role.id;
+  config.auto_role = validRoleIds;
   api.setGuildData(message.guild.id, 'config', config);
 
-  message.reply(`Auto-role set to ${role}`);
+  message.reply(`✅ Cargos de entrada automática configurados: ${roles.join(', ')}`);
 }

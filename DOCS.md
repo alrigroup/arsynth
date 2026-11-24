@@ -1,7 +1,7 @@
-# ARDCBOT — Technical Reference Manual
+# ARSYNTH (Synth) — Technical Reference Manual
 
-**Product Version:** `0.2.02`  
-**License:** `ARGLP` (ALRI Group License Permissive)  
+**Product Version:** `0.3.00`  
+**License:** `ARGLR` (ALRI Group License Reserved)  
 **Author:** ALRI Development (`alrigroup.com`)  
 **Target Platform:** ALRIOS Linux / Node.js 18+  
 
@@ -38,13 +38,15 @@
   - [8.1 Ticket System (plugins/ticket)](#81-ticket-system-pluginsticket)
   - [8.2 Welcome (plugins/welcome)](#82-welcome-pluginswelcome)
   - [8.3 GitHub Relay (plugins/github-relay)](#83-github-relay-pluginsgithub-relay)
-- [9. Security & CyberSec Threat Model](#9-security--cybersec-threat-model)
+  - [8.4 Gatekeeper Anti-Alt & VPN (plugins/verification)](#84-gatekeeper-anti-alt--vpn-pluginsverification)
+- [9. ARWE Web Portal & Verification API](#9-arwe-web-portal--verification-api)
+- [10. Security & CyberSec Threat Model](#10-security--cybersec-threat-model)
 
 ---
 
 ## 1. Overview
 
-**ARDCBOT** is the authoritative, microkernel-architected Discord automation engine built specifically for corporate operations within the **ALRI Group** infrastructure and the **ALRIOS** runtime environment. It abstracts complex Discord Gateway event streams into modular, testable, and hot-swappable plugins while enforcing zero-trust access controls, structured persistence, and resilient error recovery.
+**ARSYNTH** (identidade pública: **Synth**) is the authoritative, microkernel-architected Discord bot orchestration and security gatekeeper engine built specifically for corporate operations within the **ALRI Group** infrastructure and the **ALRIOS** runtime environment. It abstracts complex Discord Gateway event streams into modular, testable, and hot-swappable plugins while enforcing zero-trust access controls, structured persistence, and resilient error recovery.
 
 Key design paradigms:
 1. **Separation of Concerns**: The core engine manages process lifecycle, database connectivity, and telemetry sinks. All domain behaviors (moderation, ticketing, integrations) exist solely as loadable modules.
@@ -754,7 +756,62 @@ The `formatMessage(template, member)` routine supports real-time interpolation:
 
 ---
 
-## 9. Security & CyberSec Threat Model
+### 8.4 Gatekeeper Anti-Alt & VPN (`plugins/verification`)
+
+#### Architecture & Specifications
+- **Manifest:** `plugins/verification/plugin.json`
+- **Permissions:** `MANAGE_ROLES`, `MANAGE_CHANNELS`, `MANAGE_MESSAGES`, `SEND_MESSAGES`, `EMBED_LINKS`
+- **Core Functionality:** Proteção soberana de entrada inspirada no Double Counter, integrando portaria no Discord, detecção de VPN/Proxy, hashing criptográfico de IPs, alertas de contas alternativas, consultas em tempo real e persistência isolada por guilda.
+
+#### Key Mechanics & Endpoints
+1. **Interactive Panel & Ephemeral Tokens**:
+   - Implantação via `.verifysetup #canal @cargo [#logs]`.
+   - Clique no botão `synth_verify_start` gera token criptográfico HMAC com TTL de 7 minutos contendo `{ userId, guildId, timestamp, nonce }`.
+   - Responde com mensagem efêmera com autodestruição em 7 minutos e link seguro para `https://arsynth.alrigroup.com/verify?session=<token>`.
+2. **Receptor Interno de Webhook**:
+   - Escuta na porta interna (`127.0.0.1:3051`) em `/api/verify/complete`.
+   - Exige autenticação estrita de assinatura no header `X-ALRI-Signature` via `crypto.timingSafeEqual`.
+   - Concede os cargos de membro autenticado e registra a verificação no SQLite isolado da guilda (`data/guilds/{guildId}.db`).
+   - **Política Anti-Alt Ativa**: Cruza o hash de IP e hardware fingerprint contra registros existentes na guilda. Se houver colisão, dispara alerta imediato no canal de logs da Staff.
+3. **Portaria de Chat e Voz em Tempo Real**:
+   - `voiceStateUpdate`: Bloqueia e desconecta membros não verificados ao tentarem entrar em chamadas de voz, enviando notificação explicativa na DM.
+   - `messageCreate`: Deleta mensagens de membros não verificados no chat e emite aviso temporário auto-destrutivo de 5 segundos.
+   - `VerificationCache`: Cache em memória RAM com TTL de 15 minutos e ciclo de auto-clean a cada 10 minutos para absorver todas as checagens com latência zero.
+4. **Re-checagem Ativa Periódica (24h)**:
+   - Disparada apenas quando o membro envia mensagens no servidor. Valida na API do Discord se a autorização OAuth2 permanece ativa; se revogada, remove o cargo de autenticado, devolve o cargo de não-autenticado e envia DM.
+5. **Comandos de Auditoria & Real-Time Query**:
+   - `.getsynthinfos @usuario`: Dossiê forense completo (IP real, Geo, ISP, Dispositivo, Fingerprint, Servidores e Conexões).
+   - `.synthliveguilds @usuario`: Consulta em tempo real na API do Discord todas as guilds atuais do membro (detecta Owner e Admin).
+   - `.synthliveconns @usuario`: Consulta ao vivo as contas conectadas do membro (Steam, GitHub, Twitch, YouTube, etc.).
+   - `.verifyroles`: Configuração de matriz de transição de cargos (initial, onverify, onrevoke).
+   - `.verifycheck @usuario`: Resumo rápido do status de verificação.
+   - `.verifyreset @usuario`: Remove o registro, remove os cargos de verificado e devolve os cargos de não-autenticado.
+
+---
+
+## 9. ARWE Web Portal & Verification API
+
+### 9.1 Portal Oficial ARWE (`apps/arsynth-web`)
+- **Arquivo de Configuração:** `apps/arsynth-web/config.arwe`.
+- **Modo de Operação:** Compilado e servido pelo motor **ARWE** (Zero-Disk I/O diretamente da RAM).
+- **Rotas:**
+  - `/`: Landing Page oficial do Synth (apresentação, estatísticas, botão de convite).
+  - `/verify`: Interface de verificação de portaria com coleta de hardware fingerprint (Canvas, WebGL, Screen) e botão de autorização.
+
+### 9.2 API de Autenticação (`services/verify-api`)
+- **Localização:** `services/verify-api/src/server.js`.
+- **Porta Padrão:** `3052` (acessível via reverse proxy na rota `/api`).
+- **Detecção de VPN / Proxy:**
+  - Headers do Cloudflare WAF (`CF-IPCountry`, `CF-Threat-Score`).
+  - Consulta assíncrona com timeout e cache em memória (LRU 24h) à API da **ProxyCheck.io**.
+- **Fluxo OAuth2 do Discord (`identify`)**:
+  - Troca segura de `code` por `access_token` e consulta a `GET /users/@me`.
+  - Validação cruzada estrita entre o usuário que autorizou e o solicitante original da sessão.
+  - Hashing determinístico do IP: `HMAC-SHA256(ip, PEPPER)`.
+
+---
+
+## 10. Security & CyberSec Threat Model
 
 ### 1. Secret Sanitization & Privilege Separation
 - Token values are parsed strictly via process environment (`.env`). Hardcoding tokens in repository files is strictly prohibited.

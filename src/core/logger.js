@@ -13,7 +13,7 @@ const COLORS = {
 class Logger {
   constructor(opts = {}) {
     this.level = LEVELS[opts.level || 'info'] ?? 1;
-    this.prefix = opts.prefix || 'ARDCBOT';
+    this.prefix = opts.prefix || 'ARSYNTH';
     this.logDir = opts.logDir || path.join(process.cwd(), 'logs');
     this._stream = null;
     this._discordClient = null;

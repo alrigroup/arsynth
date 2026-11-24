@@ -1,7 +1,7 @@
 # AGENTS.md — Autonomous AI Agent Operating Protocol & Technical Invariants
 
 > **Target Audience**: Autonomous AI Agents (Antigravity, Claude Code, Cursor, Copilot) & Bot Service Engineers.  
-> **Repository**: `ardcbot` (ALRI Discord Bot — Modular Microkernel & Plugin Runtime)  
+> **Repository**: `arsynth` (ARSYNTH / Synth — Sovereign Discord Bot Orchestration & Verification Runtime)  
 > **Visibility**: Proprietary / Private (Internal ALRI Holding Architecture)  
 > **Asset Owner**: ALRI Group | **Engineering**: ALRI Development  
 > **License**: ARGLR (ALRI Group License Reserved — Version 2)  
@@ -11,27 +11,37 @@
 
 ## 1. Project Mission & Identity
 
-**ARDCBOT** is the sovereign Discord automation, moderation, and webhook integration bot for ALRIOS and ALRI GROUP. Built with Node.js and discord.js v14, it utilizes a decoupled microkernel architecture where all operational logic executes as hot-reloadable plugins.
+**ARSYNTH** (identidade pública: **Synth**) is the sovereign Discord bot orchestration, community moderation, anti-alt gatekeeping, and webhook integration platform for ALRIOS and ALRI GROUP. Built with Node.js and discord.js v14, it utilizes a decoupled microkernel architecture where all operational logic executes as hot-reloadable plugins, paired with an **ARWE Web Engine** portal (`apps/arsynth-web`) and an OAuth2 Anti-Alt verification backend (`services/verify-api`).
 
 ### Core Architectural Specifications
 - **Persistence Layer**: Embedded zero-native SQLite compiled to WebAssembly (`sql.js`). Eliminates native C++ compilation failures across target operating systems.
-- **Sandboxed Plugin Architecture**: Decoupled plugins (`ticket`, `welcome`, `github-relay`) implementing the formal `PluginAPI` contract with lifecycle hooks (`onLoad`, `onUnload`).
+- **Sandboxed Plugin Architecture**: Decoupled plugins (`ticket`, `welcome`, `github-relay`, `verification`) implementing the formal `PluginAPI` contract with lifecycle hooks (`onLoad`, `onUnload`).
 - **Telemetry Debouncing**: Terminal log output coupled with an asynchronous rate-limited Discord sink batching up to 8 messages per payload with a 1500ms debounce and circuit breaker.
 - **Dynamic Loaders**: Decoupled loaders for slash commands (`src/commands/loader.js`), gateway events (`src/events/loader.js`), and plugins (`src/plugins/loader.js`).
+- **Sovereign Web Portal (ARWE)**: Official landing page and member verification interface hosted via ARWE memory containers (`arsynth.alrigroup.com`).
 
 ---
 
 ## 2. Directory Structure & Key Subsystems
 
 ```
-ardcbot/
+arsynth/
 ├── package.json             # Runtime dependencies (discord.js, sql.js, dotenv)
-├── DOCS.md                  # Complete 770+ lines technical reference manual
-├── README.md                # Full 350+ lines operational guide
+├── arsynth.arappmake        # ALRIOS native packaging manifest
+├── DOCS.md                  # Complete technical reference manual
+├── README.md                # Full operational guide
 ├── AGENTS.md                # This autonomous agent operating protocol
 ├── config/
 │   ├── config.json          # Master configuration (bot, permissions, database, logging)
 │   └── plugins.json         # Plugin toggle manifest
+├── apps/
+│   └── arsynth-web/         # Official ARWE Web Portal (Landing + /verify interface)
+│       ├── config.arwe      # ARWE container configuration (RAM resident)
+│       └── web/             # Static web assets and client-side hardware fingerprinting
+├── services/
+│   └── verify-api/          # Decoupled OAuth2 & VPN detection backend service
+│       ├── package.json
+│       └── src/server.js    # Discord OAuth2 callback, ProxyCheck.io & HMAC IP hashing
 ├── src/
 │   ├── index.js             # Process entrypoint & SIGINT/SIGTERM lifecycle handlers
 │   ├── core/
@@ -44,7 +54,8 @@ ardcbot/
 │       ├── loader.js        # Plugin lifecycle manager & PluginAPI bridge
 │       ├── ticket/          # Interactive private support channel system
 │       ├── welcome/         # Member onboarding, auto-role & variable interpolation
-│       └── github-relay/    # Automated webhook parser & channel provisioner
+│       ├── github-relay/    # Automated webhook parser & channel provisioner
+│       └── verification/    # Gatekeeper anti-alt & VPN verification plugin
 ```
 
 ---

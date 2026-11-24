@@ -1,0 +1,15 @@
+{
+  "name": "synth-verify-api",
+  "version": "0.3.00",
+  "description": "ARSYNTH (Synth) - Verification and OAuth2 Anti-Alt Backend Service",
+  "main": "src/server.js",
+  "scripts": {
+    "start": "node src/server.js",
+    "dev": "node --watch src/server.js"
+  },
+  "author": "ALRI Development <dev@alrigroup.com>",
+  "license": "ARGLR",
+  "dependencies": {
+    "dotenv": "^16.4.0"
+  }
+}

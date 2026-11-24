@@ -6,21 +6,22 @@
   </picture>
 </p>
 
-<h1 align="center">ARDCBOT — ALRI Discord Bot</h1>
+<h1 align="center">ARSYNTH (Synth)</h1>
 
 <p align="center">
-  <em>The Sovereign Modular Automation & Integration Engine for Discord</em>
+  <em>The Sovereign Modular Bot Orchestration, Gatekeeper & Integration Engine for Discord</em>
 </p>
 
 ---
 
 ## Overview
 
-ARDCBOT was architected from the ground up by ALRI Development to replace brittle monolith bots with a lightweight, high-performance runtime. Built on top of **Node.js (>= 18.x)** and **discord.js v14**, ARDCBOT implements a micro-kernel pattern:
-- **Minimal Core**: The core bot orchestrates configuration, persistence, logging, and dynamic loader dispatch.
-- **Isolated Plugins**: Business logic (ticket dispatching, member onboarding, GitHub webhook bridging) is completely decoupled into self-contained plugins with declared permissions and lifecycle hooks (`onLoad`, `onUnload`).
-- **Sovereign Persistence**: Utilizes an embedded, zero-dependency WASM SQLite engine (`sql.js`) with atomic file flushes and an upgrade path toward distributed ALRIDB clusters.
-- **Centralized Telemetry**: Structured, colored terminal logging coupled with an asynchronous, rate-limited Discord Sink that buffers and mirrors critical operational events directly into designated management audit channels.
+**ARSYNTH** (identidade pública: **Synth**) foi arquitetado pela **ALRI Development** para unificar orquestração de bots, segurança de entrada (portaria anti-alt) e integrações do ecossistema **ALRIOS**. Construído sobre **Node.js (>= 18.x)** e **discord.js v14**, opera sob arquitetura de microkernel desacoplado:
+- **Minimal Core**: Gerencia configuração, persistência, logging e loaders dinâmicos (`commands`, `events`, `plugins`).
+- **Portaria Anti-Alt & VPN (Double Counter Style)**: Plugin `verification` integrado a portal web em contêiner **ARWE** (`apps/arsynth-web`) e backend OAuth2 (`services/verify-api`).
+- **Isolated Plugins**: Lógica de suporte (`ticket`), boas-vindas (`welcome`), relés do GitHub (`github-relay`) e portaria (`verification`) com ciclo de vida estrito (`onLoad`, `onUnload`).
+- **Sovereign Persistence**: Utiliza SQLite compilado em WebAssembly (`sql.js`), garantindo portabilidade sem compiladores nativos C++.
+- **Web Portal ARWE**: Landing page pública e tela de verificação servidas diretamente da memória física.
 
 ---
 

@@ -1,14 +1,14 @@
 {
-  "name": "ardcbot",
-  "version": "0.2.02",
-  "description": "ALRI Discord Bot - Modular bot with plugin system for ALRIOS ecosystem",
+  "name": "arsynth",
+  "version": "0.3.00",
+  "description": "ARSYNTH (Synth) - Sovereign Discord Bot Orchestration & Verification Runtime for ALRIOS Ecosystem",
   "main": "src/index.js",
   "scripts": {
     "start": "node src/index.js",
     "dev": "node --watch src/index.js"
   },
   "author": "ALRI Development <dev@alrigroup.com>",
-  "license": "ARGLP",
+  "license": "ARGLR",
   "dependencies": {
     "discord.js": "^14.14.0",
     "sql.js": "^1.10.0",

@@ -10,7 +10,7 @@ class EventLoader {
   }
 
   async loadAll() {
-    const files = fs.readdirSync(this.dir).filter(f => f.endsWith('.js') && f !== 'loader.js');
+    const files = fs.readdirSync(this.dir).filter(f => f.endsWith('.js') && f !== 'loader.js' && !/\.[0-9a-f]{8}\.js$/.test(f));
     for (const file of files) {
       try {
         const event = require(path.join(this.dir, file));

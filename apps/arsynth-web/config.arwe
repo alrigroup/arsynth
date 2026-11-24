@@ -1,0 +1,20 @@
+# Configuracao ARWE para arsynth-web
+[app]
+name=arsynth-web
+port=3050
+bind=127.0.0.1
+copyright=/* Copyright (c) 2026 ALRIGROUP and its affiliates. All rights reserved. */
+
+[arws]
+gateway=127.0.0.1:9500
+route.host=arsynth.alrigroup.com, localhost, 127.0.0.1
+route.path=/*
+route.mode=production
+
+[unit:main]
+source=web/dist/
+entry=main.arhtml
+route=/
+compile=main.js
+compile.lang=js
+obfuscate=yes

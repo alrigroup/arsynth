@@ -13,7 +13,8 @@ const INTENT_MAP = {
   MessageContent: GatewayIntentBits.MessageContent,
   GuildBans: GatewayIntentBits.GuildBans,
   GuildInvites: GatewayIntentBits.GuildInvites,
-  DirectMessages: GatewayIntentBits.DirectMessages
+  DirectMessages: GatewayIntentBits.DirectMessages,
+  GuildVoiceStates: GatewayIntentBits.GuildVoiceStates
 };
 
 class Bot {
@@ -33,7 +34,7 @@ class Bot {
   }
 
   async start() {
-    this.log.info('Starting ARDCBOT...');
+    this.log.info('Starting ARSYNTH (Synth)...');
 
     this.config.load();
 
@@ -80,13 +81,13 @@ class Bot {
       this.log.info(`Discord log channel enabled: ${logCfg.discord_channel_id}`);
     }
 
-    this.log.info('ARDCBOT is online');
+    this.log.info('ARSYNTH (Synth) is online');
   }
 
   async stop() {
     if (this._stopping) return;
     this._stopping = true;
-    this.log.info('Shutting down ARDCBOT...');
+    this.log.info('Shutting down ARSYNTH...');
     this._running = false;
     if (this._cooldownSweep) {
       clearInterval(this._cooldownSweep);
@@ -96,7 +97,7 @@ class Bot {
     if (this.eventLoader) this.eventLoader.unloadAll();
     if (this.client) this.client.destroy();
     if (this.db) this.db.close();
-    this.log.info('ARDCBOT stopped');
+    this.log.info('ARSYNTH stopped');
   }
 
   isRunning() { return this._running; }
