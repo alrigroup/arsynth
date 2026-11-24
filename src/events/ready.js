@@ -10,5 +10,16 @@ module.exports = {
         type: 0
       }]
     });
+
+    // Sincroniza Slash Commands com a API do Discord
+    if (bot.commandLoader) {
+      setTimeout(async () => {
+        try {
+          await bot.commandLoader.syncSlashCommands();
+        } catch (e) {
+          bot.log.error('Auto sync slash commands failed on ready', { error: e.message });
+        }
+      }, 3000);
+    }
   }
 };

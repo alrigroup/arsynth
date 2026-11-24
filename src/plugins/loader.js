@@ -17,10 +17,14 @@ class PluginAPI {
       usage: opts.usage || `.${name}`,
       permissions: opts.permissions || [],
       cooldown: opts.cooldown || 0,
+      slash: opts.slash !== undefined ? opts.slash : true,
+      options: opts.options || [],
+      executeSlash: opts.executeSlash || null,
+      slashBuilder: opts.slashBuilder || null,
       _plugin: this.pluginName,
       execute: handler
     });
-    this.bot.log.info(`[${this.pluginName}] Registered command: ${name}`);
+    this.bot.log.info(`[${this.pluginName}] Registered command: ${name} (slash: ${opts.slash !== false})`);
   }
 
   registerEvent(name, handler, opts = {}) {
