@@ -17,10 +17,12 @@ const {
   PermissionFlagsBits
 } = require('discord.js');
 const VerificationCache = require('./cache');
+const { resolveUserId } = require('../../src/utils/resolver');
 
 let api;
 let internalServer = null;
 const verifCache = new VerificationCache(15 * 60 * 1000, 10 * 60 * 1000); // 15 min TTL, auto-clean a cada 10 min
+const activeInteractions = new Map(); // Armazena interações efêmeras pendentes (userId -> { interaction, timer })
 
 const DEFAULT_SECRET = 'alri-dev-synth-insecure-secret-replace-in-env';
 const SESSION_TTL_MS = 7 * 60 * 1000; // 7 minutos
@@ -47,32 +49,47 @@ module.exports = {
 
     api.registerCommand('verifycheck', handleCheck, {
       description: 'Inspeciona o resumo de verificação de um membro',
-      usage: '.verifycheck @usuario',
-      permissions: ['ManageRoles']
+      usage: '.verifycheck [@usuario|ID]',
+      permissions: ['ManageRoles'],
+      options: [
+        { name: 'user', type: 'USER', description: 'Membro a inspecionar (opcional, padrão: você)', required: false }
+      ]
     });
 
     api.registerCommand('getsynthinfos', handleGetSynthInfos, {
       description: 'Retorna o dossiê forense completo do membro (IP real, Geo, ISP, Dispositivo, Guilds e Conexões)',
-      usage: '.getsynthinfos @usuario',
-      permissions: ['Administrator']
+      usage: '.getsynthinfos [@usuario|ID]',
+      permissions: ['Administrator'],
+      options: [
+        { name: 'user', type: 'USER', description: 'Membro para dossiê forense (opcional, padrão: você)', required: false }
+      ]
     });
 
     api.registerCommand('synthliveguilds', handleLiveGuilds, {
       description: 'Consulta em TEMPO REAL na API do Discord todas as guilds atuais do membro (detecta Owner e Admin)',
-      usage: '.synthliveguilds @usuario',
-      permissions: ['Administrator']
+      usage: '.synthliveguilds [@usuario|ID]',
+      permissions: ['Administrator'],
+      options: [
+        { name: 'user', type: 'USER', description: 'Membro para consulta ao vivo (opcional, padrão: você)', required: false }
+      ]
     });
 
     api.registerCommand('synthliveconns', handleLiveConns, {
       description: 'Consulta em TEMPO REAL na API do Discord as contas conectadas do membro (Steam, GitHub, etc.)',
-      usage: '.synthliveconns @usuario',
-      permissions: ['Administrator']
+      usage: '.synthliveconns [@usuario|ID]',
+      permissions: ['Administrator'],
+      options: [
+        { name: 'user', type: 'USER', description: 'Membro para consulta de conexões (opcional, padrão: você)', required: false }
+      ]
     });
 
     api.registerCommand('verifyreset', handleReset, {
       description: 'Remove o registro de verificação e revoga permissões de portaria',
-      usage: '.verifyreset @usuario',
-      permissions: ['ManageGuild']
+      usage: '.verifyreset @usuario|ID',
+      permissions: ['ManageGuild'],
+      options: [
+        { name: 'user', type: 'USER', description: 'Membro para resetar a verificação', required: true }
+      ]
     });
 
     // Eventos de Portaria em Tempo Real
@@ -88,6 +105,11 @@ module.exports = {
 
   async onUnload() {
     verifCache.destroy();
+    for (const [_, item] of activeInteractions) {
+      if (item.timer) clearTimeout(item.timer);
+    }
+    activeInteractions.clear();
+
     if (internalServer) {
       try {
         internalServer.close();
@@ -288,9 +310,53 @@ async function processVerifiedMember({
     // Atualiza cache em memória
     verifCache.set(`${guildId}:${userId}`, { isVerified: true, lastCheck: Date.now() });
     api.log('info', `Member ${userId} verified. Roles updated.`);
+
+    // 4. Envia mensagem de boas-vindas na DM do membro (100% em inglês)
+    const welcomeDmEmbed = new EmbedBuilder()
+      .setTitle(`Welcome to ${guild.name}!`)
+      .setColor(0x00ff88)
+      .setDescription(
+        `Hello, <@${userId}>!\n\n` +
+        `You have successfully completed verification through the **ARSynth Gatekeeper**.\n\n` +
+        `Your access to **${guild.name}** is now fully active. We invite you to explore the community channels, check out our guidelines, and engage with other members.\n\n` +
+        `Need support? You can open a private ticket anytime via our support panels.\n\n` +
+        `Enjoy your stay!`
+      )
+      .setThumbnail(guild.iconURL({ dynamic: true }) || null)
+      .setFooter({ text: 'ARSynth Sovereign Engine • ALRI GROUP © 2026' })
+      .setTimestamp();
+
+    await member.send({ embeds: [welcomeDmEmbed] }).catch(() => {});
   }
 
-  // 4. Emite logs para a Staff
+  // 5. Atualiza a mensagem efêmera do usuário para "Verification Complete" e agenda destruição em 2 minutos
+  const activePrompt = activeInteractions.get(userId);
+  if (activePrompt) {
+    if (activePrompt.timer) clearTimeout(activePrompt.timer);
+    activeInteractions.delete(userId);
+
+    const verifiedSuccessEmbed = new EmbedBuilder()
+      .setTitle('✓ Verification Complete — Access Granted')
+      .setColor(0x00ff88)
+      .setDescription(
+        `Hello, <@${userId}>!\n\n` +
+        `Your Discord identity has been verified by the **ARSynth Gatekeeper**.\n` +
+        `Your member role has been granted and all community channels are now unlocked.\n\n` +
+        `⏱️ *This message will automatically disappear in 2 minutes.*`
+      )
+      .setFooter({ text: 'ARSynth Security Engine • ALRI GROUP © 2026' });
+
+    activePrompt.interaction.editReply({
+      embeds: [verifiedSuccessEmbed],
+      components: []
+    }).catch(() => {});
+
+    setTimeout(() => {
+      activePrompt.interaction.deleteReply().catch(() => {});
+    }, 2 * 60 * 1000); // 2 minutos
+  }
+
+  // 6. Emite logs para a Staff (100% em inglês)
   if (logChannelId) {
     const logChannel = guild.channels.cache.get(logChannelId) || await guild.channels.fetch(logChannelId).catch(() => null);
     if (logChannel && logChannel.isTextBased()) {
@@ -298,37 +364,37 @@ async function processVerifiedMember({
 
       if (detectedAlt || vpnDetected) {
         const alertEmbed = new EmbedBuilder()
-          .setTitle('⚠️ Alerta de Segurança — Synth Gatekeeper')
+          .setTitle('⚠️ Security Alert — ARSynth Gatekeeper')
           .setColor(detectedAlt ? 0xff3333 : 0xffaa00)
-          .setDescription(`O membro ${userTag} concluiu a verificação, mas acionou gatilhos de segurança.`)
+          .setDescription(`Member ${userTag} completed verification, but security flags were triggered.`)
           .addFields(
-            { name: 'Membro', value: userTag, inline: true },
-            { name: 'ID do Usuário', value: `\`${userId}\``, inline: true },
-            { name: 'VPN / Proxy', value: vpnDetected ? '🔴 Detectada' : '🟢 Limpa', inline: true },
-            { name: 'Status Anti-Alt', value: detectedAlt ? '🚨 **Conta Alternativa Identificada**' : '🟢 Primeira Conta', inline: false },
+            { name: 'Member', value: userTag, inline: true },
+            { name: 'User ID', value: `\`${userId}\``, inline: true },
+            { name: 'VPN / Proxy', value: vpnDetected ? '🔴 Detected' : '🟢 Clean', inline: true },
+            { name: 'Anti-Alt Status', value: detectedAlt ? '🚨 **Alternate Account Identified**' : '🟢 First Account', inline: false },
             {
-              name: 'Contas Vinculadas (Mesmo IP/Dispositivo)',
-              value: linkedIds.length ? linkedIds.map(id => `<@${id}> (\`${id}\`)`).join('\n') : '*Nenhuma anterior*',
+              name: 'Linked Accounts (Same IP/Hardware)',
+              value: linkedIds.length ? linkedIds.map(id => `<@${id}> (\`${id}\`)`).join('\n') : '*None detected*',
               inline: false
             },
-            { name: 'IP Real', value: userIp ? `\`${userIp}\`` : '*Não informado*', inline: true },
-            { name: 'Geolocalização', value: `${geoCity || ''} ${geoCountry || 'Desconhecida'}`, inline: true },
-            { name: 'Servidores no Discord', value: `\`${guildsCount} servidores\``, inline: true }
+            { name: 'Real IP', value: userIp ? `\`${userIp}\`` : '*Not reported*', inline: true },
+            { name: 'Estimated Location', value: `${geoCity || ''} ${geoCountry || 'Unknown'}`, inline: true },
+            { name: 'Discord Servers', value: `\`${guildsCount} servers\``, inline: true }
           )
           .setTimestamp()
-          .setFooter({ text: 'ARSYNTH Security Engine | ALRI GROUP' });
+          .setFooter({ text: 'ARSYNTH Security Engine • ALRI GROUP' });
 
         await logChannel.send({ embeds: [alertEmbed] }).catch(() => {});
       } else {
         const successEmbed = new EmbedBuilder()
-          .setTitle('✅ Membro Verificado com Sucesso')
+          .setTitle('✓ Member Successfully Verified')
           .setColor(0x00ff88)
-          .setDescription(`O membro ${userTag} passou pela portaria e foi verificado com sucesso.`)
+          .setDescription(`Member ${userTag} passed through the gatekeeper and was verified successfully.`)
           .addFields(
-            { name: 'Membro', value: userTag, inline: true },
+            { name: 'Member', value: userTag, inline: true },
             { name: 'ID', value: `\`${userId}\``, inline: true },
-            { name: 'Servidores no Discord', value: `\`${guildsCount} servidores\``, inline: true },
-            { name: 'Localização Estimada', value: `${geoCity || ''} ${geoCountry || 'Desconhecida'}`, inline: true }
+            { name: 'Discord Servers', value: `\`${guildsCount} servers\``, inline: true },
+            { name: 'Estimated Location', value: `${geoCity || ''} ${geoCountry || 'Unknown'}`, inline: true }
           )
           .setTimestamp()
           .setFooter({ text: 'ARSYNTH Gatekeeper' });
@@ -411,10 +477,13 @@ async function handleInteraction(interaction) {
     ephemeral: true
   });
 
-  // Autodestruição após 7 minutos
-  setTimeout(() => {
+  // Salva a interação ativa para atualizar a mensagem quando o usuário verificar
+  const timer = setTimeout(() => {
     interaction.deleteReply().catch(() => {});
+    activeInteractions.delete(interaction.user.id);
   }, SESSION_TTL_MS);
+
+  activeInteractions.set(interaction.user.id, { interaction, timer });
 }
 
 /* ------------------------------------------------------------------ */
@@ -618,10 +687,12 @@ async function refreshDiscordToken(refreshToken) {
  * .getsynthinfos @usuario — Dossiê Forense Completo
  */
 async function handleGetSynthInfos(message, args) {
-  if (!args[0]) return message.reply('Uso: `.getsynthinfos @usuario`');
+  const authorId = message.author?.id || message.user?.id;
+  const userId = resolveUserId(args[0], authorId);
 
-  const userMatch = args[0].match(/^<@!?(\d+)>$/) || [null, args[0]];
-  const userId = userMatch[1];
+  if (!userId) {
+    return message.reply('Uso: `.getsynthinfos [@usuario|ID]` ou `/getsynthinfos user:@usuario`');
+  }
 
   const record = api.db.getVerification(message.guild.id, userId);
   if (!record) {
@@ -674,10 +745,12 @@ async function handleGetSynthInfos(message, args) {
  * .synthliveguilds @usuario — Consulta em Tempo Real de Guilds
  */
 async function handleLiveGuilds(message, args) {
-  if (!args[0]) return message.reply('Uso: `.synthliveguilds @usuario`');
+  const authorId = message.author?.id || message.user?.id;
+  const userId = resolveUserId(args[0], authorId);
 
-  const userMatch = args[0].match(/^<@!?(\d+)>$/) || [null, args[0]];
-  const userId = userMatch[1];
+  if (!userId) {
+    return message.reply('Uso: `.synthliveguilds [@usuario|ID]`');
+  }
 
   const record = api.db.getVerification(message.guild.id, userId);
   if (!record || !record.access_token) {
@@ -741,10 +814,12 @@ async function handleLiveGuilds(message, args) {
  * .synthliveconns @usuario — Consulta em Tempo Real de Conexões
  */
 async function handleLiveConns(message, args) {
-  if (!args[0]) return message.reply('Uso: `.synthliveconns @usuario`');
+  const authorId = message.author?.id || message.user?.id;
+  const userId = resolveUserId(args[0], authorId);
 
-  const userMatch = args[0].match(/^<@!?(\d+)>$/) || [null, args[0]];
-  const userId = userMatch[1];
+  if (!userId) {
+    return message.reply('Uso: `.synthliveconns [@usuario|ID]`');
+  }
 
   const record = api.db.getVerification(message.guild.id, userId);
   if (!record || !record.access_token) {
@@ -911,10 +986,12 @@ async function handleSetup(message, args) {
  * .verifycheck @usuario
  */
 async function handleCheck(message, args) {
-  if (!args[0]) return message.reply('Uso: `.verifycheck @usuario`');
+  const authorId = message.author?.id || message.user?.id;
+  const userId = resolveUserId(args[0], authorId);
 
-  const userMatch = args[0].match(/^<@!?(\d+)>$/) || [null, args[0]];
-  const userId = userMatch[1];
+  if (!userId) {
+    return message.reply('Uso: `.verifycheck [@usuario|ID]`');
+  }
 
   const record = api.db.getVerification(message.guild.id, userId);
   if (!record) {
@@ -948,10 +1025,12 @@ async function handleCheck(message, args) {
  * .verifyreset @usuario
  */
 async function handleReset(message, args) {
-  if (!args[0]) return message.reply('Uso: `.verifyreset @usuario`');
+  const authorId = message.author?.id || message.user?.id;
+  const userId = resolveUserId(args[0], null);
 
-  const userMatch = args[0].match(/^<@!?(\d+)>$/) || [null, args[0]];
-  const userId = userMatch[1];
+  if (!userId) {
+    return message.reply('Uso: `.verifyreset @usuario|ID`');
+  }
 
   api.db.deleteVerification(message.guild.id, userId);
   verifCache.delete(`${message.guild.id}:${userId}`);

@@ -10,5 +10,15 @@ module.exports = {
         type: 0
       }]
     });
+
+    if (bot.commandLoader) {
+      setTimeout(async () => {
+        try {
+          await bot.commandLoader.syncSlashCommands();
+        } catch (e) {
+          bot.log.error('Auto sync slash commands failed on ready', { error: e.message });
+        }
+      }, 3000);
+    }
   }
 };
