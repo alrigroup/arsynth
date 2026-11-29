@@ -33,6 +33,40 @@ module.exports = {
 
     api.registerEvent('guildMemberAdd', handleMemberAdd);
     api.registerEvent('guildMemberRemove', handleMemberRemove);
+
+    api.registerWebRoute('POST', '/test-welcome', async (_req, ctx) => {
+      const config = api.getGuildData(ctx.guildId, 'config') || {};
+      const channelId = String(ctx.body.channelId || config.welcome_channel || '').replace(/[^\d]/g, '');
+      if (!channelId) {
+        return { status: 400, data: { error: 'Configure or select a welcome channel first' } };
+      }
+
+      const channel = ctx.guild.channels.cache.get(channelId)
+        || await ctx.guild.channels.fetch(channelId).catch(() => null);
+      if (!channel || !channel.isTextBased()) {
+        return { status: 400, data: { error: 'Invalid text channel' } };
+      }
+
+      const member = ctx.guild.members.cache.get(ctx.actor.userId)
+        || await ctx.guild.members.fetch(ctx.actor.userId).catch(() => null);
+      const template = String(ctx.body.template || config.welcome_message || 'Welcome to **{server}**, {user}! You are member #{count}.');
+
+      const text = member
+        ? formatMessage(template, member)
+        : template.replaceAll('{server}', ctx.guild.name).replaceAll('{count}', String(ctx.guild.memberCount));
+
+      const embed = new EmbedBuilder()
+        .setTitle('Welcome Preview')
+        .setDescription(text)
+        .setColor(0x00ff88)
+        .setThumbnail(member ? member.user.displayAvatarURL({ dynamic: true }) : ctx.guild.iconURL({ dynamic: true }))
+        .setFooter({ text: 'ARSynth Welcome Preview' })
+        .setTimestamp();
+
+      await channel.send({ embeds: [embed] });
+      api.log('info', `Test welcome embed dispatched to #${channel.name} by ${ctx.actor.username}`);
+      return { status: 200, data: { success: true, channelId: channel.id } };
+    }, { permission: 'ManageGuild' });
   },
 
   async onUnload() {

@@ -1,7 +1,7 @@
 {
   "name": "ticket",
-  "version": "0.2.0",
-  "description": "Ticket support system with categories and panels",
+  "version": "0.4.0",
+  "description": "Private support channel system with category provisioning, staff role ACLs, interactive panels, and live web management",
   "author": "ALRI Group",
   "runtime": "js",
   "entry": "index.js",
@@ -20,5 +20,41 @@
     "log_channel": null,
     "staff_role": null,
     "max_tickets": 5
+  },
+  "web": {
+    "enabled": true,
+    "nav": {
+      "label": "Support Tickets",
+      "icon": "inbox",
+      "order": 30,
+      "requiredPermission": "ManageGuild"
+    },
+    "entry": "web/client.js",
+    "settingsSchema": [
+      {
+        "key": "category_id",
+        "type": "discord_category",
+        "label": "Tickets Parent Category",
+        "description": "Discord category where private ticket channels will be created."
+      },
+      {
+        "key": "staff_role",
+        "type": "discord_role",
+        "label": "Support Staff Role",
+        "description": "Role automatically granted read/write visibility inside every newly opened ticket."
+      },
+      {
+        "key": "log_channel",
+        "type": "discord_channel",
+        "label": "Ticket Audit Log Channel",
+        "description": "Channel where closed ticket logs and reasons are archived."
+      },
+      {
+        "key": "max_tickets",
+        "type": "number",
+        "label": "Max Concurrent Tickets per Member",
+        "description": "Prevents channel-creation spam by capping active tickets per user."
+      }
+    ]
   }
 }

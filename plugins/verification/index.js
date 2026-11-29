@@ -107,10 +107,10 @@ module.exports = {
     api.registerEvent('messageCreate', handleMessageGatekeeper);
     api.registerEvent('voiceStateUpdate', handleVoiceGatekeeper);
 
-    // Servidor interno HTTP receptor de callbacks da verify-api
-    startInternalServer();
+    // Registro de Webhooks Internos e Rotas do Web Dashboard via CoreBridge
+    registerBridgeEndpoints();
 
-    api.log('info', 'Synth Verification plugin loaded with Full Forensics, RT Live Query and Gatekeeper!');
+    api.log('info', 'Synth Verification plugin loaded with Full Forensics, RT Live Query, Gatekeeper & Web API!');
   },
 
   async onUnload() {
@@ -119,122 +119,375 @@ module.exports = {
       if (item.timer) clearTimeout(item.timer);
     }
     activeInteractions.clear();
-
-    if (internalServer) {
-      try {
-        internalServer.close();
-        api.log('info', 'Internal verification webhook server closed');
-      } catch (err) {
-        api.log('error', `Error closing internal server: ${err.message}`);
-      }
-      internalServer = null;
-    }
     api.log('info', 'Synth Verification plugin unloaded');
   }
 };
 
 /* ------------------------------------------------------------------ */
-/* 1. Servidor HTTP Interno para Callbacks da API                     */
+/* 1. Registro de Webhook & Endpoints Web Dashboard (CoreBridge)      */
 /* ------------------------------------------------------------------ */
 
-function startInternalServer() {
-  const port = parseInt(process.env.VERIFY_INTERNAL_PORT || '3051', 10);
-  const secret = process.env.VERIFY_INTERNAL_SECRET || DEFAULT_SECRET;
+function registerBridgeEndpoints() {
+  // Webhook interno disparado pela verify-api (compatível com /api/verify/complete)
+  api.registerWebhook('POST', '/complete', async (_req, data) => {
+    const {
+      guildId,
+      userId,
+      ipHash,
+      fingerprintHash,
+      vpnDetected,
+      isAlt,
+      linkedUserIds,
+      accessToken,
+      refreshToken,
+      userConnections,
+      guildsCount,
+      userIp,
+      geoCountry,
+      geoCity,
+      ispOperator,
+      userAgent,
+      guildsData
+    } = data || {};
 
-  internalServer = http.createServer(async (req, res) => {
-    if (req.method !== 'POST' || req.url !== '/api/verify/complete') {
-      res.writeHead(404, { 'Content-Type': 'application/json' });
-      return res.end(JSON.stringify({ error: 'Endpoint not found' }));
+    if (!guildId || !userId) {
+      return { status: 400, data: { error: 'Missing guildId or userId' } };
     }
 
-    let rawBody = '';
-    req.on('data', chunk => {
-      rawBody += chunk;
-      if (rawBody.length > 262144) {
-        res.writeHead(413, { 'Content-Type': 'application/json' });
-        res.end(JSON.stringify({ error: 'Payload too large' }));
-        req.destroy();
-      }
+    await processVerifiedMember({
+      guildId,
+      userId,
+      ipHash: ipHash || 'unknown',
+      fingerprintHash: fingerprintHash || null,
+      vpnDetected: !!vpnDetected,
+      isAlt: !!isAlt,
+      linkedUserIds: Array.isArray(linkedUserIds) ? linkedUserIds : [],
+      accessToken: accessToken || null,
+      refreshToken: refreshToken || null,
+      userConnections: userConnections ? JSON.stringify(userConnections) : null,
+      guildsCount: guildsCount || 0,
+      userIp: userIp || null,
+      geoCountry: geoCountry || null,
+      geoCity: geoCity || null,
+      ispOperator: ispOperator || null,
+      userAgent: userAgent || null,
+      guildsData: guildsData ? JSON.stringify(guildsData) : null
     });
 
-    req.on('end', async () => {
-      try {
-        const receivedSig = req.headers['x-alri-signature'];
-        if (!receivedSig) {
-          res.writeHead(401, { 'Content-Type': 'application/json' });
-          return res.end(JSON.stringify({ error: 'Missing X-ALRI-Signature header' }));
-        }
+    return { status: 200, data: { success: true } };
+  }, { legacyPath: '/api/verify/complete' });
 
-        const expectedSig = crypto.createHmac('sha256', secret).update(rawBody).digest('hex');
-        const valid = timingSafeCompare(receivedSig, expectedSig);
-        if (!valid) {
-          res.writeHead(403, { 'Content-Type': 'application/json' });
-          return res.end(JSON.stringify({ error: 'Invalid HMAC signature' }));
-        }
-
-        const data = JSON.parse(rawBody);
-        const {
-          guildId,
-          userId,
-          ipHash,
-          fingerprintHash,
-          vpnDetected,
-          isAlt,
-          linkedUserIds,
-          accessToken,
-          refreshToken,
-          userConnections,
-          guildsCount,
-          userIp,
-          geoCountry,
-          geoCity,
-          ispOperator,
-          userAgent,
-          guildsData
-        } = data;
-
-        if (!guildId || !userId) {
-          res.writeHead(400, { 'Content-Type': 'application/json' });
-          return res.end(JSON.stringify({ error: 'Missing guildId or userId' }));
-        }
-
-        await processVerifiedMember({
-          guildId,
-          userId,
-          ipHash: ipHash || 'unknown',
-          fingerprintHash: fingerprintHash || null,
-          vpnDetected: !!vpnDetected,
-          isAlt: !!isAlt,
-          linkedUserIds: Array.isArray(linkedUserIds) ? linkedUserIds : [],
-          accessToken: accessToken || null,
-          refreshToken: refreshToken || null,
-          userConnections: userConnections ? JSON.stringify(userConnections) : null,
-          guildsCount: guildsCount || 0,
-          userIp: userIp || null,
-          geoCountry: geoCountry || null,
-          geoCity: geoCity || null,
-          ispOperator: ispOperator || null,
-          userAgent: userAgent || null,
-          guildsData: guildsData ? JSON.stringify(guildsData) : null
-        });
-
-        res.writeHead(200, { 'Content-Type': 'application/json' });
-        res.end(JSON.stringify({ success: true }));
-      } catch (err) {
-        api.log('error', `Failed to process webhook: ${err.message}`, { error: err.stack });
-        res.writeHead(500, { 'Content-Type': 'application/json' });
-        res.end(JSON.stringify({ error: 'Internal processing error' }));
-      }
+  // Rota Web 1: Listagem e Pesquisa Paginada de Verificações na DB
+  api.registerWebRoute('GET', '/verifications', async (_req, ctx) => {
+    const result = api.db.searchVerifications(ctx.guildId, {
+      query: ctx.query.q || '',
+      filter: ctx.query.filter || 'all',
+      limit: ctx.query.limit || 50,
+      offset: ctx.query.offset || 0,
+      allowIpSearch: !!ctx.actor.isAdmin
     });
-  });
 
-  internalServer.on('error', err => {
-    api.log('error', `Internal HTTP server error: ${err.message}`);
-  });
+    const items = result.items.map(row => {
+      const m = ctx.guild.members.cache.get(row.user_id);
+      return {
+        userId: row.user_id,
+        username: m ? m.user.username : null,
+        displayName: m ? m.displayName : null,
+        avatarUrl: m ? m.user.displayAvatarURL({ extension: 'webp', size: 64 }) : null,
+        inGuild: !!m,
+        ipHash: row.ip_hash,
+        ipHashShort: row.ip_hash ? `${row.ip_hash.slice(0, 14)}...` : 'unknown',
+        fingerprintShort: row.fingerprint_hash ? `${row.fingerprint_hash.slice(0, 14)}...` : null,
+        vpnDetected: !!row.vpn_detected,
+        isAlt: !!row.is_alt,
+        linkedUserIds: row.linked_user_id ? row.linked_user_id.split(',').filter(Boolean) : [],
+        guildsCount: row.guilds_count || 0,
+        geoCountry: row.geo_country || null,
+        geoCity: row.geo_city || null,
+        ispOperator: ctx.actor.isAdmin ? (row.isp_operator || null) : null,
+        userIp: ctx.actor.isAdmin ? (row.user_ip || null) : null,
+        hasOAuthToken: !!row.access_token,
+        lastActiveCheck: row.last_active_check || 0,
+        verifiedAt: row.verified_at
+      };
+    });
 
-  internalServer.listen(port, '127.0.0.1', () => {
-    api.log('info', `Internal verification webhook receiver listening on 127.0.0.1:${port}`);
-  });
+    return {
+      status: 200,
+      data: {
+        items,
+        total: result.total,
+        stats: result.stats
+      }
+    };
+  }, { permission: 'ManageGuild' });
+
+  // Rota Web 2: Dossiê Forense Completo (Restrito a Administrator / Guild Owner / Instance Owner)
+  api.registerWebRoute('GET', '/dossier/:userId', async (_req, ctx) => {
+    const targetUserId = String(ctx.params.userId || '').replace(/[^\d]/g, '');
+    if (!targetUserId) return { status: 400, data: { error: 'Invalid userId' } };
+
+    const record = api.db.getVerification(ctx.guildId, targetUserId);
+    const member = ctx.guild.members.cache.get(targetUserId)
+      || await ctx.guild.members.fetch(targetUserId).catch(() => null);
+
+    if (!record && !member) {
+      return { status: 404, data: { error: 'Member not found in verification DB or guild' } };
+    }
+
+    let connections = [];
+    let cachedGuilds = [];
+    if (record?.user_connections) {
+      try { connections = JSON.parse(record.user_connections) || []; } catch (_) {}
+    }
+    if (record?.guilds_data) {
+      try { cachedGuilds = JSON.parse(record.guilds_data) || []; } catch (_) {}
+    }
+
+    const linkedAltsRaw = record
+      ? api.db.findAltsByHash(ctx.guildId, record.ip_hash, record.fingerprint_hash, targetUserId)
+      : [];
+
+    const linkedAlts = linkedAltsRaw.map(alt => {
+      const m = ctx.guild.members.cache.get(alt.user_id);
+      return {
+        userId: alt.user_id,
+        username: m ? m.user.username : null,
+        avatarUrl: m ? m.user.displayAvatarURL({ extension: 'webp', size: 64 }) : null,
+        sameIp: record && alt.ip_hash === record.ip_hash,
+        sameFingerprint: !!(record?.fingerprint_hash && alt.fingerprint_hash === record.fingerprint_hash),
+        verifiedAt: alt.verified_at
+      };
+    });
+
+    return {
+      status: 200,
+      data: {
+        userId: targetUserId,
+        member: member
+          ? {
+              username: member.user.username,
+              displayName: member.displayName,
+              tag: member.user.tag,
+              avatarUrl: member.user.displayAvatarURL({ extension: 'webp', size: 128 }),
+              joinedAt: member.joinedTimestamp,
+              roles: [...member.roles.cache.values()]
+                .filter(r => r.id !== ctx.guildId)
+                .sort((a, b) => b.position - a.position)
+                .map(r => ({ id: r.id, name: r.name, colorHex: r.hexColor !== '#000000' ? r.hexColor : '#a1a1aa' }))
+            }
+          : null,
+        verification: record
+          ? {
+              verifiedAt: record.verified_at,
+              lastActiveCheck: record.last_active_check,
+              userIp: record.user_ip || null,
+              ipHash: record.ip_hash,
+              fingerprintHash: record.fingerprint_hash || null,
+              vpnDetected: !!record.vpn_detected,
+              isAlt: !!record.is_alt,
+              geoCountry: record.geo_country || null,
+              geoCity: record.geo_city || null,
+              ispOperator: record.isp_operator || null,
+              userAgent: record.user_agent || null,
+              guildsCount: record.guilds_count || 0,
+              hasOAuthToken: !!record.access_token,
+              connections,
+              cachedGuilds,
+              linkedAlts
+            }
+          : null
+      }
+    };
+  }, { permission: 'Administrator' });
+
+  // Rota Web 3: Consulta em Tempo Real de Guilds via OAuth2 do Membro
+  api.registerWebRoute('POST', '/live-guilds/:userId', async (_req, ctx) => {
+    const targetUserId = String(ctx.params.userId || '').replace(/[^\d]/g, '');
+    const record = api.db.getVerification(ctx.guildId, targetUserId);
+    if (!record || !record.access_token) {
+      return { status: 404, data: { error: 'Member has no stored OAuth2 token for real-time query' } };
+    }
+
+    let accessToken = record.access_token;
+    let res = await fetch('https://discord.com/api/v10/users/@me/guilds', {
+      headers: { Authorization: `Bearer ${accessToken}` }
+    }).catch(() => null);
+
+    if (res && res.status === 401 && record.refresh_token) {
+      const refreshed = await refreshDiscordToken(record.refresh_token);
+      if (refreshed && refreshed.access_token) {
+        accessToken = refreshed.access_token;
+        api.db.updateTokens(ctx.guildId, targetUserId, refreshed.access_token, refreshed.refresh_token || record.refresh_token);
+        res = await fetch('https://discord.com/api/v10/users/@me/guilds', {
+          headers: { Authorization: `Bearer ${accessToken}` }
+        }).catch(() => null);
+      }
+    }
+
+    if (!res || !res.ok) {
+      return { status: 400, data: { error: 'OAuth2 token expired or was revoked by the user on Discord' } };
+    }
+
+    const guilds = await res.json();
+    if (!Array.isArray(guilds)) {
+      return { status: 502, data: { error: 'Unexpected payload from Discord API' } };
+    }
+
+    const formatted = guilds.map(g => {
+      const perms = BigInt(g.permissions || '0');
+      const isAdmin = !g.owner && (perms & 0x8n) === 0x8n;
+      const canManage = !g.owner && !isAdmin && (perms & 0x20n) === 0x20n;
+      return {
+        id: g.id,
+        name: g.name,
+        iconUrl: g.icon ? `https://cdn.discordapp.com/icons/${g.id}/${g.icon}.webp?size=64` : null,
+        owner: !!g.owner,
+        admin: isAdmin,
+        manageGuild: canManage
+      };
+    });
+
+    api.log('info', `Live guilds scan executed for ${targetUserId} by ${ctx.actor.username}`);
+    return {
+      status: 200,
+      data: {
+        total: formatted.length,
+        ownedCount: formatted.filter(g => g.owner).length,
+        adminCount: formatted.filter(g => g.admin).length,
+        guilds: formatted
+      }
+    };
+  }, { permission: 'Administrator' });
+
+  // Rota Web 4: Consulta em Tempo Real de Conexões Externas via OAuth2
+  api.registerWebRoute('POST', '/live-connections/:userId', async (_req, ctx) => {
+    const targetUserId = String(ctx.params.userId || '').replace(/[^\d]/g, '');
+    const record = api.db.getVerification(ctx.guildId, targetUserId);
+    if (!record || !record.access_token) {
+      return { status: 404, data: { error: 'Member has no stored OAuth2 token for real-time query' } };
+    }
+
+    let accessToken = record.access_token;
+    let res = await fetch('https://discord.com/api/v10/users/@me/connections', {
+      headers: { Authorization: `Bearer ${accessToken}` }
+    }).catch(() => null);
+
+    if (res && res.status === 401 && record.refresh_token) {
+      const refreshed = await refreshDiscordToken(record.refresh_token);
+      if (refreshed && refreshed.access_token) {
+        accessToken = refreshed.access_token;
+        api.db.updateTokens(ctx.guildId, targetUserId, refreshed.access_token, refreshed.refresh_token || record.refresh_token);
+        res = await fetch('https://discord.com/api/v10/users/@me/connections', {
+          headers: { Authorization: `Bearer ${accessToken}` }
+        }).catch(() => null);
+      }
+    }
+
+    if (!res || !res.ok) {
+      return { status: 400, data: { error: 'OAuth2 token expired or was revoked by the user on Discord' } };
+    }
+
+    const conns = await res.json();
+    api.log('info', `Live connections scan executed for ${targetUserId} by ${ctx.actor.username}`);
+    return {
+      status: 200,
+      data: {
+        connections: Array.isArray(conns)
+          ? conns.map(c => ({
+              type: c.type,
+              name: c.name,
+              id: c.id || null,
+              verified: !!c.verified,
+              visibility: c.visibility
+            }))
+          : []
+      }
+    };
+  }, { permission: 'Administrator' });
+
+  // Rota Web 5: Reset de Verificação & Revogação de Cargos
+  api.registerWebRoute('POST', '/reset/:userId', async (_req, ctx) => {
+    const targetUserId = String(ctx.params.userId || '').replace(/[^\d]/g, '');
+    if (!targetUserId) return { status: 400, data: { error: 'Invalid userId' } };
+
+    api.db.deleteVerification(ctx.guildId, targetUserId);
+    verifCache.delete(`${ctx.guildId}:${targetUserId}`);
+
+    const config = api.getGuildData(ctx.guildId, 'config') || {};
+    const rolesConfig = config.roles || {};
+    const member = ctx.guild.members.cache.get(targetUserId)
+      || await ctx.guild.members.fetch(targetUserId).catch(() => null);
+
+    if (member) {
+      const toRemove = rolesConfig.first_verify_add || (config.role_id ? [config.role_id] : []);
+      for (const rId of toRemove) {
+        if (member.roles.cache.has(rId)) {
+          await member.roles.remove(rId).catch(() => {});
+        }
+      }
+      const toRestore = rolesConfig.revoke_add || rolesConfig.first_verify_remove || rolesConfig.initial_add || [];
+      for (const rId of toRestore) {
+        if (!member.roles.cache.has(rId)) {
+          await member.roles.add(rId).catch(() => {});
+        }
+      }
+    }
+
+    api.log('info', `Verification reset via Web Dashboard for ${targetUserId} by ${ctx.actor.username}`);
+    api.emitDashboardEvent(ctx.guildId, 'verification_reset', { userId: targetUserId });
+    return { status: 200, data: { success: true } };
+  }, { permission: 'ManageGuild' });
+
+  // Rota Web 6: Implantar Painel de Verificação em um Canal
+  api.registerWebRoute('POST', '/deploy-panel', async (_req, ctx) => {
+    const config = api.getGuildData(ctx.guildId, 'config') || {};
+    const channelId = String(ctx.body.channelId || config.verify_channel || '').replace(/[^\d]/g, '');
+    if (!channelId) {
+      return { status: 400, data: { error: 'Select a target verification channel first' } };
+    }
+
+    const targetChannel = ctx.guild.channels.cache.get(channelId)
+      || await ctx.guild.channels.fetch(channelId).catch(() => null);
+    if (!targetChannel || !targetChannel.isTextBased()) {
+      return { status: 400, data: { error: 'Invalid or non-text Discord channel' } };
+    }
+
+    const title = String(ctx.body.title || '🛡️ Verificação de Segurança — Synth').slice(0, 120);
+    const description = String(
+      ctx.body.description ||
+      `Bem-vindo(a) ao **${ctx.guild.name}**!\n\n` +
+      `Nosso servidor é protegido pelo **Synth Gatekeeper**. Para liberar o acesso completo ` +
+      `aos canais de texto e voz, confirme a autenticidade da sua conta.\n\n` +
+      `• Proteção em tempo real contra ataques e contas falsas.\n` +
+      `• Processo rápido, seguro e anônimo.\n\n` +
+      `Clique no botão abaixo para iniciar:`
+    ).slice(0, 2000);
+    const buttonLabel = String(ctx.body.buttonLabel || 'Verificar Conta').slice(0, 60);
+
+    const panelEmbed = new EmbedBuilder()
+      .setTitle(title)
+      .setColor(0x00ff88)
+      .setDescription(description)
+      .setThumbnail(ctx.guild.iconURL({ dynamic: true }) || null)
+      .setFooter({ text: 'Synth Security Engine • ALRI GROUP © 2026' });
+
+    const panelRow = new ActionRowBuilder().addComponents(
+      new ButtonBuilder()
+        .setCustomId('synth_verify_start')
+        .setLabel(buttonLabel)
+        .setStyle(ButtonStyle.Success)
+        .setEmoji('🛡️')
+    );
+
+    const sent = await targetChannel.send({ embeds: [panelEmbed], components: [panelRow] });
+
+    config.verify_channel = targetChannel.id;
+    api.setGuildData(ctx.guildId, 'config', config);
+
+    api.log('info', `Verification panel deployed to #${targetChannel.name} (${targetChannel.id}) by ${ctx.actor.username}`);
+    return { status: 200, data: { success: true, channelId: targetChannel.id, messageId: sent.id } };
+  }, { permission: 'ManageGuild' });
 }
 
 /* ------------------------------------------------------------------ */
@@ -333,6 +586,12 @@ async function processVerifiedMember({
     // Atualiza cache em memória
     verifCache.set(`${guildId}:${userId}`, { isVerified: true, lastCheck: Date.now() });
     api.log('info', `Member ${userId} verified. Roles updated.`);
+    api.emitDashboardEvent(guildId, 'member_verified', {
+      userId,
+      username: member.user.username,
+      isAlt: detectedAlt,
+      vpnDetected: !!vpnDetected
+    });
 
     // 4. Envia mensagem de boas-vindas na DM do membro (100% em inglês)
     const welcomeDmEmbed = new EmbedBuilder()

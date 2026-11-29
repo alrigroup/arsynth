@@ -5,6 +5,7 @@ const DB = require('./database');
 const CommandLoader = require('../commands/loader');
 const EventLoader = require('../events/loader');
 const PluginLoader = require('../plugins/loader');
+const CoreBridge = require('./bridge');
 
 const INTENT_MAP = {
   Guilds: GatewayIntentBits.Guilds,
@@ -28,6 +29,7 @@ class Bot {
     this.commandLoader = null;
     this.eventLoader = null;
     this.pluginLoader = null;
+    this.bridge = null;
     this._running = false;
     this._stopping = false;
     this._cooldownSweep = null;
@@ -46,6 +48,7 @@ class Bot {
       .filter(Boolean);
 
     this.client = new Client({ intents });
+    this.bridge = new CoreBridge(this);
 
     this.commandLoader = new CommandLoader(this);
     this.eventLoader = new EventLoader(this);
@@ -54,6 +57,7 @@ class Bot {
     await this.commandLoader.loadAll();
     await this.eventLoader.loadAll();
     await this.pluginLoader.loadAll();
+    await this.bridge.start();
 
     const token = process.env.DISCORD_TOKEN;
     if (!token) {
@@ -93,6 +97,7 @@ class Bot {
       clearInterval(this._cooldownSweep);
       this._cooldownSweep = null;
     }
+    if (this.bridge) await this.bridge.stop();
     if (this.pluginLoader) await this.pluginLoader.unloadAll();
     if (this.eventLoader) this.eventLoader.unloadAll();
     if (this.client) this.client.destroy();

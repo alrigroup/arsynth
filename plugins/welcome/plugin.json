@@ -1,7 +1,7 @@
 {
   "name": "welcome",
-  "version": "0.2.0",
-  "description": "Welcome messages and auto-role for new members",
+  "version": "0.4.0",
+  "description": "Automated member onboarding, multi-role auto-assignment, welcome/goodbye embeds and template interpolation",
   "author": "ALRI Group",
   "runtime": "js",
   "entry": "index.js",
@@ -17,7 +17,50 @@
   "config": {
     "welcome_channel": null,
     "welcome_message": "Welcome to **{server}**, {user}! You are member #{count}.",
+    "goodbye_channel": null,
     "goodbye_message": null,
-    "auto_role": null
+    "auto_role": []
+  },
+  "web": {
+    "enabled": true,
+    "nav": {
+      "label": "Welcome & Auto-Role",
+      "icon": "users",
+      "order": 20,
+      "requiredPermission": "ManageGuild"
+    },
+    "entry": "web/client.js",
+    "settingsSchema": [
+      {
+        "key": "auto_role",
+        "type": "discord_role_multi",
+        "label": "Auto-Roles on Member Join",
+        "description": "Roles assigned automatically when any human user joins the Discord server."
+      },
+      {
+        "key": "welcome_channel",
+        "type": "discord_channel",
+        "label": "Welcome Announcements Channel",
+        "description": "Text channel where welcome embeds are posted."
+      },
+      {
+        "key": "welcome_message",
+        "type": "textarea",
+        "label": "Welcome Message Template",
+        "description": "Supports {user}, {username}, {server}, and {count} placeholders."
+      },
+      {
+        "key": "goodbye_channel",
+        "type": "discord_channel",
+        "label": "Goodbye Channel (Optional)",
+        "description": "Text channel where departure notifications are sent."
+      },
+      {
+        "key": "goodbye_message",
+        "type": "textarea",
+        "label": "Goodbye Message Template (Optional)",
+        "description": "Supports {user}, {username}, {server}, and {count} placeholders."
+      }
+    ]
   }
 }

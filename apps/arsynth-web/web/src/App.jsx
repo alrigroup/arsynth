@@ -10,11 +10,13 @@
 import React, { useState, useEffect } from 'react';
 import Landing from './pages/Landing';
 import Verify from './pages/Verify';
+import Dashboard from './pages/Dashboard';
 
 export default function App() {
   const [currentPath, setCurrentPath] = useState(window.location.pathname);
   const searchParams = new URLSearchParams(window.location.search);
-  const isVerify = currentPath.startsWith('/verify') || searchParams.has('session') || searchParams.has('status') || searchParams.has('error');
+  const isDashboard = currentPath.startsWith('/dashboard');
+  const isVerify = !isDashboard && (currentPath.startsWith('/verify') || searchParams.has('session') || searchParams.has('status') || searchParams.has('error'));
 
   useEffect(() => {
     const onLocationChange = () => {
@@ -28,7 +30,7 @@ export default function App() {
     <>
       <div className="bg-grid-overlay"></div>
       <div className="atmospheric-aura"></div>
-      {isVerify ? <Verify /> : <Landing />}
+      {isDashboard ? <Dashboard /> : (isVerify ? <Verify /> : <Landing />)}
     </>
   );
 }

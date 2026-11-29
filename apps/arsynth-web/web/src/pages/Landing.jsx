@@ -38,6 +38,7 @@ export default function Landing() {
             <a href="#comparison">Comparison</a>
             <a href="#plugins">Plugins</a>
             <a href="https://github.com/alrigroup/arsynth" target="_blank" rel="noopener noreferrer">GitHub</a>
+            <a href="/dashboard" className="nav-dash-pill">Dashboard →</a>
           </div>
         </nav>
       </header>

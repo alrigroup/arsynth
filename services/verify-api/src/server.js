@@ -14,6 +14,8 @@ const net = require('net');
 const path = require('path');
 const fs = require('fs');
 const { checkVpn } = require('./services/vpnCheck');
+const { handleDashboardAuth } = require('./services/dashboardAuth');
+const { handleDashboardProxy } = require('./services/dashboardProxy');
 
 // Carrega variáveis de ambiente (.env local ou raiz)
 const rootEnvPath = path.resolve(__dirname, '../../../.env');
@@ -162,6 +164,23 @@ const server = http.createServer(async (req, res) => {
   if ((pathname === '/health' || pathname === '/api/health') && req.method === 'GET') {
     res.writeHead(200, { 'Content-Type': 'application/json' });
     return res.end(JSON.stringify({ status: 'ok', service: 'synth-verify-api', engine: 'ARSYNTH' }));
+  }
+
+  // Rotas do Sovereign Web Dashboard (BFF Auth + Proxy)
+  if (pathname.startsWith('/api/dashboard/')) {
+    const authHandled = await handleDashboardAuth(req, res, pathname, parsedUrl, {
+      WEB_URL,
+      API_URL,
+      CLIENT_ID,
+      CLIENT_SECRET
+    });
+    if (authHandled !== false) return;
+
+    const proxyHandled = await handleDashboardProxy(req, res, pathname, parsedUrl);
+    if (proxyHandled !== false) return;
+
+    res.writeHead(404, { 'Content-Type': 'application/json' });
+    return res.end(JSON.stringify({ error: 'Dashboard route not found' }));
   }
 
   // Assets de mídia e recursos estáticos (vídeos, imagens, scripts adicionais)

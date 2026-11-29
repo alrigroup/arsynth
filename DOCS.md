@@ -827,4 +827,27 @@ The `formatMessage(template, member)` routine supports real-time interpolation:
 
 ---
 
+## 11. Sovereign Web Dashboard & Isomorphic Plugin System
+
+ARSYNTH v0.4+ includes a **BYOB (Bring Your Own Bot) Web Dashboard** at `/dashboard` (`apps/arsynth-web`) backed by the BFF in `services/verify-api` and the unified `CoreBridge` loopback server (`src/core/bridge.js`, `127.0.0.1:3051`).
+
+### 11.1 Creating a Full-Stack Plugin (Bot + Web)
+
+A plugin in `plugins/<name>/` can expose both Discord bot logic (`index.js`) and Web Dashboard UI (`plugin.json` + optional `web/client.js` & `web/style.css`):
+
+1. **Declarative Zero-Code UI (`plugin.json`)**:
+   Add a `"web"` block with `"enabled": true`, `"nav"`, and `"settingsSchema"`. Supported field types: `discord_channel`, `discord_category`, `discord_role`, `discord_role_multi`, `string`, `textarea`, `number`, `boolean`. The Dashboard automatically renders form controls with real-time bot role hierarchy validation.
+2. **Custom Interactive UI (`web/client.js`)**:
+   Export `export async function mount(container, sdk)` as a native ES Module. The `sdk` provides:
+   - `sdk.guild`: Guild metadata, `channels`, and `roles` (with `assignableByBot`).
+   - `sdk.actor`: Authenticated operator's RBAC flags (`isInstanceOwner`, `isAdmin`, `canManageGuild`, `permissions`).
+   - `sdk.plugin`: `getConfig()` and `saveConfig(patch)`.
+   - `sdk.api`: Authenticated CSRF-protected client (`get`, `post`, `put`, `del`) scoped to `/api/dashboard/guilds/:guildId/plugins/<name>/...`.
+   - `sdk.events.on(eventName, cb)`: Subscribe to live SSE events emitted via `api.emitDashboardEvent(guildId, eventName, payload)`.
+   - `sdk.ui`: Glassmorphism primitives (`createCard`, `createDataTable`, `createRolePicker`, `createChannelPicker`, `renderSettingsForm`).
+3. **Backend Web Routes (`index.js`)**:
+   Register authenticated guild-scoped routes via `api.registerWebRoute(method, subPath, handler, { permission })` and internal webhooks via `api.registerWebhook(method, subPath, handler, { legacyPath })`. All routes are automatically unregistered on `pluginLoader.unload()`.
+
+---
+
 <p align="center">© 2020-2026 ALRI Group — Sovereign Technology & Engineering. All rights reserved.</p>

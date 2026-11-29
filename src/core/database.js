@@ -225,6 +225,18 @@ class DB {
     );
   }
 
+  listPluginDataByPrefix(plugin, guildId, prefix = '') {
+    const rows = this._queryCore(
+      'SELECT key, value FROM plugin_data WHERE plugin = ? AND guild_id = ? AND key LIKE ?',
+      [plugin, guildId, `${prefix}%`]
+    );
+    return rows.map(r => {
+      let parsed = null;
+      try { parsed = JSON.parse(r.value); } catch (_) { parsed = r.value; }
+      return { key: r.key, value: parsed };
+    });
+  }
+
   /* ------------------------------------------------------------------ */
   /* Métodos Sharded para Operações de Verificação por Guilda           */
   /* ------------------------------------------------------------------ */
@@ -292,6 +304,103 @@ class DB {
     } finally {
       stmt.free();
     }
+  }
+
+  getVerificationStats(guildId) {
+    const g = this.getGuildDB(guildId);
+    if (!g) return { totalVerified: 0, totalAlts: 0, totalVpn: 0, last24h: 0 };
+
+    const cutoff24h = Math.floor(Date.now() / 1000) - 86400;
+    const stmt = g.db.prepare(
+      `SELECT
+         COUNT(*) AS total_verified,
+         COALESCE(SUM(CASE WHEN is_alt = 1 THEN 1 ELSE 0 END), 0) AS total_alts,
+         COALESCE(SUM(CASE WHEN vpn_detected = 1 THEN 1 ELSE 0 END), 0) AS total_vpn,
+         COALESCE(SUM(CASE WHEN verified_at >= ? THEN 1 ELSE 0 END), 0) AS last_24h
+       FROM member_verifications`
+    );
+    try {
+      stmt.bind([cutoff24h]);
+      const row = stmt.step() ? stmt.getAsObject() : {};
+      return {
+        totalVerified: Number(row.total_verified || 0),
+        totalAlts: Number(row.total_alts || 0),
+        totalVpn: Number(row.total_vpn || 0),
+        last24h: Number(row.last_24h || 0)
+      };
+    } finally {
+      stmt.free();
+    }
+  }
+
+  searchVerifications(guildId, opts = {}) {
+    const g = this.getGuildDB(guildId);
+    if (!g) {
+      return { items: [], total: 0, stats: { totalVerified: 0, totalAlts: 0, totalVpn: 0, last24h: 0 } };
+    }
+
+    const rawQ = String(opts.query || '').trim();
+    const likeQ = `%${rawQ}%`;
+    const allowIpSearch = opts.allowIpSearch ? 1 : 0;
+    const onlyAlts = opts.filter === 'alts' ? 1 : 0;
+    const onlyVpn = opts.filter === 'vpn' ? 1 : 0;
+    const onlyExpiredCheck = opts.filter === 'expired_check' ? 1 : 0;
+    const expiredCutoff = Math.floor(Date.now() / 1000) - 86400;
+    const limit = Math.min(Math.max(1, Number(opts.limit) || 50), 200);
+    const offset = Math.max(0, Number(opts.offset) || 0);
+
+    const filterParams = [
+      rawQ, likeQ, likeQ, likeQ, likeQ, likeQ, likeQ, allowIpSearch, likeQ,
+      onlyAlts,
+      onlyVpn,
+      onlyExpiredCheck, expiredCutoff
+    ];
+
+    const countStmt = g.db.prepare(
+      `SELECT COUNT(*) AS cnt
+       FROM member_verifications
+       WHERE (? = '' OR user_id LIKE ? OR ip_hash LIKE ? OR COALESCE(fingerprint_hash, '') LIKE ? OR COALESCE(geo_country, '') LIKE ? OR COALESCE(geo_city, '') LIKE ? OR COALESCE(isp_operator, '') LIKE ? OR (? = 1 AND COALESCE(user_ip, '') LIKE ?))
+         AND (? = 0 OR is_alt = 1)
+         AND (? = 0 OR vpn_detected = 1)
+         AND (? = 0 OR last_active_check < ?)`
+    );
+
+    let total = 0;
+    try {
+      countStmt.bind(filterParams);
+      if (countStmt.step()) {
+        total = Number(countStmt.getAsObject().cnt || 0);
+      }
+    } finally {
+      countStmt.free();
+    }
+
+    const dataStmt = g.db.prepare(
+      `SELECT *
+       FROM member_verifications
+       WHERE (? = '' OR user_id LIKE ? OR ip_hash LIKE ? OR COALESCE(fingerprint_hash, '') LIKE ? OR COALESCE(geo_country, '') LIKE ? OR COALESCE(geo_city, '') LIKE ? OR COALESCE(isp_operator, '') LIKE ? OR (? = 1 AND COALESCE(user_ip, '') LIKE ?))
+         AND (? = 0 OR is_alt = 1)
+         AND (? = 0 OR vpn_detected = 1)
+         AND (? = 0 OR last_active_check < ?)
+       ORDER BY verified_at DESC
+       LIMIT ? OFFSET ?`
+    );
+
+    const items = [];
+    try {
+      dataStmt.bind([...filterParams, limit, offset]);
+      while (dataStmt.step()) {
+        items.push(dataStmt.getAsObject());
+      }
+    } finally {
+      dataStmt.free();
+    }
+
+    return {
+      items,
+      total,
+      stats: this.getVerificationStats(guildId)
+    };
   }
 
   findAltsByHash(guildId, ipHash, fingerprintHash, currentUserId) {
