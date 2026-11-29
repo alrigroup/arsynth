@@ -16,13 +16,19 @@ module.exports = {
     api.registerCommand('setwelcome', handleSetWelcome, {
       description: 'Set the welcome channel',
       usage: '.setwelcome #channel',
-      permissions: ['ManageGuild']
+      permissions: ['ManageGuild'],
+      options: [
+        { name: 'channel', type: 'CHANNEL', description: 'Canal para mensagens de boas-vindas', required: true }
+      ]
     });
 
     api.registerCommand('setrole', handleSetRole, {
       description: 'Define os cargos padrão para novos membros (aceita múltiplos cargos)',
       usage: '.setrole @cargo1 [@cargo2...]',
-      permissions: ['ManageGuild']
+      permissions: ['ManageGuild'],
+      options: [
+        { name: 'role', type: 'ROLE', description: 'Cargo inicial para novos membros', required: true }
+      ]
     });
 
     api.registerEvent('guildMemberAdd', handleMemberAdd);
@@ -53,9 +59,12 @@ async function handleMemberAdd(member, bot) {
     for (const rId of roleIds) {
       try {
         const role = member.guild.roles.cache.get(rId);
-        if (role) await member.roles.add(role);
+        if (role) {
+          await member.roles.add(role);
+          api.log('info', `Auto-role ${role.name} (${rId}) assigned to new member ${member.user.tag} (${member.id})`);
+        }
       } catch (e) {
-        api.log('error', `Failed to auto-role ${rId}: ${e.message}`);
+        api.log('error', `Failed to auto-role ${rId} on ${member.id}: ${e.message}`);
       }
     }
   }
@@ -66,9 +75,12 @@ async function handleMemberAdd(member, bot) {
     for (const rId of verifConfig.roles.initial_add) {
       try {
         const role = member.guild.roles.cache.get(rId);
-        if (role && !member.roles.cache.has(rId)) await member.roles.add(role);
+        if (role && !member.roles.cache.has(rId)) {
+          await member.roles.add(role);
+          api.log('info', `Initial verif role ${role.name} (${rId}) assigned to new member ${member.user.tag} (${member.id})`);
+        }
       } catch (e) {
-        api.log('error', `Failed to add initial verif role ${rId}: ${e.message}`);
+        api.log('error', `Failed to add initial verif role ${rId} on ${member.id}: ${e.message}`);
       }
     }
   }
@@ -126,19 +138,36 @@ async function handleTest(message, args, bot) {
 }
 
 async function handleSetWelcome(message, args, bot) {
-  const channel = message.mentions.channels.first();
-  if (!channel) return message.reply('Usage: `.setwelcome #channel`');
+  let channel = message.mentions?.channels?.first ? message.mentions.channels.first() : null;
+  if (!channel && args?.[0]) {
+    const cleanId = String(args[0]).replace(/[<#>]/g, '');
+    channel = message.guild.channels.cache.get(cleanId);
+  }
+  if (!channel) return message.reply('Uso: `.setwelcome #canal` ou `/setwelcome channel:#canal`');
 
   const config = api.getGuildData(message.guild.id, 'config') || {};
   config.welcome_channel = channel.id;
   api.setGuildData(message.guild.id, 'config', config);
 
-  message.reply(`Welcome channel set to ${channel}`);
+  message.reply(`✅ Canal de boas-vindas configurado para ${channel}`);
 }
 
 async function handleSetRole(message, args, bot) {
-  const roles = [...message.mentions.roles.values()];
-  if (!roles.length) return message.reply('Uso: `.setrole @cargo1 [@cargo2...]`');
+  let roles = [];
+  if (message.mentions?.roles?.size) {
+    roles = [...message.mentions.roles.values()];
+  }
+  if (!roles.length && args?.length) {
+    for (const arg of args) {
+      const cleanId = String(arg).replace(/[<@&>]/g, '');
+      const r = message.guild.roles.cache.get(cleanId);
+      if (r && !roles.some(existing => existing.id === r.id)) {
+        roles.push(r);
+      }
+    }
+  }
+
+  if (!roles.length) return message.reply('Uso: `.setrole @cargo1 [@cargo2...]` ou `/setrole role:@cargo`');
 
   const botMember = message.guild.members.me;
   const validRoleIds = [];

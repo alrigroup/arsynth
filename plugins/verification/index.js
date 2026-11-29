@@ -38,13 +38,23 @@ module.exports = {
     api.registerCommand('verifysetup', handleSetup, {
       description: 'Configura o canal de portaria e implanta o painel de verificação do Synth',
       usage: '.verifysetup #canal @cargo [#canal-logs]',
-      permissions: ['ManageGuild']
+      permissions: ['ManageGuild'],
+      options: [
+        { name: 'channel', type: 'CHANNEL', description: 'Canal onde o painel será enviado', required: true },
+        { name: 'role', type: 'ROLE', description: 'Cargo concedido após a verificação', required: true },
+        { name: 'log_channel', type: 'CHANNEL', description: 'Canal de logs da staff (opcional)', required: false }
+      ]
     });
 
     api.registerCommand('verifyroles', handleVerifyRoles, {
       description: 'Configura as transições de cargos (initial, onverify, onrevoke)',
       usage: '.verifyroles <initial|onverify|onrevoke> <add|remove> @cargo1 [@cargo2...]',
-      permissions: ['ManageGuild']
+      permissions: ['ManageGuild'],
+      options: [
+        { name: 'stage', type: 'STRING', description: 'Estágio: initial, onverify ou onrevoke', required: true },
+        { name: 'action', type: 'STRING', description: 'Ação: add ou remove', required: true },
+        { name: 'role', type: 'ROLE', description: 'Cargo para a regra de transição', required: true }
+      ]
     });
 
     api.registerCommand('verifycheck', handleCheck, {
@@ -295,15 +305,28 @@ async function processVerifiedMember({
     const toRemove = rolesConfig.first_verify_remove || [];
     for (const rId of toRemove) {
       if (member.roles.cache.has(rId)) {
-        await member.roles.remove(rId).catch(() => {});
+        try {
+          await member.roles.remove(rId);
+          api.log('info', `Removed unverified role ${rId} from member ${userId}`);
+        } catch (err) {
+          api.log('error', `Failed to remove role ${rId} from member ${userId}: ${err.message}`);
+        }
       }
     }
 
     // Adiciona cargos de autenticado / membro configurados
     const toAdd = rolesConfig.first_verify_add || (config.role_id ? [config.role_id] : []);
+    if (!toAdd.length) {
+      api.log('warn', `Member ${userId} verified, but no roles configured in guild ${guildId} to assign!`);
+    }
     for (const rId of toAdd) {
       if (!member.roles.cache.has(rId)) {
-        await member.roles.add(rId).catch(() => {});
+        try {
+          await member.roles.add(rId);
+          api.log('info', `Added verified role ${rId} to member ${userId}`);
+        } catch (err) {
+          api.log('error', `Failed to add role ${rId} to member ${userId}: ${err.message}`);
+        }
       }
     }
 
@@ -880,9 +903,21 @@ async function handleVerifyRoles(message, args) {
 
   const stage = args[0].toLowerCase();
   const action = args[1].toLowerCase();
-  const roles = [...message.mentions.roles.values()];
+  let roles = [];
+  if (message.mentions?.roles?.size) {
+    roles = [...message.mentions.roles.values()];
+  }
+  if (!roles.length) {
+    for (const arg of args.slice(2)) {
+      const cleanId = String(arg).replace(/[<@&>]/g, '');
+      const r = message.guild.roles.cache.get(cleanId);
+      if (r && !roles.some(existing => existing.id === r.id)) {
+        roles.push(r);
+      }
+    }
+  }
 
-  if (!roles.length) return message.reply('❌ Você deve mencionar pelo menos um cargo.');
+  if (!roles.length) return message.reply('❌ Você deve mencionar ou indicar pelo menos um cargo.');
 
   const config = api.getGuildData(message.guild.id, 'config') || {};
   if (!config.roles) config.roles = {};
@@ -913,16 +948,16 @@ async function handleVerifyRoles(message, args) {
  */
 async function handleSetup(message, args) {
   if (args.length < 2) {
-    return message.reply('Uso: `.verifysetup #canal @cargo [#logs-staff]`');
+    return message.reply('Uso: `.verifysetup #canal @cargo [#logs-staff]` ou `/verifysetup channel:#canal role:@cargo [log_channel:#logs]`');
   }
 
-  const channelMatch = args[0].match(/^<#(\d+)>$/) || [null, args[0]];
-  const roleMatch = args[1].match(/^<@&(\d+)>$/) || [null, args[1]];
-  const logMatch = args[2] ? (args[2].match(/^<#(\d+)>$/) || [null, args[2]]) : null;
+  const channelId = String(args[0]).replace(/[<#>]/g, '');
+  const roleId = String(args[1]).replace(/[<@&>]/g, '');
+  const logId = args[2] ? String(args[2]).replace(/[<#>]/g, '') : null;
 
-  const targetChannel = message.guild.channels.cache.get(channelMatch[1]);
-  const targetRole = message.guild.roles.cache.get(roleMatch[1]);
-  const logChannel = logMatch ? message.guild.channels.cache.get(logMatch[1]) : null;
+  const targetChannel = message.guild.channels.cache.get(channelId);
+  const targetRole = message.guild.roles.cache.get(roleId);
+  const logChannel = logId ? message.guild.channels.cache.get(logId) : null;
 
   if (!targetChannel) return message.reply('❌ Canal de verificação inválido.');
   if (!targetRole) return message.reply('❌ Cargo de verificação inválido.');

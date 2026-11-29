@@ -40,32 +40,39 @@ module.exports = {
       bot.cooldowns.set(key, now);
     }
 
-    // 3. Montagem inteligente de argumentos a partir das opções do Slash Command
+    // 3. Montagem inteligente e ordenada de argumentos a partir das opções do Slash Command
     const args = [];
-    if (interaction.options) {
-      const targetUser = interaction.options.getUser('user') || interaction.options.getUser('usuario') || interaction.options.getUser('target');
-      if (targetUser) {
-        args.push(targetUser.id);
-      }
-      const targetRole = interaction.options.getRole('role') || interaction.options.getRole('cargo');
-      if (targetRole) {
-        args.push(targetRole.id);
-      }
-      const targetChannel = interaction.options.getChannel('channel') || interaction.options.getChannel('canal');
-      if (targetChannel) {
-        args.push(targetChannel.id);
-      }
-      // Outros argumentos de texto
+    const rolesMap = new Map();
+    const channelsMap = new Map();
+    const usersMap = new Map();
+    const membersMap = new Map();
+
+    if (interaction.options?.data) {
       for (const opt of interaction.options.data) {
-        if (!['user', 'usuario', 'target', 'role', 'cargo', 'channel', 'canal'].includes(opt.name) && opt.value !== undefined) {
+        if (opt.value !== undefined) {
           args.push(String(opt.value));
         }
+        if (opt.role) rolesMap.set(opt.role.id, opt.role);
+        if (opt.channel) channelsMap.set(opt.channel.id, opt.channel);
+        if (opt.user) usersMap.set(opt.user.id, opt.user);
+        if (opt.member) membersMap.set(opt.member.id, opt.member);
       }
     }
+
+    rolesMap.first = () => rolesMap.values().next().value || null;
+    channelsMap.first = () => channelsMap.values().next().value || null;
+    usersMap.first = () => usersMap.values().next().value || null;
+    membersMap.first = () => membersMap.values().next().value || null;
 
     // 4. Criação de contexto adaptativo (unifica Message e Interaction)
     const ctx = Object.create(interaction);
     ctx.author = interaction.user;
+    ctx.mentions = {
+      roles: rolesMap,
+      channels: channelsMap,
+      users: usersMap,
+      members: membersMap
+    };
 
     // Acknowledgment instantâneo para evitar timeout de 3s do Discord ("O aplicativo não respondeu")
     try {
