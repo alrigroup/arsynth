@@ -1,6 +1,6 @@
 {
   "name": "verification",
-  "version": "0.4.00",
+  "version": "0.4.01",
   "description": "Anti-alt & VPN Gatekeeper with ARWE portal, active OAuth2 re-verification, real-time Discord live queries, and forensic member dossiers",
   "author": "ALRI Group",
   "runtime": "js",

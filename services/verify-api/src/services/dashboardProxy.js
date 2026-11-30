@@ -66,7 +66,7 @@ async function handleDashboardProxy(req, res, pathname, parsedUrl) {
       res.writeHead(200, {
         'Content-Type': contentType,
         'ETag': etag,
-        'Cache-Control': 'no-cache'
+        'Cache-Control': 'no-store'
       });
       res.end(content);
       return true;
