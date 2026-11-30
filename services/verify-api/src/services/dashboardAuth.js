@@ -102,10 +102,108 @@ function buildCookieHeader(sid, maxAgeSec, webUrl) {
   return parts.join('; ');
 }
 
+function isDashboardOAuthState(state) {
+  if (!state) return false;
+  const entry = oauthStates.get(String(state));
+  return Boolean(entry && entry.expiresAt > Date.now());
+}
+
+function getUnifiedRedirectUri(API_URL) {
+  const apiRoot = String(API_URL || '').replace(/\/api\/?$/, '').replace(/\/+$/, '');
+  return `${apiRoot}/api/auth/callback`;
+}
+
+async function processDashboardCallback(req, res, parsedUrl, envCfg) {
+  const { WEB_URL, API_URL, CLIENT_SECRET } = envCfg;
+  const redirectUri = getUnifiedRedirectUri(API_URL);
+  const code = parsedUrl.query.code;
+  const state = parsedUrl.query.state;
+  const discordErr = parsedUrl.query.error;
+
+  if (discordErr) {
+    res.writeHead(302, { Location: `${WEB_URL}/dashboard?auth_error=${encodeURIComponent('Autorização cancelada no Discord.')}` });
+    return res.end();
+  }
+
+  if (!code || !state || !oauthStates.has(state)) {
+    res.writeHead(302, { Location: `${WEB_URL}/dashboard?auth_error=${encodeURIComponent('Estado OAuth2 inválido ou expirado.')}` });
+    return res.end();
+  }
+  oauthStates.delete(state);
+
+  const clientId = await getEffectiveClientId();
+  try {
+    const tokenRes = await fetch('https://discord.com/api/v10/oauth2/token', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+      body: new URLSearchParams({
+        client_id: clientId,
+        client_secret: CLIENT_SECRET,
+        grant_type: 'authorization_code',
+        code: String(code),
+        redirect_uri: redirectUri
+      })
+    });
+
+    if (!tokenRes.ok) {
+      const errBody = await tokenRes.text();
+      console.error('[dashboardAuth] Token exchange failed:', errBody);
+      res.writeHead(302, { Location: `${WEB_URL}/dashboard?auth_error=${encodeURIComponent('Falha ao trocar código OAuth2 com o Discord.')}` });
+      return res.end();
+    }
+
+    const tokenData = await tokenRes.json();
+    const [userRes, guildsRes] = await Promise.all([
+      fetch('https://discord.com/api/v10/users/@me', { headers: { Authorization: `Bearer ${tokenData.access_token}` } }),
+      fetch('https://discord.com/api/v10/users/@me/guilds', { headers: { Authorization: `Bearer ${tokenData.access_token}` } })
+    ]);
+
+    if (!userRes.ok) {
+      res.writeHead(302, { Location: `${WEB_URL}/dashboard?auth_error=${encodeURIComponent('Falha ao obter perfil do usuário no Discord.')}` });
+      return res.end();
+    }
+
+    const discordUser = await userRes.json();
+    const userGuilds = guildsRes.ok ? await guildsRes.json() : [];
+
+    const sid = crypto.randomBytes(32).toString('base64url');
+    const csrfToken = crypto.randomBytes(24).toString('base64url');
+
+    if (sessions.size >= MAX_SESSIONS) {
+      const oldestKey = sessions.keys().next().value;
+      if (oldestKey) sessions.delete(oldestKey);
+    }
+
+    sessions.set(sid, {
+      sid,
+      csrfToken,
+      user: {
+        id: discordUser.id,
+        username: discordUser.username,
+        globalName: discordUser.global_name || discordUser.username,
+        avatarUrl: discordUser.avatar
+          ? `https://cdn.discordapp.com/avatars/${discordUser.id}/${discordUser.avatar}.webp?size=128`
+          : `https://cdn.discordapp.com/embed/avatars/${Number(BigInt(discordUser.id) % 5n)}.png`
+      },
+      userGuilds: Array.isArray(userGuilds) ? userGuilds : [],
+      expiresAt: Date.now() + SESSION_TTL_MS
+    });
+
+    res.writeHead(302, {
+      'Set-Cookie': buildCookieHeader(sid, Math.floor(SESSION_TTL_MS / 1000), WEB_URL),
+      'Location': `${WEB_URL}/dashboard`
+    });
+    return res.end();
+  } catch (err) {
+    console.error('[dashboardAuth] Callback exception:', err);
+    res.writeHead(302, { Location: `${WEB_URL}/dashboard?auth_error=${encodeURIComponent('Erro interno na autenticação do Dashboard.')}` });
+    return res.end();
+  }
+}
+
 async function handleDashboardAuth(req, res, pathname, parsedUrl, envCfg) {
   const { WEB_URL, API_URL, CLIENT_SECRET } = envCfg;
-  const apiRoot = String(API_URL || '').replace(/\/api\/?$/, '').replace(/\/+$/, '');
-  const redirectUri = `${apiRoot}/api/dashboard/auth/callback`;
+  const redirectUri = getUnifiedRedirectUri(API_URL);
 
   // 1. Public Bot Identity (BYOB discovery)
   if (pathname === '/api/dashboard/public-meta' && req.method === 'GET') {
@@ -137,7 +235,7 @@ async function handleDashboardAuth(req, res, pathname, parsedUrl, envCfg) {
       return res.end();
     }
 
-    const state = crypto.randomBytes(24).toString('base64url');
+    const state = `dash_${crypto.randomBytes(24).toString('base64url')}`;
     oauthStates.set(state, { expiresAt: Date.now() + STATE_TTL_MS });
 
     const authUrl = `https://discord.com/oauth2/authorize?client_id=${encodeURIComponent(clientId)}&response_type=code&redirect_uri=${encodeURIComponent(redirectUri)}&scope=${encodeURIComponent('identify guilds')}&state=${encodeURIComponent(state)}`;
@@ -145,91 +243,9 @@ async function handleDashboardAuth(req, res, pathname, parsedUrl, envCfg) {
     return res.end();
   }
 
-  // 3. OAuth2 Callback
+  // 3. OAuth2 Callback (legacy alias if called directly)
   if (pathname === '/api/dashboard/auth/callback' && req.method === 'GET') {
-    const code = parsedUrl.query.code;
-    const state = parsedUrl.query.state;
-    const discordErr = parsedUrl.query.error;
-
-    if (discordErr) {
-      res.writeHead(302, { Location: `${WEB_URL}/dashboard?auth_error=${encodeURIComponent('Autorização cancelada no Discord.')}` });
-      return res.end();
-    }
-
-    if (!code || !state || !oauthStates.has(state)) {
-      res.writeHead(302, { Location: `${WEB_URL}/dashboard?auth_error=${encodeURIComponent('Estado OAuth2 inválido ou expirado.')}` });
-      return res.end();
-    }
-    oauthStates.delete(state);
-
-    const clientId = await getEffectiveClientId();
-    try {
-      const tokenRes = await fetch('https://discord.com/api/v10/oauth2/token', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
-        body: new URLSearchParams({
-          client_id: clientId,
-          client_secret: CLIENT_SECRET,
-          grant_type: 'authorization_code',
-          code: String(code),
-          redirect_uri: redirectUri
-        })
-      });
-
-      if (!tokenRes.ok) {
-        const errBody = await tokenRes.text();
-        console.error('[dashboardAuth] Token exchange failed:', errBody);
-        res.writeHead(302, { Location: `${WEB_URL}/dashboard?auth_error=${encodeURIComponent('Falha ao trocar código OAuth2 com o Discord.')}` });
-        return res.end();
-      }
-
-      const tokenData = await tokenRes.json();
-      const [userRes, guildsRes] = await Promise.all([
-        fetch('https://discord.com/api/v10/users/@me', { headers: { Authorization: `Bearer ${tokenData.access_token}` } }),
-        fetch('https://discord.com/api/v10/users/@me/guilds', { headers: { Authorization: `Bearer ${tokenData.access_token}` } })
-      ]);
-
-      if (!userRes.ok) {
-        res.writeHead(302, { Location: `${WEB_URL}/dashboard?auth_error=${encodeURIComponent('Falha ao obter perfil do usuário no Discord.')}` });
-        return res.end();
-      }
-
-      const discordUser = await userRes.json();
-      const userGuilds = guildsRes.ok ? await guildsRes.json() : [];
-
-      const sid = crypto.randomBytes(32).toString('base64url');
-      const csrfToken = crypto.randomBytes(24).toString('base64url');
-
-      if (sessions.size >= MAX_SESSIONS) {
-        const oldestKey = sessions.keys().next().value;
-        if (oldestKey) sessions.delete(oldestKey);
-      }
-
-      sessions.set(sid, {
-        sid,
-        csrfToken,
-        user: {
-          id: discordUser.id,
-          username: discordUser.username,
-          globalName: discordUser.global_name || discordUser.username,
-          avatarUrl: discordUser.avatar
-            ? `https://cdn.discordapp.com/avatars/${discordUser.id}/${discordUser.avatar}.webp?size=128`
-            : `https://cdn.discordapp.com/embed/avatars/${Number(BigInt(discordUser.id) % 5n)}.png`
-        },
-        userGuilds: Array.isArray(userGuilds) ? userGuilds : [],
-        expiresAt: Date.now() + SESSION_TTL_MS
-      });
-
-      res.writeHead(302, {
-        'Set-Cookie': buildCookieHeader(sid, Math.floor(SESSION_TTL_MS / 1000), WEB_URL),
-        'Location': `${WEB_URL}/dashboard`
-      });
-      return res.end();
-    } catch (err) {
-      console.error('[dashboardAuth] Callback exception:', err);
-      res.writeHead(302, { Location: `${WEB_URL}/dashboard?auth_error=${encodeURIComponent('Erro interno na autenticação do Dashboard.')}` });
-      return res.end();
-    }
+    return processDashboardCallback(req, res, parsedUrl, envCfg);
   }
 
   // 4. Logout
@@ -274,6 +290,8 @@ async function handleDashboardAuth(req, res, pathname, parsedUrl, envCfg) {
 
 module.exports = {
   handleDashboardAuth,
+  isDashboardOAuthState,
+  processDashboardCallback,
   getSession,
   requireAuth,
   sendJson

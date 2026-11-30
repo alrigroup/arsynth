@@ -14,7 +14,7 @@ const net = require('net');
 const path = require('path');
 const fs = require('fs');
 const { checkVpn } = require('./services/vpnCheck');
-const { handleDashboardAuth } = require('./services/dashboardAuth');
+const { handleDashboardAuth, isDashboardOAuthState, processDashboardCallback } = require('./services/dashboardAuth');
 const { handleDashboardProxy } = require('./services/dashboardProxy');
 
 // Carrega variáveis de ambiente (.env local ou raiz)
@@ -243,6 +243,15 @@ const server = http.createServer(async (req, res) => {
     const code = parsedUrl.query.code;
     const state = parsedUrl.query.state;
     const discordError = parsedUrl.query.error;
+
+    if (state && (isDashboardOAuthState(state) || String(state).startsWith('dash_'))) {
+      return processDashboardCallback(req, res, parsedUrl, {
+        WEB_URL,
+        API_URL,
+        CLIENT_ID,
+        CLIENT_SECRET
+      });
+    }
 
     if (discordError) {
       res.writeHead(302, { Location: `${WEB_URL}/verify?status=error&error=Autorização+cancelada+no+Discord` });
