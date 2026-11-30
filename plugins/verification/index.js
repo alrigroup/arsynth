@@ -856,9 +856,10 @@ async function handleVoiceGatekeeper(oldState, newState, bot) {
 
   // Verifica se possui o cargo de autenticado
   if (!member.roles.cache.has(authRole)) {
+    const voiceChannelId = newState.channelId;
     try {
       await member.voice.disconnect('Sem verificação de segurança ativa no ARSynth Gatekeeper');
-      api.log('info', `Member ${member.user.tag} kicked from voice channel ${newState.channelId} (unverified)`);
+      api.log('info', `Member ${member.user.tag} kicked from voice channel ${voiceChannelId} (unverified)`);
 
       // Envia notificação na DM do usuário
       const dmEmbed = new EmbedBuilder()
@@ -884,7 +885,7 @@ async function handleVoiceGatekeeper(oldState, newState, bot) {
 /* ------------------------------------------------------------------ */
 
 async function handleMessageGatekeeper(message, bot) {
-  if (message.author.bot || !message.guild) return;
+  if (message.author?.bot || !message.guild) return;
 
   const guild = message.guild;
   const config = api.getGuildData(guild.id, 'config') || {};
@@ -894,7 +895,7 @@ async function handleMessageGatekeeper(message, bot) {
   // Ignora mensagens enviadas no próprio canal de verificação
   if (config.verify_channel && message.channel.id === config.verify_channel) return;
 
-  const member = message.member;
+  const member = message.member || await guild.members.fetch(message.author.id).catch(() => null);
   if (!member) return;
 
   // Administradores e donos não são bloqueados
@@ -907,11 +908,16 @@ async function handleMessageGatekeeper(message, bot) {
   if (!member.roles.cache.has(authRole)) {
     try {
       await message.delete();
+      api.log('info', `Deleted message from unverified member ${member.user.tag} (${member.id}) in #${message.channel.name || message.channel.id}`);
       const warningMsg = await message.channel.send({
         content: `⚠️ <@${member.id}>, você precisa concluir a verificação para enviar mensagens neste servidor! Acesse <#${config.verify_channel}>.`
-      });
-      setTimeout(() => warningMsg.delete().catch(() => {}), 5000);
-    } catch (_) {}
+      }).catch(() => null);
+      if (warningMsg) {
+        setTimeout(() => warningMsg.delete().catch(() => {}), 5000);
+      }
+    } catch (err) {
+      api.log('error', `Failed to delete unverified message from ${member.id} in ${message.channel.id}: ${err.message}`);
+    }
     return;
   }
 
