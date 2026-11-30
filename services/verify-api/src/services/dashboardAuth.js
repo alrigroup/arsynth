@@ -114,10 +114,7 @@ async function handleDashboardAuth(req, res, pathname, parsedUrl, envCfg) {
       const meta = bridgeRes.data || {};
       return sendJson(res, 200, {
         ...meta,
-        oauthReady: Boolean(clientId && CLIENT_SECRET),
-        inviteUrl: clientId
-          ? `https://discord.com/oauth2/authorize?client_id=${encodeURIComponent(clientId)}&permissions=8&scope=bot%20applications.commands`
-          : null
+        oauthReady: Boolean(clientId && CLIENT_SECRET)
       });
     } catch (err) {
       return sendJson(res, 200, {

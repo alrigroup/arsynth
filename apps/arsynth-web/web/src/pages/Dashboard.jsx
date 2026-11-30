@@ -384,12 +384,6 @@ export default function Dashboard() {
               <span>Sign in with Discord</span>
               <span>→</span>
             </a>
-            {publicMeta.inviteUrl && (
-              <a href={publicMeta.inviteUrl} target="_blank" rel="noopener noreferrer" className="btn btn-secondary">
-                <span>Add Bot to Server</span>
-                <span>↗</span>
-              </a>
-            )}
           </div>
         </div>
       </div>
@@ -498,30 +492,25 @@ export default function Dashboard() {
             <div className="synth-card">
               <div className="synth-card-header">
                 <div className="synth-card-title-wrap">
-                  <h3 className="synth-card-title">No Mutual Servers Found</h3>
+                  <h3 className="synth-card-title">Private Sovereign Instance</h3>
                   <p className="synth-card-subtitle">
-                    Add {publicMeta.username || 'ARSynth'} to one of your Discord servers below to start managing it.
+                    This bot instance is private and only manages authorized servers.
                   </p>
                 </div>
               </div>
               <div className="synth-card-body">
-                {invitableGuilds.length === 0 ? (
-                  <p className="synth-muted">You do not have Manage Server / Administrator permissions on any Discord server.</p>
-                ) : (
-                  <div className="dash-invite-grid">
-                    {invitableGuilds.map(g => (
-                      <div key={g.id} className="dash-invite-card">
-                        <div>
-                          <strong>{g.name}</strong>
-                          <div className="synth-muted-sm">{g.id}</div>
-                        </div>
-                        <a href={g.inviteUrl} target="_blank" rel="noopener noreferrer" className="btn btn-primary synth-btn-sm">
-                          Deploy Bot →
-                        </a>
-                      </div>
-                    ))}
-                  </div>
-                )}
+                <p className="synth-muted" style={{ marginBottom: '1rem' }}>
+                  You do not have management permissions on any server connected to this instance.
+                  Want to run ARSynth on your own server? Clone the open-source repository and host it on your own VPS.
+                </p>
+                <a
+                  href="https://github.com/alrigroup/arsynth"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="btn btn-primary synth-btn-sm"
+                >
+                  Clone Source on GitHub ↗
+                </a>
               </div>
             </div>
           ) : bootLoading && !bootstrap ? (

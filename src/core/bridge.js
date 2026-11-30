@@ -373,11 +373,9 @@ class CoreBridge {
 
       const managedGuilds = [];
       const invitableGuilds = [];
-      const seenIds = new Set();
 
       for (const ug of userGuilds) {
         if (!ug || !ug.id) continue;
-        seenIds.add(String(ug.id));
         const permsBig = BigInt(ug.permissions || '0');
         const hasOAuthAdmin = !!ug.owner || (permsBig & 0x8n) === 0x8n;
         const hasOAuthManage = hasOAuthAdmin || (permsBig & 0x20n) === 0x20n;
@@ -397,15 +395,6 @@ class CoreBridge {
               permissions: access.permissions
             });
           }
-        } else if (hasOAuthManage && clientId) {
-          const inviteUrl = `https://discord.com/oauth2/authorize?client_id=${encodeURIComponent(clientId)}&permissions=8&scope=bot%20applications.commands&guild_id=${encodeURIComponent(ug.id)}&disable_guild_select=true`;
-          invitableGuilds.push({
-            id: String(ug.id),
-            name: ug.name,
-            iconUrl: ug.icon ? `https://cdn.discordapp.com/icons/${ug.id}/${ug.icon}.webp?size=128` : null,
-            isGuildOwner: !!ug.owner,
-            inviteUrl
-          });
         }
       }
 
