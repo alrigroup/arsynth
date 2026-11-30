@@ -1,0 +1,92 @@
+# ALRI Group Standard Robots Policy — Allow Search & AI Search, Disallow AI Bulk Training
+
+User-agent: *
+Allow: /
+Disallow: /verify
+Disallow: /dashboard
+Disallow: /api/
+
+# Allow AI Search & Real-Time Citation Bots
+User-agent: OAI-SearchBot
+Allow: /
+Disallow: /verify
+Disallow: /dashboard
+Disallow: /api/
+
+User-agent: ChatGPT-User
+Allow: /
+Disallow: /verify
+Disallow: /dashboard
+Disallow: /api/
+
+User-agent: PerplexityBot
+Allow: /
+Disallow: /verify
+Disallow: /dashboard
+Disallow: /api/
+
+User-agent: Perplexity-User
+Allow: /
+Disallow: /verify
+Disallow: /dashboard
+Disallow: /api/
+
+User-agent: Claude-SearchBot
+Allow: /
+Disallow: /verify
+Disallow: /dashboard
+Disallow: /api/
+
+User-agent: Claude-User
+Allow: /
+Disallow: /verify
+Disallow: /dashboard
+Disallow: /api/
+
+# Block AI Model Training & Bulk Scraping Crawlers
+User-agent: GPTBot
+Disallow: /
+
+User-agent: CCBot
+Disallow: /
+
+User-agent: Google-Extended
+Disallow: /
+
+User-agent: ClaudeBot
+Disallow: /
+
+User-agent: anthropic-ai
+Disallow: /
+
+User-agent: Bytespider
+Disallow: /
+
+User-agent: Meta-ExternalAgent
+Disallow: /
+
+User-agent: Meta-ExternalFetcher
+Disallow: /
+
+User-agent: FacebookBot
+Disallow: /
+
+User-agent: Applebot-Extended
+Disallow: /
+
+User-agent: Amazonbot
+Disallow: /
+
+User-agent: cohere-ai
+Disallow: /
+
+User-agent: Diffbot
+Disallow: /
+
+User-agent: img2dataset
+Disallow: /
+
+User-agent: Omgilibot
+Disallow: /
+
+Sitemap: https://arsynth.alrigroup.com/sitemap.xml
