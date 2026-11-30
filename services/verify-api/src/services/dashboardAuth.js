@@ -242,6 +242,10 @@ async function handleDashboardAuth(req, res, pathname, parsedUrl, envCfg) {
     }
 
     const state = `dash_${crypto.randomBytes(24).toString('base64url')}`;
+    if (oauthStates.size >= 5000) {
+      const oldestKey = oauthStates.keys().next().value;
+      if (oldestKey !== undefined) oauthStates.delete(oldestKey);
+    }
     oauthStates.set(state, { expiresAt: Date.now() + STATE_TTL_MS });
 
     const authUrl = `https://discord.com/oauth2/authorize?client_id=${encodeURIComponent(clientId)}&response_type=code&redirect_uri=${encodeURIComponent(redirectUri)}&scope=${encodeURIComponent('identify guilds')}&state=${encodeURIComponent(state)}`;
