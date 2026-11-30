@@ -104,7 +104,8 @@ function buildCookieHeader(sid, maxAgeSec, webUrl) {
 
 async function handleDashboardAuth(req, res, pathname, parsedUrl, envCfg) {
   const { WEB_URL, API_URL, CLIENT_SECRET } = envCfg;
-  const redirectUri = `${API_URL}/api/dashboard/auth/callback`;
+  const apiRoot = String(API_URL || '').replace(/\/api\/?$/, '').replace(/\/+$/, '');
+  const redirectUri = `${apiRoot}/api/dashboard/auth/callback`;
 
   // 1. Public Bot Identity (BYOB discovery)
   if (pathname === '/api/dashboard/public-meta' && req.method === 'GET') {
