@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ARSynth • The Sovereign Bot Framework & Gatekeeper for Discord</title>
+
+  <meta name="description" content="ARSynth is the open-source, sovereign bot orchestration runtime, anti-alt gatekeeper, and modular plugin framework for Discord within the ALRIOS ecosystem.">
+  <link rel="icon" type="image/webp" href="/assets/arsynth-avatar.webp">
+
+  <!-- Official ALRI Typography & Editorial Serif -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com">
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@1&family=JetBrains+Mono:wght@400;500;700;800&family=Space+Grotesk:wght@400;500;600;700&family=Syne:wght@700;800&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="/main.css?v=b2817b2eb7">
+  <script src="/main.js?v=84198e9f16"></script>
+</head>
+<body>
+
+  <!-- Background Technical Grid Overlay -->
+  <div class="bg-grid-overlay"></div>
+  <div class="atmospheric-aura"></div>
+
+  <!-- Floating Capsule Navbar (Padrão ALRI Development) -->
+  <header>
+    <nav class="nav-capsule" aria-label="Primary navigation">
+      <div class="logo-wrapper">
+        <img
+          src="/assets/arsynth-avatar.webp"
+          alt="ARSynth Mascot"
+          style="height: 28px; width: 28px; object-fit: cover; border-radius: 6px; filter: drop-shadow(0 0 10px rgba(255, 255, 255, 0.35));"
+        >
+        <a href="/" class="logo-brand">ARSYNTH</a>
+        <span class="logo-badge">SOVEREIGN FRAMEWORK</span>
+      </div>
+      <div class="nav-links">
+        <a href="#philosophy">Philosophy</a>
+        <a href="#architecture">Architecture</a>
+        <a href="#comparison">Comparison</a>
+        <a href="#plugins">Plugins</a>
+        <a href="https://github.com/alrigroup/arsynth" target="_blank" rel="noopener">GitHub</a>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <!-- ====================================================================
+         REFINED FIXED HERO SECTION (BOTTOM-CENTER BALANCED, MONOCHROME)
+         ==================================================================== -->
+    <section id="hero-section">
+      <!-- Precision Corner Viewport Brackets (ALRI Signature) -->
+      <div class="corner-bracket bracket-tl"></div>
+      <div class="corner-bracket bracket-tr"></div>
+      <div class="corner-bracket bracket-bl"></div>
+      <div class="corner-bracket bracket-br"></div>
+
+      <!-- Background Looping Video Canvas -->
+      <div class="hero-video-container">
+        <video
+          id="hero-video"
+          src="/assets/banner.mp4"
+          autoplay
+          loop
+          muted
+          playsinline
+          webkit-playsinline
+        ></video>
+        <div id="hero-stage-overlay"></div>
+      </div>
+
+      <!-- Central Bottom Content Wrapper -->
+      <div class="hero-content">
+        <div class="hero-scrim"></div>
+
+        <h1 class="hero-title">
+          <span class="title-lead">Stop Renting Bots.</span>
+          <span class="title-sub">Engineer Your Sovereign Hub.</span>
+        </h1>
+
+        <p class="hero-desc">
+          An open-source microkernel runtime and anti-alt gatekeeper built for Discord communities,
+          enterprises, and developers that demand full ownership of their infrastructure.
+        </p>
+
+        <div class="hero-cta">
+          <a href="#quickstart" class="btn btn-primary">
+            <span>Get Started with ARSynth</span>
+            <span>→</span>
+          </a>
+          <a href="https://github.com/alrigroup/arsynth" target="_blank" rel="noopener" class="btn btn-secondary">
+            <span>Explore Source Code</span>
+            <span>↗</span>
+          </a>
+        </div>
+
+        <!-- Trust Badge (Estilo ALRI Dev) -->
+        <div class="hero-trust-badge">
+          <span class="trust-pill">OPEN-SOURCE</span>
+          <span>// 🛡️ Built for teams that cannot afford black-box failure.</span>
+        </div>
+
+        <a href="#philosophy" class="scroll-discover">
+          <span>SCROLL TO DISCOVER</span>
+          <span>↓</span>
+        </a>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         CREDIBILITY & METRICS STRIP
+         ==================================================================== -->
+    <section class="metrics-strip">
+      <div class="metrics-grid">
+        <div>
+          <div class="metric-item-val">100%</div>
+          <div class="metric-item-lbl">Open-Source & Auditable</div>
+        </div>
+        <div>
+          <div class="metric-item-val">0 C++</div>
+          <div class="metric-item-lbl">Zero Native Build Failures</div>
+        </div>
+        <div>
+          <div class="metric-item-val">sql.js</div>
+          <div class="metric-item-lbl">Deterministic WASM SQLite</div>
+        </div>
+        <div>
+          <div class="metric-item-val">ARWE</div>
+          <div class="metric-item-lbl">Memory Container Zero-Disk I/O</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         PHILOSOPHY: FRAMEWORK VS COMMERCIAL BOTS
+         ==================================================================== -->
+    <section id="philosophy" class="section-wrapper">
+      <span class="section-eyebrow">The Architectural Paradigm Shift</span>
+      <div class="section-header">
+        <h2>Why build on a framework instead of renting a bot?</h2>
+        <p>
+          Corporate servers and gaming communities are frequently held hostage by multi-tenant SaaS bots.
+          When closed providers suffer outages, data breaches, or arbitrary Discord bans, you lose your operational hub.
+        </p>
+      </div>
+
+      <div class="comparison-grid" id="comparison">
+        <!-- Traditional Commercial Bots -->
+        <div class="comparison-card card-flawed">
+          <span class="comparison-tag">Traditional SaaS Bots</span>
+          <h3 style="font-size: 1.35rem; color: #fff; margin-bottom: 0.5rem;">The Black-Box Trap</h3>
+          <p style="color: var(--text-muted); font-size: 0.92rem;">
+            Charge recurring subscriptions for basic ticket management and audit logs while storing your members' telemetry on unknown servers.
+          </p>
+          <ul class="comparison-list">
+            <li><span class="icon-cross">✕</span> Closed proprietary code — zero visibility into background data collectors.</li>
+            <li><span class="icon-cross">✕</span> Shared Discord rate limits alongside thousands of noisy foreign servers.</li>
+            <li><span class="icon-cross">✕</span> Recurring tier paywalls required to customize embeds, permissions, and roles.</li>
+            <li><span class="icon-cross">✕</span> Impossible to extend with custom enterprise logic or internal APIs.</li>
+          </ul>
+        </div>
+
+        <!-- ARSynth Sovereign Framework -->
+        <div class="comparison-card card-sovereign">
+          <span class="comparison-tag">ARSynth Framework</span>
+          <h3 style="font-size: 1.35rem; color: #fff; margin-bottom: 0.5rem;">Total Technical Sovereignty</h3>
+          <p style="color: var(--text-muted); font-size: 0.92rem;">
+            Your code, your relational database, and your bot tokens run exclusively under your own infrastructure with plugin-based extensibility.
+          </p>
+          <ul class="comparison-list">
+            <li><span class="icon-check">✓</span> <strong>100% Free & Open-Source</strong>: Governed under clean ALRI engineering standards.</li>
+            <li><span class="icon-check">✓</span> <strong>Decoupled Microkernel</strong>: Build custom plugins tailored to your exact workflows.</li>
+            <li><span class="icon-check">✓</span> <strong>Cryptographic Privacy (GDPR/LGPD)</strong>: HMAC-SHA256 IP hashing with a private pepper.</li>
+            <li><span class="icon-check">✓</span> <strong>Cross-Platform WASM</strong>: SQLite runs in WebAssembly without native node-gyp builds.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         TECHNICAL ARSENAL (CORE PILLARS)
+         ==================================================================== -->
+    <section id="architecture" class="section-wrapper">
+      <span class="section-eyebrow">Core Engineering</span>
+      <div class="section-header">
+        <h2>Architected for long-term production resilience</h2>
+        <p>
+          Built following ALRI Development's strict engineering mandates: privilege separation,
+          constant-time cryptographic safety, and zero unnecessary runtime bloat.
+        </p>
+      </div>
+
+      <div class="arsenal-grid">
+        <div class="arsenal-card">
+          <div class="arsenal-icon-box">🛡️</div>
+          <h3>Zero-Trust Anti-Alt Gatekeeper</h3>
+          <p>
+            An advanced Double Counter alternative. Combines Cloudflare threat intelligence, ProxyCheck.io heuristics,
+            and client-side hardware canvas fingerprinting to detect alts while protecting member privacy.
+          </p>
+        </div>
+
+        <div class="arsenal-card">
+          <div class="arsenal-icon-box">🧩</div>
+          <h3>Sandboxed Plugin Runtime</h3>
+          <p>
+            Event listeners and slash commands are dynamically isolated through the formal <code>PluginAPI</code>.
+            Automatic error containment and mandatory cleanup in <code>onUnload</code> guarantee zero memory leaks.
+          </p>
+        </div>
+
+        <div class="arsenal-card">
+          <div class="arsenal-icon-box">⚡</div>
+          <h3>ARWE Memory Containers</h3>
+          <p>
+            The member verification portal compiles into native <code>.arweb</code> binary containers served directly
+            from physical RAM through the ALRI Web Engine with zero disk I/O on request time.
+          </p>
+        </div>
+
+        <div class="arsenal-card">
+          <div class="arsenal-icon-box">💾</div>
+          <h3>Embedded WASM SQLite</h3>
+          <p>
+            Zero-native-dependency persistence using <code>sql.js</code>. Eliminates C++ compiler failures across
+            Linux, macOS, and Windows with atomic buffer flushes to local disk.
+          </p>
+        </div>
+
+        <div class="arsenal-card">
+          <div class="arsenal-icon-box">📡</div>
+          <h3>GitHub Webhook Provisioner</h3>
+          <p>
+            Automatically routes GitHub pushes, commit lists, and branch updates into dedicated repo channels,
+            formatting clean embed summaries and purging raw webhooks.
+          </p>
+        </div>
+
+        <div class="arsenal-card">
+          <div class="arsenal-icon-box">📊</div>
+          <h3>Debounced Telemetry Sink</h3>
+          <p>
+            Asynchronous audit log queue with circuit-breaker protection, buffering up to 8 messages with a 1500ms
+            window to safeguard the bot from Discord REST API 429 rate limits.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         DEVELOPER EXPERIENCE: BUILD A PLUGIN IN 12 LINES
+         ==================================================================== -->
+    <section id="plugins" class="section-wrapper">
+      <span class="section-eyebrow">Developer Experience</span>
+      <div class="section-header">
+        <h2>Building custom plugins is this simple</h2>
+        <p>
+          Developers and community engineers can package new commands, background tasks,
+          and event listeners by implementing ARSynth's lifecycle contract.
+        </p>
+      </div>
+
+      <div class="code-terminal">
+        <div class="terminal-header">
+          <div class="terminal-dots">
+            <div class="terminal-dot" style="background: #ff5f56;"></div>
+            <div class="terminal-dot" style="background: #ffbd2e;"></div>
+            <div class="terminal-dot" style="background: #27c93f;"></div>
+          </div>
+          <span class="terminal-title">plugins/custom-notifier/index.js</span>
+          <span style="font-size: 0.75rem; color: #a1a1aa;">JavaScript (ES2024)</span>
+        </div>
+        <pre class="terminal-body"><code><span class="comment">/* ARSynth Plugin • Isolated Lifecycle Contract */</span>
+<span class="keyword">module.exports</span> = {
+  <span class="property">name</span>: <span class="string">'custom-notifier'</span>,
+
+  <span class="keyword">async</span> <span class="function">onLoad</span>(api) {
+    api.<span class="function">log</span>(<span class="string">'info'</span>, <span class="string">'Custom notifier loaded!'</span>);
+
+    api.<span class="function">registerCommand</span>(<span class="string">'pingcustom'</span>, <span class="keyword">async</span> (message) => {
+      <span class="keyword">await</span> message.<span class="function">reply</span>(<span class="string">'📡 Sovereign Pong from ARSynth!'</span>);
+    }, { <span class="property">description</span>: <span class="string">'Custom bot heartbeat command'</span> });
+  },
+
+  <span class="keyword">async</span> <span class="function">onUnload</span>(api) {
+    api.<span class="function">log</span>(<span class="string">'info'</span>, <span class="string">'Cleaning intervals and unloading plugin...'</span>);
+  }
+};</code></pre>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         QUICKSTART & CALL TO ACTION
+         ==================================================================== -->
+    <section id="quickstart" class="section-wrapper">
+      <div class="get-started-box">
+        <span class="section-eyebrow">Deploy in Minutes</span>
+        <h2>Launch your sovereign bot hub today</h2>
+        <p>
+          Clone the repository, install pure dependencies without compilers, and take complete control
+          over your Discord community's automation.
+        </p>
+
+        <div style="background: rgba(0, 0, 0, 0.45); border: 1px solid var(--border-subtle); border-radius: 8px; padding: 1rem 1.4rem; max-width: 650px; margin: 0 auto 2.2rem; font-family: var(--font-mono); font-size: 0.85rem; text-align: left; display: flex; justify-content: space-between; align-items: center;">
+          <span style="color: #ffffff;">$ git clone https://github.com/alrigroup/arsynth.git && cd arsynth && npm install</span>
+          <span style="color: var(--text-dim); font-size: 0.72rem;">Terminal</span>
+        </div>
+
+        <div style="display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap;">
+          <a href="https://github.com/alrigroup/arsynth" target="_blank" rel="noopener" class="btn btn-primary">
+            <span>Access on GitHub</span>
+            <span>↗</span>
+          </a>
+          <a href="/verify" class="btn btn-secondary">
+            <span>Test Gatekeeper Portal</span>
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Corporate Footer -->
+  <footer>
+    <div class="footer-content">
+      <div class="footer-brand">
+        <div style="display: flex; align-items: center; gap: 1rem; margin-bottom: 1.25rem;">
+          <picture>
+            <source media="(prefers-color-scheme: dark)" srcset="https://cdn.alrigroup.com/ALRIDEV-SF-W.png">
+            <source media="(prefers-color-scheme: light)" srcset="https://cdn.alrigroup.com/ALRIDEV-SF-B.png">
+            <img
+              src="https://cdn.alrigroup.com/ALRIDEV-SF-W.png"
+              alt="ALRI Development Logo"
+              style="height: 52px; width: auto; object-fit: contain; filter: drop-shadow(0 4px 14px rgba(0, 0, 0, 0.6));"
+            >
+          </picture>
+          <div>
+            <div style="display: flex; align-items: center; gap: 0.5rem;">
+              <h4 style="font-size: 1.35rem; font-family: var(--font-heading); color: #fff; margin: 0;">ARSYNTH</h4>
+              <span class="logo-badge" style="font-size: 0.62rem; padding: 0.12rem 0.45rem;">SOVEREIGN</span>
+            </div>
+            <span style="display: block; font-family: var(--font-mono); font-size: 0.68rem; letter-spacing: 0.08em; color: var(--text-dim); text-transform: uppercase; margin-top: 0.25rem;">
+              ALRI DEVELOPMENT • SOFTWARE &amp; SYSTEMS
+            </span>
+          </div>
+        </div>
+
+        <p style="color: var(--text-muted); font-size: 0.88rem; max-width: 400px; line-height: 1.6; margin-bottom: 1.5rem;">
+          The sovereign, open-source bot orchestration framework, anti-alt gatekeeper, and modular plugin runtime for Discord in the ALRIOS ecosystem.
+        </p>
+
+        <a
+          href="https://alrigroup.com"
+          target="_blank"
+          rel="noopener"
+          class="btn btn-secondary"
+          style="padding: 0.48rem 1rem; font-size: 0.78rem; font-family: var(--font-mono); border-radius: 6px;"
+        >
+          <span>VISIT ALRI GROUP HOLDING</span>
+          <span style="font-size: 0.7rem;">↗</span>
+        </a>
+      </div>
+
+      <div class="footer-columns">
+        <div class="footer-col">
+          <h5>Navigation</h5>
+          <ul>
+            <li><a href="#hero-section">Home</a></li>
+            <li><a href="#philosophy">Philosophy</a></li>
+            <li><a href="#architecture">Architecture</a></li>
+            <li><a href="#plugins">Plugins</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h5>Ecosystem</h5>
+          <ul>
+            <li><a href="/verify">Gatekeeper Portal</a></li>
+            <li><a href="https://alrigroup.com" target="_blank">ALRI Group</a></li>
+            <li><a href="https://github.com/alrigroup/alrios" target="_blank">ALRIOS Core</a></li>
+            <li><a href="https://github.com/alrigroup/arwe" target="_blank">ARWE Engine</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h5>Source & Licenses</h5>
+          <ul>
+            <li><a href="https://github.com/alrigroup/arsynth" target="_blank">GitHub Repository</a></li>
+            <li><a href="https://github.com/alrigroup/licenses" target="_blank">ARGLR License</a></li>
+            <li><a href="https://github.com/alrigroup/arsynth/blob/main/DOCS.md" target="_blank">Technical Manual</a></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <span>© 2026 ALRI GROUP and its affiliates. All rights reserved.</span>
+      <span class="font-mono">ARSYNTH RUNTIME v0.3.00</span>
+    </div>
+  </footer>
+
+</body>
+</html>

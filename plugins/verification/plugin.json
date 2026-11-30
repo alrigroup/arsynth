@@ -1,0 +1,88 @@
+{
+  "name": "verification",
+  "version": "0.4.01",
+  "description": "Anti-alt & VPN Gatekeeper with ARWE portal, active OAuth2 re-verification, real-time Discord live queries, and forensic member dossiers",
+  "author": "ALRI Group",
+  "runtime": "js",
+  "entry": "index.js",
+  "permissions": [
+    "MANAGE_ROLES",
+    "MANAGE_CHANNELS",
+    "MANAGE_MESSAGES",
+    "SEND_MESSAGES",
+    "EMBED_LINKS"
+  ],
+  "commands": [
+    "verifysetup",
+    "verifyroles",
+    "verifycheck",
+    "verifyreset",
+    "getsynthinfos",
+    "synthliveguilds",
+    "synthliveconns"
+  ],
+  "config": {
+    "verify_channel": null,
+    "role_id": null,
+    "log_channel": null,
+    "internal_port": 3051,
+    "web_url": "https://arsynth.alrigroup.com",
+    "active_check_interval_hours": 24,
+    "enforce_chat_gatekeeper": true
+  },
+  "web": {
+    "enabled": true,
+    "nav": {
+      "label": "Gatekeeper & Forensics",
+      "icon": "shield",
+      "order": 10,
+      "requiredPermission": "ManageGuild"
+    },
+    "entry": "web/client.js",
+    "style": "web/style.css",
+    "settingsSchema": [
+      {
+        "key": "verify_channel",
+        "type": "discord_channel",
+        "label": "Verification Gatekeeper Channel",
+        "description": "Channel where the verification panel button is deployed and chat gatekeeper ignores unverified messages."
+      },
+      {
+        "key": "log_channel",
+        "type": "discord_channel",
+        "label": "Staff Security & Audit Channel",
+        "description": "Channel receiving real-time verification logs, VPN flags, and Alternate Account alerts."
+      },
+      {
+        "key": "roles.initial_add",
+        "type": "discord_role_multi",
+        "label": "Initial Roles on Join (Unverified)",
+        "description": "Roles automatically granted as soon as a new member enters the server."
+      },
+      {
+        "key": "roles.first_verify_add",
+        "type": "discord_role_multi",
+        "label": "Roles Granted on Verification",
+        "description": "Authenticated / Member roles assigned immediately upon completing verification."
+      },
+      {
+        "key": "roles.first_verify_remove",
+        "type": "discord_role_multi",
+        "label": "Roles Removed on Verification",
+        "description": "Visitor / Unauthenticated roles stripped once the member passes verification."
+      },
+      {
+        "key": "roles.revoke_add",
+        "type": "discord_role_multi",
+        "label": "Roles Added on OAuth2 Revocation",
+        "description": "Quarantine/Unverified roles re-applied if the user revokes OAuth2 authorization."
+      },
+      {
+        "key": "roles.revoke_remove",
+        "type": "discord_role_multi",
+        "label": "Roles Stripped on OAuth2 Revocation",
+        "description": "Authenticated roles removed if active 24h check detects OAuth2 revocation."
+      }
+    ]
+  }
+}

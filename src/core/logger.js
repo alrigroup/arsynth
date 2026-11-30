@@ -13,8 +13,9 @@ const COLORS = {
 class Logger {
   constructor(opts = {}) {
     this.level = LEVELS[opts.level || 'info'] ?? 1;
-    this.prefix = opts.prefix || 'ARDCBOT';
+    this.prefix = opts.prefix || 'ARSYNTH';
     this.logDir = opts.logDir || path.join(process.cwd(), 'logs');
+    this._root = opts._root || this;
     this._stream = null;
     this._discordClient = null;
     this._discordChannelId = null;
@@ -23,16 +24,77 @@ class Logger {
     this._dcFlushTimer = null;
     this._dcBatchMs = 1500;
     this._dcFailed = 0;
+    if (this._root === this) {
+      this._seq = 0;
+      this._maxHistory = opts.maxHistory || 400;
+      this._history = [];
+      this._subscribers = new Set();
+    }
   }
 
   setDiscordSink(client, channelId, minLevel = 'info', batchMs = 1500) {
-    this._discordClient = client;
-    this._discordChannelId = channelId;
-    this._discordMinLevel = LEVELS[minLevel] ?? 1;
-    this._dcBatchMs = batchMs;
+    const root = this._root;
+    root._discordClient = client;
+    root._discordChannelId = channelId;
+    root._discordMinLevel = LEVELS[minLevel] ?? 1;
+    root._dcBatchMs = batchMs;
+  }
+
+  subscribe(listener) {
+    const root = this._root;
+    root._subscribers.add(listener);
+    return () => root._subscribers.delete(listener);
+  }
+
+  getRecentLogs(limit = 200, filter = {}) {
+    const root = this._root;
+    const minLvl = filter.level ? (LEVELS[filter.level] ?? 0) : 0;
+    const sourceQuery = filter.source ? String(filter.source).toLowerCase() : '';
+    const textQuery = filter.q ? String(filter.q).toLowerCase() : '';
+
+    const matched = root._history.filter(entry => {
+      if ((LEVELS[entry.level] ?? 0) < minLvl) return false;
+      if (sourceQuery && !entry.source.toLowerCase().includes(sourceQuery)) return false;
+      if (textQuery) {
+        const hay = `${entry.prefix} ${entry.msg} ${entry.extra ? JSON.stringify(entry.extra) : ''}`.toLowerCase();
+        if (!hay.includes(textQuery)) return false;
+      }
+      return true;
+    });
+
+    return matched.slice(-Math.min(Math.max(1, Number(limit) || 200), 400));
+  }
+
+  _pushHistory(lvl, msg, extra) {
+    const root = this._root;
+    const pluginMatch = msg.match(/^\[([a-z0-9_-]+)\]\s*(.*)$/i);
+    const source = pluginMatch
+      ? pluginMatch[1]
+      : (this.prefix.includes(':') ? this.prefix.split(':')[1] : 'CORE');
+
+    const entry = {
+      id: ++root._seq,
+      ts: this._ts(),
+      level: lvl,
+      prefix: this.prefix,
+      source,
+      msg,
+      extra: extra || null
+    };
+
+    root._history.push(entry);
+    if (root._history.length > root._maxHistory) {
+      root._history.splice(0, root._history.length - root._maxHistory);
+    }
+
+    for (const sub of root._subscribers) {
+      try { sub(entry); } catch (_) {}
+    }
   }
 
   _dcPush(lvl, line) {
+    const root = this._root;
+    if (root !== this) return root._dcPush(lvl, line);
     if (!this._discordClient || !this._discordChannelId) return;
     if (LEVELS[lvl] < this._discordMinLevel) return;
     this._dcQueue.push(`\`\`\`ansi\n\x1b[${lvl === 'error' ? 31 : lvl === 'warn' ? 33 : 36}m${line}\n\`\`\``);
@@ -87,6 +149,7 @@ class Logger {
     const line = this._fmt(lvl, msg, extra);
     console.log(line);
     this._toFile(lvl, msg, extra);
+    this._pushHistory(lvl, msg, extra);
     this._dcPush(lvl, line.replace(/\x1b\[[0-9;]*m/g, ''));
   }
 
@@ -105,7 +168,12 @@ class Logger {
   error(msg, extra) { this._write('error', msg, extra); }
 
   child(prefix) {
-    return new Logger({ level: Object.keys(LEVELS)[this.level], prefix: `${this.prefix}:${prefix}`, logDir: this.logDir });
+    return new Logger({
+      level: Object.keys(LEVELS)[this.level],
+      prefix: `${this.prefix}:${prefix}`,
+      logDir: this.logDir,
+      _root: this._root
+    });
   }
 }
 

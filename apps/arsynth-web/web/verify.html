@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Member Verification • ARSynth Gatekeeper</title>
+
+  <meta name="description" content="ARSynth Gatekeeper — Zero-Trust member verification and anti-alt protection for Discord.">
+  <link rel="icon" type="image/webp" href="/assets/arsynth-avatar.webp">
+
+  <!-- Official ALRI Typography & Editorial Serif -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@1&family=JetBrains+Mono:wght@400;500;700;800&family=Space+Grotesk:wght@400;500;600;700&family=Syne:wght@700;800&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="/main.css?v=b2817b2eb7">
+  <script src="/assets/fingerprint.js?v=84198e9f16"></script>
+</head>
+<body>
+
+  <!-- Background Technical Grid Overlay -->
+  <div class="bg-grid-overlay"></div>
+  <div class="atmospheric-aura"></div>
+
+  <!-- Floating Capsule Navbar (Padrão ALRI Dev) -->
+  <header>
+    <nav class="nav-capsule" aria-label="Primary navigation">
+      <div class="logo-wrapper">
+        <img
+          src="/assets/arsynth-avatar.webp"
+          alt="ARSynth Mascot"
+          style="height: 28px; width: 28px; object-fit: cover; border-radius: 6px; filter: drop-shadow(0 0 10px rgba(255, 255, 255, 0.35));"
+        >
+        <a href="/" class="logo-brand">ARSYNTH</a>
+        <span class="logo-badge">GATEKEEPER</span>
+      </div>
+      <a href="/" style="font-size: 0.85rem; color: var(--text-muted); font-weight: 500;">← Back to Overview</a>
+    </nav>
+  </header>
+
+  <!-- Precision Corner Viewport Brackets -->
+  <div class="corner-bracket bracket-tl"></div>
+  <div class="corner-bracket bracket-tr"></div>
+  <div class="corner-bracket bracket-bl"></div>
+  <div class="corner-bracket bracket-br"></div>
+
+  <main class="verify-page-wrapper">
+    <div class="verify-container">
+
+      <!-- STATE: SUCCESS -->
+      <div id="state-success" class="verify-card" style="display: none;">
+        <div class="verify-icon-circle" style="background: rgba(0, 255, 136, 0.08); border: 1px solid rgba(0, 255, 136, 0.3); color: var(--accent-green);">
+          ✓
+        </div>
+        <h2 class="verify-title">
+          Verification Complete<br>
+          <span class="verify-title-sub">Access Granted</span>
+        </h2>
+        <p class="verify-desc">
+          Your Discord account was successfully authenticated by the ARSynth Gatekeeper. Your verified member role has been issued on the server.
+        </p>
+        <div class="status-box">
+          <div class="status-line">
+            <span class="status-label">Gatekeeper Status:</span>
+            <span class="status-value" style="color: var(--accent-green);">VERIFIED &amp; APPROVED</span>
+          </div>
+          <div class="status-line">
+            <span class="status-label">Channel Permissions:</span>
+            <span class="status-value">UNLOCKED</span>
+          </div>
+          <div class="status-line">
+            <span class="status-label">Encryption:</span>
+            <span class="status-value">HMAC-SHA256 (ANONYMOUS)</span>
+          </div>
+        </div>
+        <a href="https://discord.com/channels/@me" class="btn btn-primary" style="width: 100%; justify-content: center;">
+          <span>Return to Discord</span>
+          <span>→</span>
+        </a>
+      </div>
+
+      <!-- STATE: VPN BLOCKED -->
+      <div id="state-vpn" class="verify-card" style="display: none;">
+        <div class="verify-icon-circle" style="background: rgba(255, 51, 102, 0.08); border: 1px solid rgba(255, 51, 102, 0.3); color: var(--accent-red);">
+          ✕
+        </div>
+        <h2 class="verify-title" style="color: var(--accent-red);">
+          VPN / Proxy Detected<br>
+          <span class="verify-title-sub" style="color: #fca5a5;">Connection Flagged</span>
+        </h2>
+        <div class="alert-box">
+          To protect community members from automated raids and alternate accounts, verification through anonymous VPNs, Tor exit nodes, or datacenter relays is restricted.
+        </div>
+        <p class="verify-desc">
+          Please disable your VPN, proxy, or iCloud Private Relay and reload this page to complete verification.
+        </p>
+        <button onclick="window.location.reload()" class="btn btn-secondary" style="width: 100%; justify-content: center;">
+          <span>Retry Verification</span>
+          <span>↻</span>
+        </button>
+      </div>
+
+      <!-- STATE: EXPIRED / ERROR -->
+      <div id="state-error" class="verify-card" style="display: none;">
+        <div class="verify-icon-circle" style="background: rgba(255, 170, 0, 0.08); border: 1px solid rgba(255, 170, 0, 0.3); color: var(--accent-amber);">
+          !
+        </div>
+        <h2 class="verify-title">
+          Session Expired<br>
+          <span class="verify-title-sub">Invalid Security Nonce</span>
+        </h2>
+        <p id="error-message" class="verify-desc">
+          This verification session has expired or has already been consumed. Please return to the verification channel in Discord and click the button again.
+        </p>
+        <a href="/" class="btn btn-secondary" style="width: 100%; justify-content: center;">
+          <span>Return to Overview</span>
+          <span>←</span>
+        </a>
+      </div>
+
+      <!-- DEFAULT STATE: READY TO VERIFY -->
+      <div id="state-ready" class="verify-card">
+        <!-- Mascote ARSynth em Badge Glass -->
+        <div class="verify-avatar-badge">
+          <img src="/assets/arsynth-avatar.webp" alt="ARSynth Gatekeeper">
+        </div>
+
+        <h1 class="verify-title">
+          Member Verification<br>
+          <span class="verify-title-sub">Zero-Trust Gatekeeper</span>
+        </h1>
+
+        <p class="verify-desc">
+          Authorize your Discord identity to unlock full channel permissions and protect the community from automated attacks.
+        </p>
+
+        <div class="status-box">
+          <div class="status-line">
+            <span class="status-label">Privacy Standard:</span>
+            <span class="status-value">HMAC-SHA256 (Anonymized)</span>
+          </div>
+          <div class="status-line">
+            <span class="status-label">Security Policy:</span>
+            <span class="status-value">Zero-Trust Gatekeeper</span>
+          </div>
+          <div class="status-line">
+            <span class="status-label">Hardware Check:</span>
+            <span id="fp-status" class="status-value" style="color: #fbbf24;">Analyzing...</span>
+          </div>
+        </div>
+
+        <button id="btn-authorize" class="btn btn-primary" style="width: 100%; justify-content: center; margin-bottom: 1.5rem;" disabled>
+          <span>Authorize with Discord</span>
+          <span>→</span>
+        </button>
+
+        <!-- Trust Pill -->
+        <div class="hero-trust-badge" style="font-size: 0.7rem; justify-content: center;">
+          <span class="trust-pill" style="font-size: 0.65rem; padding: 0.1rem 0.4rem;">SOVEREIGN</span>
+          <span>// Raw IP addresses are never logged in plain text.</span>
+        </div>
+      </div>
+
+    </div>
+  </main>
+
+  <!-- Corporate Footer -->
+  <footer>
+    <div class="footer-content">
+      <div class="footer-brand">
+        <div style="display: flex; align-items: center; gap: 1rem; margin-bottom: 1.25rem;">
+          <picture>
+            <source media="(prefers-color-scheme: dark)" srcset="https://cdn.alrigroup.com/ALRIDEV-SF-W.png">
+            <source media="(prefers-color-scheme: light)" srcset="https://cdn.alrigroup.com/ALRIDEV-SF-B.png">
+            <img
+              src="https://cdn.alrigroup.com/ALRIDEV-SF-W.png"
+              alt="ALRI Development Logo"
+              style="height: 52px; width: auto; object-fit: contain; filter: drop-shadow(0 4px 14px rgba(0, 0, 0, 0.6));"
+            >
+          </picture>
+          <div>
+            <div style="display: flex; align-items: center; gap: 0.5rem;">
+              <h4 style="font-size: 1.35rem; font-family: var(--font-heading); color: #fff; margin: 0;">ARSYNTH</h4>
+              <span class="logo-badge" style="font-size: 0.62rem; padding: 0.12rem 0.45rem;">SOVEREIGN</span>
+            </div>
+            <span style="display: block; font-family: var(--font-mono); font-size: 0.68rem; letter-spacing: 0.08em; color: var(--text-dim); text-transform: uppercase; margin-top: 0.25rem;">
+              ALRI DEVELOPMENT • SOFTWARE &amp; SYSTEMS
+            </span>
+          </div>
+        </div>
+
+        <p style="color: var(--text-muted); font-size: 0.88rem; max-width: 400px; line-height: 1.6; margin-bottom: 1.5rem;">
+          The sovereign, open-source bot orchestration framework, anti-alt gatekeeper, and modular plugin runtime for Discord in the ALRIOS ecosystem.
+        </p>
+
+        <a
+          href="https://alrigroup.com"
+          target="_blank"
+          rel="noopener"
+          class="btn btn-secondary"
+          style="padding: 0.48rem 1rem; font-size: 0.78rem; font-family: var(--font-mono); border-radius: 6px;"
+        >
+          <span>VISIT ALRI GROUP HOLDING</span>
+          <span style="font-size: 0.7rem;">↗</span>
+        </a>
+      </div>
+
+      <div class="footer-columns">
+        <div class="footer-col">
+          <h5>Navigation</h5>
+          <ul>
+            <li><a href="/">Overview</a></li>
+            <li><a href="/#philosophy">Philosophy</a></li>
+            <li><a href="/#architecture">Architecture</a></li>
+            <li><a href="/#plugins">Plugins</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h5>Ecosystem</h5>
+          <ul>
+            <li><a href="/verify">Gatekeeper Portal</a></li>
+            <li><a href="https://alrigroup.com" target="_blank" rel="noopener">ALRI Group</a></li>
+            <li><a href="https://github.com/alrigroup/alrios" target="_blank" rel="noopener">ALRIOS Core</a></li>
+            <li><a href="https://github.com/alrigroup/arwe" target="_blank" rel="noopener">ARWE Engine</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h5>Source &amp; Licenses</h5>
+          <ul>
+            <li><a href="https://github.com/alrigroup/arsynth" target="_blank" rel="noopener">GitHub Repository</a></li>
+            <li><a href="https://github.com/alrigroup/licenses" target="_blank" rel="noopener">ARGLR License</a></li>
+            <li><a href="https://github.com/alrigroup/arsynth/blob/main/DOCS.md" target="_blank" rel="noopener">Technical Manual</a></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <span>© 2026 ALRI GROUP and its affiliates. All rights reserved.</span>
+      <span class="font-mono">ARSYNTH SECURITY ENGINE v0.3.00</span>
+    </div>
+  </footer>
+
+  <script>
+    (async () => {
+      const urlParams = new URLSearchParams(window.location.search);
+      const session = urlParams.get('session');
+      const status = urlParams.get('status');
+      const err = urlParams.get('error');
+
+      if (status === 'success') {
+        document.getElementById('state-ready').style.display = 'none';
+        document.getElementById('state-success').style.display = 'block';
+        return;
+      }
+      if (status === 'vpn_blocked') {
+        document.getElementById('state-ready').style.display = 'none';
+        document.getElementById('state-vpn').style.display = 'block';
+        return;
+      }
+      if (status === 'error' || err) {
+        document.getElementById('state-ready').style.display = 'none';
+        document.getElementById('state-error').style.display = 'block';
+        if (err) document.getElementById('error-message').textContent = decodeURIComponent(err);
+        return;
+      }
+
+      if (!session) {
+        document.getElementById('state-ready').style.display = 'none';
+        document.getElementById('state-error').style.display = 'block';
+        document.getElementById('error-message').textContent = 'No verification session token provided. Please use the private link generated by the bot in Discord.';
+        return;
+      }
+
+      const fpStatus = document.getElementById('fp-status');
+      const btnAuthorize = document.getElementById('btn-authorize');
+
+      const fp = await window.getDeviceFingerprint();
+      fpStatus.textContent = 'Hardware Profiled';
+      fpStatus.style.color = '#ffffff';
+      btnAuthorize.removeAttribute('disabled');
+
+      btnAuthorize.addEventListener('click', () => {
+        btnAuthorize.textContent = 'Redirecting...';
+        btnAuthorize.setAttribute('disabled', 'true');
+        const apiUrl = window.location.origin.includes('3050') ? 'http://localhost:3052' : '/api';
+        window.location.href = `${apiUrl}/auth/start?session=${encodeURIComponent(session)}&fp=${encodeURIComponent(fp)}`;
+      });
+    })();
+  </script>
+
+</body>
+</html>

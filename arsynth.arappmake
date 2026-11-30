@@ -1,15 +1,23 @@
 ALRIGROUP@APPMAKE
 {
-  "name": "ardcbot",
-  "bin": "ardcbot.arapp",
-  "version": "0.2.0",
+  "name": "arsynth",
+  "bin": "arsynth.arapp",
+  "version": "0.3.00",
   "runtime": "node",
   "entry": "src/index.js",
   "platforms": {
-    "windows": {"entry": "src/index.js"},
-    "linux": {"entry": "src/index.js"},
-    "linux-x64": {"entry": "src/index.js"},
-    "linux-arm64": {"entry": "src/index.js"}
+    "windows": {
+      "entry": "src/index.js"
+    },
+    "linux": {
+      "entry": "src/index.js"
+    },
+    "linux-x64": {
+      "entry": "src/index.js"
+    },
+    "linux-arm64": {
+      "entry": "src/index.js"
+    }
   },
   "build": {
     "staging": "$ARCORE/.staging/$APP_NAME",
@@ -23,25 +31,42 @@ ALRIGROUP@APPMAKE
   "files": [
     "src/index.js",
     "src/core/bot.js",
+    "src/core/bridge.js",
     "src/core/config.js",
     "src/core/database.js",
     "src/core/logger.js",
     "src/commands/loader.js",
     "src/commands/ping.js",
     "src/commands/help.js",
+    "src/commands/syncslash.js",
+    "src/utils/resolver.js",
     "src/events/loader.js",
     "src/events/ready.js",
     "src/events/messageCreate.js",
+    "src/events/interactionCreate.js",
     "src/plugins/loader.js",
     "config/config.json",
     "config/plugins.json",
     "plugins/ticket/plugin.json",
     "plugins/ticket/index.js",
+    "plugins/ticket/web/client.js",
     "plugins/welcome/plugin.json",
     "plugins/welcome/index.js",
+    "plugins/welcome/web/client.js",
     "plugins/github-relay/plugin.json",
     "plugins/github-relay/index.js",
-    "package.json",
-    ".env"
+    "plugins/verification/plugin.json",
+    "plugins/verification/index.js",
+    "plugins/verification/cache.js",
+    "plugins/verification/web/client.js",
+    "plugins/verification/web/style.css",
+    "package.json"
+  ],
+  "description": "ARSYNTH (Synth) - Plataforma de Orquestracao de Bots e Portaria Anti-Alt ALRIOS",
+  "commands": [
+    "status",
+    "plugins",
+    "reload",
+    "ping"
   ]
 }

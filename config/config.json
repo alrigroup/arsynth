@@ -1,14 +1,21 @@
 {
   "bot": {
-    "token": "",
     "prefix": ".",
     "status": "online",
-    "status_text": "ALRIOS | .help",
-    "intents": ["Guilds", "GuildMessages", "GuildMembers", "MessageContent"]
+    "status_text": "Synth | .help",
+    "intents": [
+      "Guilds",
+      "GuildMessages",
+      "GuildMembers",
+      "MessageContent",
+      "GuildVoiceStates"
+    ]
   },
   "database": {
     "type": "sqlite",
-    "path": "./data/ardcbot.db"
+    "path": "./data/arsynth.db",
+    "ardb_host": "127.0.0.1",
+    "ardb_port": 5432
   },
   "permissions": {
     "owner_ids": [],

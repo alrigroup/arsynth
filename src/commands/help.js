@@ -25,7 +25,7 @@ module.exports = {
     }
 
     const embed = new EmbedBuilder()
-      .setTitle('ARDCBOT Commands')
+      .setTitle('Synth Commands')
       .setDescription('All available commands')
       .setColor(0x00ff88)
       .setFooter({ text: `Use ${prefix}help <command> for more info` });

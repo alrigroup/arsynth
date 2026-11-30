@@ -19,11 +19,7 @@ jobs:
         with:
           repository: alrigroup/alrios
           path: alrios
-          ref: beta-v0.2.0
-
-      - name: Checkout ARWN Web Runtime
-        run: |
-          git clone --depth 1 https://github.com/alrigroup/arwn.git alrios/src/apps/arwn
+          ref: beta-v0.2.03
 
       - name: Checkout app repository
         uses: actions/checkout@v4
@@ -41,15 +37,15 @@ jobs:
           sudo apt-get install -y build-essential cmake gcc make libssl-dev pkg-config
           cd alrios
           cmake -S . -B build-tools -DCMAKE_BUILD_TYPE=Release
-          cmake --build build-tools --target arkernel armake arwn_build -j$(nproc)
-          chmod +x arcore/armake arcore/arcore arcore/arwn 2>/dev/null || true
+          cmake --build build-tools --target arkernel armake -j$(nproc)
+          chmod +x arcore/armake arcore/arcore 2>/dev/null || true
 
       - name: Package into Sovereign .arapp
         run: |
           APP_NAME="${{ github.event.repository.name }}"
           echo "==> Empacotando app web ${APP_NAME}..."
           cd alrios
-          ./arcore/armake build "src/apps/${APP_NAME}" "../${APP_NAME}.arapp"
+          ./arcore/armake build "src/apps/${APP_NAME}" "../${APP_NAME}.arapp" --force
           cd ..
           cp "${APP_NAME}.arapp" "${APP_NAME}-linux-x64.arapp"
           cp "${APP_NAME}.arapp" "${APP_NAME}-windows-x64.arapp"
@@ -58,11 +54,20 @@ jobs:
       - name: Publish Official GitHub Release
         uses: softprops/action-gh-release@v2
         with:
-          tag_name: ${{ startsWith(github.ref, 'refs/tags/') && github.ref_name || 'v0.2.0-beta' }}
-          name: ${{ startsWith(github.ref, 'refs/tags/') && github.ref_name || 'v0.2.0-beta' }}
+          tag_name: ${{ startsWith(github.ref, 'refs/tags/') && github.ref_name || 'v0.2.01-beta' }}
+          name: ${{ startsWith(github.ref, 'refs/tags/') && github.ref_name || 'v0.2.01-beta' }}
           files: |
             *.arapp
-          generate_release_notes: true
+          generate_release_notes: false
+          append_body: false
+          body: |
+            ### Sovereign Application Release
+
+            - Binários soberanos para Linux x64 e Windows x64 (.arapp).
+            - Pacote compilado e validado pela pipeline ALRIOS.
+            - Compatibilidade com gerenciador `arpm`.
+
+            **Full Changelog**: https://github.com/${{ github.repository }}/commits/${{ startsWith(github.ref, 'refs/tags/') && github.ref_name || 'v0.2.01-beta' }}
           draft: false
           prerelease: false
           make_latest: true

@@ -5,6 +5,7 @@ const DB = require('./database');
 const CommandLoader = require('../commands/loader');
 const EventLoader = require('../events/loader');
 const PluginLoader = require('../plugins/loader');
+const CoreBridge = require('./bridge');
 
 const INTENT_MAP = {
   Guilds: GatewayIntentBits.Guilds,
@@ -13,7 +14,8 @@ const INTENT_MAP = {
   MessageContent: GatewayIntentBits.MessageContent,
   GuildBans: GatewayIntentBits.GuildBans,
   GuildInvites: GatewayIntentBits.GuildInvites,
-  DirectMessages: GatewayIntentBits.DirectMessages
+  DirectMessages: GatewayIntentBits.DirectMessages,
+  GuildVoiceStates: GatewayIntentBits.GuildVoiceStates
 };
 
 class Bot {
@@ -27,11 +29,14 @@ class Bot {
     this.commandLoader = null;
     this.eventLoader = null;
     this.pluginLoader = null;
+    this.bridge = null;
     this._running = false;
+    this._stopping = false;
+    this._cooldownSweep = null;
   }
 
   async start() {
-    this.log.info('Starting ARDCBOT...');
+    this.log.info('Starting ARSYNTH (Synth)...');
 
     this.config.load();
 
@@ -43,6 +48,7 @@ class Bot {
       .filter(Boolean);
 
     this.client = new Client({ intents });
+    this.bridge = new CoreBridge(this);
 
     this.commandLoader = new CommandLoader(this);
     this.eventLoader = new EventLoader(this);
@@ -51,15 +57,22 @@ class Bot {
     await this.commandLoader.loadAll();
     await this.eventLoader.loadAll();
     await this.pluginLoader.loadAll();
+    await this.bridge.start();
 
-    const token = this.config.get('bot.token') || process.env.DISCORD_TOKEN;
+    const token = process.env.DISCORD_TOKEN;
     if (!token) {
-      this.log.error('No bot token! Set DISCORD_TOKEN in .env or bot.token in config/config.json');
-      process.exit(1);
+      throw new Error('DISCORD_TOKEN is required and must be injected at runtime');
     }
 
     await this.client.login(token);
     this._running = true;
+    this._cooldownSweep = setInterval(() => {
+      const cutoff = Date.now() - 3600000;
+      for (const [key, timestamp] of this.cooldowns) {
+        if (timestamp < cutoff) this.cooldowns.delete(key);
+      }
+    }, 300000);
+    this._cooldownSweep.unref();
 
     const logCfg = this.config.get('logging', {});
     if (logCfg.discord_channel_id) {
@@ -72,16 +85,24 @@ class Bot {
       this.log.info(`Discord log channel enabled: ${logCfg.discord_channel_id}`);
     }
 
-    this.log.info('ARDCBOT is online');
+    this.log.info('ARSYNTH (Synth) is online');
   }
 
   async stop() {
-    this.log.info('Shutting down ARDCBOT...');
+    if (this._stopping) return;
+    this._stopping = true;
+    this.log.info('Shutting down ARSYNTH...');
     this._running = false;
-    await this.pluginLoader.unloadAll();
-    this.client.destroy();
-    this.db.close();
-    this.log.info('ARDCBOT stopped');
+    if (this._cooldownSweep) {
+      clearInterval(this._cooldownSweep);
+      this._cooldownSweep = null;
+    }
+    if (this.bridge) await this.bridge.stop();
+    if (this.pluginLoader) await this.pluginLoader.unloadAll();
+    if (this.eventLoader) this.eventLoader.unloadAll();
+    if (this.client) this.client.destroy();
+    if (this.db) this.db.close();
+    this.log.info('ARSYNTH stopped');
   }
 
   isRunning() { return this._running; }
