@@ -490,6 +490,48 @@ export async function mount(container, sdk) {
 
     body.appendChild(formGrid);
     content.appendChild(card);
+
+    // 3. Bulk Quarantine Unverified Members (Admin Only)
+    if (sdk.actor.isAdmin) {
+      const syncBtn = el('button', {
+        type: 'button',
+        className: 'btn dash-btn-danger synth-btn-sm',
+        textContent: 'Assign Unverified Roles to All'
+      });
+
+      const { card: qCard, body: qBody } = createCard({
+        title: 'Bulk Sync Unverified Members',
+        subtitle: 'Applies your configured "Initial Roles on Join (Unverified)" to every human non-admin member who does not yet have the Authenticated role.',
+        badge: createBadge('BULK ACTION', 'amber'),
+        actions: [syncBtn]
+      });
+
+      qBody.appendChild(el('p', {
+        className: 'synth-muted-sm',
+        textContent: 'Useful when deploying ARSynth to an existing server with hundreds of members. Runs safely in the background respecting Discord rate limits.'
+      }));
+
+      syncBtn.addEventListener('click', async () => {
+        if (!window.confirm('Apply the configured unverified role(s) to all unauthenticated non-admin members in this server?')) return;
+        syncBtn.disabled = true;
+        syncBtn.textContent = 'Starting...';
+        try {
+          const res = await sdk.api.post('/quarantine-unverified');
+          if (res.started) {
+            sdk.toast.info(`Bulk sync started for ${res.targetCount} members! Watch Live Logs for progress.`);
+          } else {
+            sdk.toast.success(res.message || 'All unverified members already have the roles.');
+          }
+        } catch (err) {
+          sdk.toast.error(err.message);
+        } finally {
+          syncBtn.disabled = false;
+          syncBtn.textContent = 'Assign Unverified Roles to All';
+        }
+      });
+
+      content.appendChild(qCard);
+    }
   }
 
   function renderActiveView() {
@@ -507,10 +549,15 @@ export async function mount(container, sdk) {
     }
   });
 
+  const unsubQuarantine = sdk.events.on('quarantine_complete', (data) => {
+    sdk.toast.success(`Bulk unverified sync finished: ${data.updated} updated, ${data.failed} failed.`);
+  });
+
   renderSubnav();
   renderActiveView();
 
   return () => {
     if (unsubVerified) unsubVerified();
+    if (unsubQuarantine) unsubQuarantine();
   };
 }

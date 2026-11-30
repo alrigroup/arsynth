@@ -488,6 +488,74 @@ function registerBridgeEndpoints() {
     api.log('info', `Verification panel deployed to #${targetChannel.name} (${targetChannel.id}) by ${ctx.actor.username}`);
     return { status: 200, data: { success: true, channelId: targetChannel.id, messageId: sent.id } };
   }, { permission: 'ManageGuild' });
+
+  // Rota Web 7: Aplicar cargos de não-verificado (initial_add) a todos os membros sem autenticação
+  const activeQuarantines = new Set();
+  api.registerWebRoute('POST', '/quarantine-unverified', async (_req, ctx) => {
+    if (activeQuarantines.has(ctx.guildId)) {
+      return { status: 409, data: { error: 'A bulk unverified role sync is already running for this server.' } };
+    }
+
+    const config = api.getGuildData(ctx.guildId, 'config') || {};
+    const authRole = config.roles?.required_auth_role || config.role_id;
+    const unauthRoles = (config.roles?.initial_add?.length ? config.roles.initial_add : config.roles?.first_verify_remove) || [];
+
+    if (!unauthRoles.length) {
+      return { status: 400, data: { error: 'Configure "Initial Roles on Join (Unverified)" first.' } };
+    }
+
+    const allMembers = await ctx.guild.members.fetch();
+    const targets = [];
+    for (const [, m] of allMembers) {
+      if (m.user.bot) continue;
+      if (m.permissions.has(PermissionFlagsBits.Administrator)) continue;
+      if (authRole && m.roles.cache.has(authRole)) continue;
+      const missingRoles = unauthRoles.filter(rId => !m.roles.cache.has(rId));
+      if (missingRoles.length > 0) {
+        targets.push({ member: m, missingRoles });
+      }
+    }
+
+    if (!targets.length) {
+      return { status: 200, data: { started: false, targetCount: 0, message: 'All unverified members already have the configured roles.' } };
+    }
+
+    activeQuarantines.add(ctx.guildId);
+    api.log('info', `Starting bulk unverified role sync for ${targets.length} members in ${ctx.guild.name} by ${ctx.actor.username}`);
+
+    // Run asynchronously so HTTP request doesn't time out for 700+ members
+    (async () => {
+      let updated = 0;
+      let failed = 0;
+      try {
+        for (const item of targets) {
+          try {
+            await item.member.roles.add(item.missingRoles, 'ARSynth Bulk Unverified Sync');
+            updated++;
+          } catch (_) {
+            failed++;
+          }
+          if ((updated + failed) % 50 === 0) {
+            api.log('info', `Bulk unverified sync progress (${ctx.guild.name}): ${updated + failed}/${targets.length}`);
+          }
+          await new Promise(r => setTimeout(r, 80));
+        }
+        api.log('info', `Bulk unverified sync complete in ${ctx.guild.name}: ${updated} updated, ${failed} failed.`);
+        api.emitDashboardEvent(ctx.guildId, 'quarantine_complete', { updated, failed, total: targets.length });
+      } finally {
+        activeQuarantines.delete(ctx.guildId);
+      }
+    })();
+
+    return {
+      status: 202,
+      data: {
+        started: true,
+        targetCount: targets.length,
+        roles: unauthRoles
+      }
+    };
+  }, { permission: 'Administrator' });
 }
 
 /* ------------------------------------------------------------------ */
@@ -782,6 +850,9 @@ async function handleVoiceGatekeeper(oldState, newState, bot) {
   const config = api.getGuildData(guild.id, 'config') || {};
   const authRole = config.roles?.required_auth_role || config.role_id;
   if (!authRole) return; // Portaria não configurada
+
+  // Administradores e donos não são bloqueados
+  if (member.permissions.has(PermissionFlagsBits.Administrator)) return;
 
   // Verifica se possui o cargo de autenticado
   if (!member.roles.cache.has(authRole)) {
