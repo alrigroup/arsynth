@@ -32,14 +32,20 @@ sweepTimer.unref();
 
 function parseCookies(req) {
   const header = req.headers.cookie;
-  const out = {};
+  const out = Object.create(null);
   if (!header) return out;
   for (const part of header.split(';')) {
     const idx = part.indexOf('=');
     if (idx === -1) continue;
     const k = part.slice(0, idx).trim();
     const v = part.slice(idx + 1).trim();
-    if (k) out[k] = decodeURIComponent(v);
+    if (k && k !== '__proto__' && k !== 'constructor' && k !== 'prototype') {
+      try {
+        out[k] = decodeURIComponent(v);
+      } catch {
+        // Ignore malformed cookie value
+      }
+    }
   }
   return out;
 }

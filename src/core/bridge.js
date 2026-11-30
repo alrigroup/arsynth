@@ -801,14 +801,17 @@ class CoreBridge {
       'X-Accel-Buffering': 'no'
     });
 
-    const recent = this.bot.log.getRecentLogs(150);
-    res.write(`event: history\ndata: ${JSON.stringify({ logs: recent })}\n\n`);
+    let unsubLog = () => {};
+    if (access.isInstanceOwner) {
+      const recent = this.bot.log.getRecentLogs(150);
+      res.write(`event: history\ndata: ${JSON.stringify({ logs: recent })}\n\n`);
 
-    const unsubLog = this.bot.log.subscribe((entry) => {
-      try {
-        res.write(`event: log\ndata: ${JSON.stringify(entry)}\n\n`);
-      } catch (_) {}
-    });
+      unsubLog = this.bot.log.subscribe((entry) => {
+        try {
+          res.write(`event: log\ndata: ${JSON.stringify(entry)}\n\n`);
+        } catch (_) {}
+      });
+    }
 
     const timer = setInterval(() => {
       try {
