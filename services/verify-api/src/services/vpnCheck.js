@@ -84,6 +84,10 @@ async function checkVpn(ip, headers = {}) {
         country: info.isocode || null
       };
 
+      if (ipCache.size >= 10000) {
+        const oldestKey = ipCache.keys().next().value;
+        if (oldestKey !== undefined) ipCache.delete(oldestKey);
+      }
       ipCache.set(ip, { timestamp: Date.now(), result });
       return result;
     }
