@@ -155,6 +155,7 @@ function extractClientIp(req) {
 }
 
 const server = http.createServer(async (req, res) => {
+  try {
   const parsedUrl = url.parse(req.url, true);
   const pathname = parsedUrl.pathname;
   const clientIp = extractClientIp(req);
@@ -406,9 +407,18 @@ const server = http.createServer(async (req, res) => {
   // Rota não encontrada
   res.writeHead(404, { 'Content-Type': 'application/json' });
   res.end(JSON.stringify({ error: 'Endpoint not found' }));
+  } catch (err) {
+    console.error('[verify-api] Unhandled request error:', err);
+    if (!res.headersSent) {
+      res.writeHead(500, { 'Content-Type': 'application/json' });
+      res.end(JSON.stringify({ error: 'Internal server error' }));
+    } else if (!res.writableEnded) {
+      res.end();
+    }
+  }
 });
 
-server.listen(PORT, '0.0.0.0', () => {
+server.listen(PORT, process.env.HOST || '127.0.0.1', () => {
   console.log(`[ARSYNTH] Verification API running on port ${PORT}`);
   console.log(`[ARSYNTH] Redirect URI: ${REDIRECT_URI}`);
   console.log(`[ARSYNTH] Web Portal: ${WEB_URL}`);
