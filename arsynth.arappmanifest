@@ -1,0 +1,28 @@
+ALRIGROUP@APP
+{
+  "spec_version": 3,
+  "target_spec_version": 3,
+  "name": "arsynth",
+  "version": "3.0.0",
+  "runtime": "node",
+  "entry": "src/index.js",
+  "assets": [
+    "config/config.json"
+  ],
+  "secrets": [
+    "DISCORD_TOKEN",
+    "VERIFY_INTERNAL_SECRET",
+    "VERIFY_SECRET_PEPPER",
+    "PROXYCHECK_API_KEY"
+  ],
+  "permissions": [
+    "fs:state",
+    "net:listen:3051",
+    "net:listen:3052",
+    "net:outbound:discord.com:443",
+    "net:outbound:api.github.com:443",
+    "net:outbound:proxycheck.io:443",
+    "ipc:call:arauth",
+    "ipc:call:ardb"
+  ]
+}
