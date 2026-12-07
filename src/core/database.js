@@ -11,7 +11,12 @@ class DB {
   }
 
   async init() {
-    this.dbPath = this.config.get('database.path', './data/ardcbot.db');
+    const dataDir = process.env.ALRIOS_DATA_DIR;
+    if (dataDir && path.isAbsolute(dataDir) && !dataDir.includes('..')) {
+      this.dbPath = path.join(dataDir, 'ardcbot.db');
+    } else {
+      this.dbPath = this.config.get('database.path', './data/ardcbot.db');
+    }
     const dir = path.dirname(this.dbPath);
     if (!fs.existsSync(dir)) fs.mkdirSync(dir, { recursive: true });
 

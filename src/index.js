@@ -1,4 +1,7 @@
-require('dotenv').config();
+if (!process.env.DISCORD_TOKEN || process.env.DISCORD_TOKEN.trim() === '') {
+  console.error('[FATAL] DISCORD_TOKEN missing from arvault in-memory environment (fail-closed).');
+  process.exit(1);
+}
 const Bot = require('./core/bot');
 
 const bot = new Bot();

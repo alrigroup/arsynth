@@ -1,55 +1,46 @@
 ALRIGROUP@APPMAKE
 {
+  "spec_version": 3,
   "name": "ardcbot",
   "bin": "ardcbot.arapp",
-  "version": "0.2.02",
+  "version": "3.0.0",
   "runtime": "node",
-  "entry": "src/index.js",
+  "entry": "ardcbot.cjs",
   "platforms": {
     "windows": {
-      "entry": "src/index.js"
+      "entry": "ardcbot.cjs"
     },
     "linux": {
-      "entry": "src/index.js"
+      "entry": "ardcbot.cjs"
     },
     "linux-x64": {
-      "entry": "src/index.js"
+      "entry": "ardcbot.cjs"
     },
     "linux-arm64": {
-      "entry": "src/index.js"
+      "entry": "ardcbot.cjs"
     }
   },
   "build": {
     "staging": "$ARCORE/.staging/$APP_NAME",
     "steps": [
       {
-        "name": "npm",
-        "cmd": "npm install --production --ignore-scripts"
+        "name": "npm-install",
+        "cmd": "npm install --no-audit --no-fund"
+      },
+      {
+        "name": "esbuild-aot",
+        "cmd": "npx -y esbuild src/index.js --bundle --platform=node --outfile=$STAGING/ardcbot.cjs"
       }
     ]
   },
-  "files": [
-    "src/index.js",
-    "src/core/bot.js",
-    "src/core/config.js",
-    "src/core/database.js",
-    "src/core/logger.js",
-    "src/commands/loader.js",
-    "src/commands/ping.js",
-    "src/commands/help.js",
-    "src/events/loader.js",
-    "src/events/ready.js",
-    "src/events/messageCreate.js",
-    "src/plugins/loader.js",
+  "assets": [
     "config/config.json",
-    "config/plugins.json",
-    "plugins/ticket/plugin.json",
-    "plugins/ticket/index.js",
-    "plugins/welcome/plugin.json",
-    "plugins/welcome/index.js",
-    "plugins/github-relay/plugin.json",
-    "plugins/github-relay/index.js",
-    "package.json"
+    "config/plugins.json"
+  ],
+  "files": [
+    "ardcbot.cjs",
+    "config/config.json",
+    "config/plugins.json"
   ],
   "description": "Bot de Integracao Discord e Automacao da Comunidade",
   "commands": [
