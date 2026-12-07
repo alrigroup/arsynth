@@ -1,0 +1,23 @@
+ALRIGROUP@APP
+{
+  "spec_version": 3,
+  "target_spec_version": 3,
+  "name": "ardcbot",
+  "version": "3.0.0",
+  "runtime": "node",
+  "entry": "ardcbot.cjs",
+  "assets": [
+    "config/config.json",
+    "config/plugins.json"
+  ],
+  "secrets": [
+    "DISCORD_TOKEN",
+    "VERIFY_INTERNAL_SECRET",
+    "PROXYCHECK_API_KEY"
+  ],
+  "permissions": [
+    "net:outbound:discord.com:443",
+    "net:outbound:api.github.com:443",
+    "net:outbound:proxycheck.io:443"
+  ]
+}

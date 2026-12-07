@@ -1,0 +1,3444 @@
+{
+  "scanTimestamp": "2026-09-23T00:11:33.985Z",
+  "guild": {
+    "id": "1417993044350861374",
+    "name": "ALRI GROUP",
+    "description": "Building the future, one line of code at a time.",
+    "memberCount": 843,
+    "ownerId": "468141414002196481",
+    "createdAt": "2025-09-17T21:58:06.810Z",
+    "verificationLevel": 1,
+    "explicitContentFilter": 2,
+    "preferredLocale": "en-US"
+  },
+  "roles": [
+    {
+      "id": "1503874261104853234",
+      "name": "👑",
+      "color": "#000000",
+      "position": 46,
+      "hoist": false,
+      "mentionable": false,
+      "managed": false,
+      "permissions": [
+        "Administrator"
+      ]
+    },
+    {
+      "id": "1456787637888352400",
+      "name": "👑・ALRI OWNER",
+      "color": "#202020",
+      "position": 45,
+      "hoist": true,
+      "mentionable": true,
+      "managed": false,
+      "permissions": [
+        "AddReactions",
+        "Administrator",
+        "AttachFiles",
+        "BanMembers",
+        "BypassSlowmode",
+        "ChangeNickname",
+        "Connect",
+        "CreateEvents",
+        "CreateGuildExpressions",
+        "CreateInstantInvite",
+        "CreatePrivateThreads",
+        "CreatePublicThreads",
+        "DeafenMembers",
+        "EmbedLinks",
+        "KickMembers",
+        "ManageChannels",
+        "ManageEmojisAndStickers",
+        "ManageEvents",
+        "ManageGuild",
+        "ManageGuildExpressions",
+        "ManageMessages",
+        "ManageNicknames",
+        "ManageRoles",
+        "ManageThreads",
+        "ManageWebhooks",
+        "MentionEveryone",
+        "ModerateMembers",
+        "MoveMembers",
+        "MuteMembers",
+        "PinMessages",
+        "PrioritySpeaker",
+        "ReadMessageHistory",
+        "RequestToSpeak",
+        "SendMessages",
+        "SendMessagesInThreads",
+        "SendPolls",
+        "SendTTSMessages",
+        "SendVoiceMessages",
+        "SetVoiceChannelStatus",
+        "Speak",
+        "Stream",
+        "UseApplicationCommands",
+        "UseEmbeddedActivities",
+        "UseExternalApps",
+        "UseExternalEmojis",
+        "UseExternalSounds",
+        "UseExternalStickers",
+        "UseSoundboard",
+        "UseVAD",
+        "ViewAuditLog",
+        "ViewChannel",
+        "ViewGuildInsights"
+      ]
+    },
+    {
+      "id": "1456788135294800131",
+      "name": "👑・ALRI COO",
+      "color": "#8799ae",
+      "position": 44,
+      "hoist": true,
+      "mentionable": true,
+      "managed": false,
+      "permissions": [
+        "MentionEveryone"
+      ]
+    },
+    {
+      "id": "1456791311351808142",
+      "name": "👑・ALRI DIRECTOR",
+      "color": "#8799ae",
+      "position": 43,
+      "hoist": true,
+      "mentionable": true,
+      "managed": false,
+      "permissions": [
+        "MentionEveryone"
+      ]
+    },
+    {
+      "id": "1458215222950101042",
+      "name": "------> ALRI GROUP <------",
+      "color": "#000000",
+      "position": 42,
+      "hoist": false,
+      "mentionable": false,
+      "managed": false,
+      "permissions": []
+    },
+    {
+      "id": "1544541959639793767",
+      "name": "🤖・ALRI DCBOT",
+      "color": "#4cadd0",
+      "position": 41,
+      "hoist": true,
+      "mentionable": false,
+      "managed": true,
+      "permissions": [
+        "Administrator"
+      ]
+    },
+    {
+      "id": "1456806815269392478",
+      "name": "🔑・DC LOGS",
+      "color": "#000000",
+      "position": 40,
+      "hoist": false,
+      "mentionable": false,
+      "managed": false,
+      "permissions": []
+    },
+    {
+      "id": "1492707838294884394",
+      "name": "------> ARD<------",
+      "color": "#000000",
+      "position": 39,
+      "hoist": false,
+      "mentionable": false,
+      "managed": false,
+      "permissions": []
+    },
+    {
+      "id": "1492707487990677614",
+      "name": "</>・ALRI DEVELOPMENT",
+      "color": "#0005ff",
+      "position": 38,
+      "hoist": true,
+      "mentionable": false,
+      "managed": false,
+      "permissions": []
+    },
+    {
+      "id": "1550011211649912873",
+      "name": "⚙️・SC-ZH",
+      "color": "#000000",
+      "position": 37,
+      "hoist": false,
+      "mentionable": false,
+      "managed": false,
+      "permissions": [
+        "AddReactions",
+        "AttachFiles",
+        "ChangeNickname",
+        "Connect",
+        "CreateEvents",
+        "CreateGuildExpressions",
+        "CreateInstantInvite",
+        "CreatePrivateThreads",
+        "CreatePublicThreads",
+        "EmbedLinks",
+        "ReadMessageHistory",
+        "RequestToSpeak",
+        "SendMessages",
+        "SendMessagesInThreads",
+        "SendPolls",
+        "Speak",
+        "Stream",
+        "UseApplicationCommands",
+        "UseEmbeddedActivities",
+        "UseExternalApps",
+        "UseExternalEmojis",
+        "UseExternalStickers",
+        "UseSoundboard",
+        "UseVAD",
+        "ViewChannel"
+      ]
+    },
+    {
+      "id": "1492707490570440794",
+      "name": "💻⚙️・AROS",
+      "color": "#000000",
+      "position": 36,
+      "hoist": false,
+      "mentionable": false,
+      "managed": false,
+      "permissions": []
+    },
+    {
+      "id": "1492707492684107898",
+      "name": "🎮⚙️・ARFS",
+      "color": "#000000",
+      "position": 35,
+      "hoist": false,
+      "mentionable": false,
+      "managed": false,
+      "permissions": []
+    },
+    {
+      "id": "1492707835635830915",
+      "name": "------> ARCS<------",
+      "color": "#000000",
+      "position": 34,
+      "hoist": false,
+      "mentionable": false,
+      "managed": false,
+      "permissions": []
+    },
+    {
+      "id": "1492707474447536291",
+      "name": "🛡️・ALRI CYBERSECURITY",
+      "color": "#369876",
+      "position": 33,
+      "hoist": true,
+      "mentionable": false,
+      "managed": false,
+      "permissions": []
+    },
+    {
+      "id": "1492707479564455956",
+      "name": "🟥・ARCSRT",
+      "color": "#000000",
+      "position": 32,
+      "hoist": false,
+      "mentionable": false,
+      "managed": false,
+      "permissions": []
+    },
+    {
+      "id": "1492707482479624432",
+      "name": "🟦・ARCSBT",
+      "color": "#000000",
+      "position": 31,
+      "hoist": false,
+      "mentionable": false,
+      "managed": false,
+      "permissions": []
+    },
+    {
+      "id": "1492707485377757347",
+      "name": "🟪・ARCSPT",
+      "color": "#000000",
+      "position": 30,
+      "hoist": false,
+      "mentionable": false,
+      "managed": false,
+      "permissions": []
+    },
+    {
+      "id": "1492707832431247560",
+      "name": "------> ARGA<------",
+      "color": "#000000",
+      "position": 29,
+      "hoist": false,
+      "mentionable": false,
+      "managed": false,
+      "permissions": []
+    },
+    {
+      "id": "1492707495435833416",
+      "name": "🎮・ALRI GAMES",
+      "color": "#d4843d",
+      "position": 28,
+      "hoist": true,
+      "mentionable": false,
+      "managed": false,
+      "permissions": []
+    },
+    {
+      "id": "1492707497973383329",
+      "name": "🏠・AR3D",
+      "color": "#000000",
+      "position": 27,
+      "hoist": false,
+      "mentionable": false,
+      "managed": false,
+      "permissions": []
+    },
+    {
+      "id": "1492707500775047249",
+      "name": "🕹️・ARGDEV",
+      "color": "#000000",
+      "position": 26,
+      "hoist": false,
+      "mentionable": false,
+      "managed": false,
+      "permissions": []
+    },
+    {
+      "id": "1521983308559552522",
+      "name": "------>RIPB <------",
+      "color": "#000000",
+      "position": 25,
+      "hoist": false,
+      "mentionable": false,
+      "managed": false,
+      "permissions": []
+    },
+    {
+      "id": "1521983165160358018",
+      "name": "🛍️・RIPB Clothes",
+      "color": "#9e6bff",
+      "position": 24,
+      "hoist": false,
+      "mentionable": false,
+      "managed": false,
+      "permissions": []
+    },
+    {
+      "id": "1521983933137420439",
+      "name": "🛍️🫅・RIPB OWNER",
+      "color": "#000000",
+      "position": 23,
+      "hoist": true,
+      "mentionable": false,
+      "managed": false,
+      "permissions": []
+    },
+    {
+      "id": "1456888865892859905",
+      "name": "------> ACESS <------",
+      "color": "#000000",
+      "position": 22,
+      "hoist": false,
+      "mentionable": false,
+      "managed": false,
+      "permissions": []
+    },
+    {
+      "id": "1456788215548608614",
+      "name": "⚙️| COMUNITY MANANGER",
+      "color": "#8d00a0",
+      "position": 21,
+      "hoist": true,
+      "mentionable": true,
+      "managed": false,
+      "permissions": [
+        "BanMembers",
+        "BypassSlowmode",
+        "ChangeNickname",
+        "CreateGuildExpressions",
+        "CreateInstantInvite",
+        "DeafenMembers",
+        "KickMembers",
+        "ManageEmojisAndStickers",
+        "ManageGuildExpressions",
+        "ManageMessages",
+        "ManageNicknames",
+        "ManageRoles",
+        "ModerateMembers",
+        "MoveMembers",
+        "MuteMembers",
+        "PinMessages",
+        "ReadMessageHistory",
+        "SendPolls",
+        "ViewChannel"
+      ]
+    },
+    {
+      "id": "1456786978405093616",
+      "name": "⚙️| AR AUXILIAR",
+      "color": "#010077",
+      "position": 20,
+      "hoist": true,
+      "mentionable": true,
+      "managed": false,
+      "permissions": [
+        "MentionEveryone"
+      ]
+    },
+    {
+      "id": "1456785638773887167",
+      "name": "🔑| AR PVD",
+      "color": "#17009c",
+      "position": 19,
+      "hoist": true,
+      "mentionable": false,
+      "managed": false,
+      "permissions": []
+    },
+    {
+      "id": "1456791402645291129",
+      "name": "🎵 | perm.music",
+      "color": "#1eff00",
+      "position": 18,
+      "hoist": false,
+      "mentionable": false,
+      "managed": false,
+      "permissions": []
+    },
+    {
+      "id": "1456888636544123084",
+      "name": "------> EXTRAS <------",
+      "color": "#000000",
+      "position": 17,
+      "hoist": false,
+      "mentionable": false,
+      "managed": false,
+      "permissions": []
+    },
+    {
+      "id": "1546576357792809080",
+      "name": "Server Booster",
+      "color": "#f47fff",
+      "position": 16,
+      "hoist": false,
+      "mentionable": false,
+      "managed": true,
+      "permissions": [
+        "AddReactions",
+        "AttachFiles",
+        "Connect",
+        "CreateInstantInvite",
+        "EmbedLinks",
+        "ReadMessageHistory",
+        "RequestToSpeak",
+        "SendMessages",
+        "SendMessagesInThreads",
+        "SendPolls",
+        "SendVoiceMessages",
+        "Speak",
+        "Stream",
+        "UseApplicationCommands",
+        "UseEmbeddedActivities",
+        "UseExternalEmojis",
+        "UseExternalSounds",
+        "UseExternalStickers",
+        "UseSoundboard",
+        "UseVAD",
+        "ViewChannel"
+      ]
+    },
+    {
+      "id": "1456889212728246456",
+      "name": "------> NORMAL <------",
+      "color": "#000000",
+      "position": 15,
+      "hoist": false,
+      "mentionable": false,
+      "managed": false,
+      "permissions": []
+    },
+    {
+      "id": "1456785314894053519",
+      "name": "👥| Member",
+      "color": "#0000ff",
+      "position": 14,
+      "hoist": true,
+      "mentionable": false,
+      "managed": false,
+      "permissions": []
+    },
+    {
+      "id": "1456888943680163951",
+      "name": "------> BOTS <------",
+      "color": "#000000",
+      "position": 13,
+      "hoist": false,
+      "mentionable": false,
+      "managed": false,
+      "permissions": []
+    },
+    {
+      "id": "1466077534528475344",
+      "name": "🤖| BOT",
+      "color": "#a9c9ff",
+      "position": 12,
+      "hoist": false,
+      "mentionable": false,
+      "managed": false,
+      "permissions": []
+    },
+    {
+      "id": "1456809049034064007",
+      "name": "Loritta",
+      "color": "#8c34db",
+      "position": 11,
+      "hoist": false,
+      "mentionable": false,
+      "managed": true,
+      "permissions": [
+        "Administrator",
+        "BanMembers",
+        "ChangeNickname",
+        "CreateInstantInvite",
+        "KickMembers",
+        "ManageChannels",
+        "ManageEmojisAndStickers",
+        "ManageGuild",
+        "ManageGuildExpressions",
+        "ManageNicknames",
+        "ManageRoles",
+        "ManageWebhooks",
+        "ViewAuditLog"
+      ]
+    },
+    {
+      "id": "1456805150151807010",
+      "name": "Dyno",
+      "color": "#3498db",
+      "position": 10,
+      "hoist": false,
+      "mentionable": false,
+      "managed": true,
+      "permissions": [
+        "Administrator",
+        "BanMembers",
+        "ChangeNickname",
+        "Connect",
+        "CreateInstantInvite",
+        "EmbedLinks",
+        "KickMembers",
+        "ManageChannels",
+        "ManageEmojisAndStickers",
+        "ManageGuild",
+        "ManageGuildExpressions",
+        "ManageMessages",
+        "ManageNicknames",
+        "ManageRoles",
+        "ManageWebhooks",
+        "ModerateMembers",
+        "MoveMembers",
+        "ReadMessageHistory",
+        "SendMessages",
+        "SendMessagesInThreads",
+        "Speak",
+        "UseExternalEmojis",
+        "UseExternalStickers",
+        "UseVAD",
+        "ViewAuditLog",
+        "ViewChannel"
+      ]
+    },
+    {
+      "id": "1457143806796497009",
+      "name": "YouTube",
+      "color": "#ff3030",
+      "position": 9,
+      "hoist": false,
+      "mentionable": false,
+      "managed": true,
+      "permissions": [
+        "EmbedLinks",
+        "MentionEveryone",
+        "SendMessages",
+        "ViewChannel"
+      ]
+    },
+    {
+      "id": "1495069426846924945",
+      "name": "FlaviBot 2",
+      "color": "#000000",
+      "position": 8,
+      "hoist": false,
+      "mentionable": false,
+      "managed": true,
+      "permissions": [
+        "Administrator",
+        "AttachFiles",
+        "Connect",
+        "EmbedLinks",
+        "ManageChannels",
+        "ManageEvents",
+        "ManageMessages",
+        "MuteMembers",
+        "PrioritySpeaker",
+        "ReadMessageHistory",
+        "RequestToSpeak",
+        "SendMessages",
+        "SendMessagesInThreads",
+        "Speak",
+        "UseExternalEmojis",
+        "UseVAD",
+        "ViewChannel"
+      ]
+    },
+    {
+      "id": "1495069484757549099",
+      "name": "FlaviBot 3",
+      "color": "#000000",
+      "position": 7,
+      "hoist": false,
+      "mentionable": false,
+      "managed": true,
+      "permissions": [
+        "Administrator",
+        "AttachFiles",
+        "Connect",
+        "EmbedLinks",
+        "ManageChannels",
+        "ManageEvents",
+        "ManageMessages",
+        "MuteMembers",
+        "PrioritySpeaker",
+        "ReadMessageHistory",
+        "RequestToSpeak",
+        "SendMessages",
+        "SendMessagesInThreads",
+        "Speak",
+        "UseExternalEmojis",
+        "UseVAD",
+        "ViewChannel"
+      ]
+    },
+    {
+      "id": "1500668527261253686",
+      "name": "Jockie Music",
+      "color": "#000000",
+      "position": 6,
+      "hoist": false,
+      "mentionable": false,
+      "managed": true,
+      "permissions": [
+        "Administrator"
+      ]
+    },
+    {
+      "id": "1511166167753031783",
+      "name": "FlaviBot Premium",
+      "color": "#000000",
+      "position": 5,
+      "hoist": false,
+      "mentionable": false,
+      "managed": true,
+      "permissions": [
+        "Administrator",
+        "AttachFiles",
+        "Connect",
+        "EmbedLinks",
+        "ManageChannels",
+        "ManageEvents",
+        "ManageMessages",
+        "MuteMembers",
+        "PrioritySpeaker",
+        "ReadMessageHistory",
+        "RequestToSpeak",
+        "SendMessages",
+        "SendMessagesInThreads",
+        "Speak",
+        "UseExternalEmojis",
+        "UseVAD",
+        "ViewChannel"
+      ]
+    },
+    {
+      "id": "1511166246476054570",
+      "name": "FlaviBot Beta",
+      "color": "#000000",
+      "position": 4,
+      "hoist": false,
+      "mentionable": false,
+      "managed": true,
+      "permissions": [
+        "Administrator",
+        "AttachFiles",
+        "Connect",
+        "EmbedLinks",
+        "ManageChannels",
+        "ManageEvents",
+        "ManageMessages",
+        "MuteMembers",
+        "PrioritySpeaker",
+        "ReadMessageHistory",
+        "RequestToSpeak",
+        "SendMessages",
+        "SendMessagesInThreads",
+        "Speak",
+        "UseExternalEmojis",
+        "UseVAD",
+        "ViewChannel"
+      ]
+    },
+    {
+      "id": "1539819337165049990",
+      "name": "FlaviBot",
+      "color": "#000000",
+      "position": 3,
+      "hoist": false,
+      "mentionable": false,
+      "managed": true,
+      "permissions": [
+        "Administrator",
+        "AttachFiles",
+        "Connect",
+        "EmbedLinks",
+        "ManageChannels",
+        "ManageEvents",
+        "ManageMessages",
+        "MuteMembers",
+        "PrioritySpeaker",
+        "ReadMessageHistory",
+        "RequestToSpeak",
+        "SendMessages",
+        "SendMessagesInThreads",
+        "Speak",
+        "UseExternalEmojis",
+        "UseVAD",
+        "ViewChannel"
+      ]
+    },
+    {
+      "id": "1546325352639496306",
+      "name": "Muse",
+      "color": "#000000",
+      "position": 2,
+      "hoist": false,
+      "mentionable": false,
+      "managed": true,
+      "permissions": [
+        "Administrator"
+      ]
+    },
+    {
+      "id": "1456888754080972821",
+      "name": "------> FIM <------",
+      "color": "#000000",
+      "position": 1,
+      "hoist": false,
+      "mentionable": false,
+      "managed": false,
+      "permissions": []
+    },
+    {
+      "id": "1417993044350861374",
+      "name": "@everyone",
+      "color": "#000000",
+      "position": 0,
+      "hoist": false,
+      "mentionable": false,
+      "managed": false,
+      "permissions": [
+        "AddReactions",
+        "AttachFiles",
+        "Connect",
+        "CreateInstantInvite",
+        "EmbedLinks",
+        "ReadMessageHistory",
+        "RequestToSpeak",
+        "SendMessages",
+        "SendMessagesInThreads",
+        "SendPolls",
+        "SendVoiceMessages",
+        "Speak",
+        "Stream",
+        "UseApplicationCommands",
+        "UseEmbeddedActivities",
+        "UseExternalEmojis",
+        "UseExternalSounds",
+        "UseExternalStickers",
+        "UseSoundboard",
+        "UseVAD",
+        "ViewChannel"
+      ]
+    }
+  ],
+  "categories": [
+    {
+      "id": "1456811833578225860",
+      "name": "👑・ALRI GROUP",
+      "position": 0
+    },
+    {
+      "id": "1502683406306115620",
+      "name": "👑・Gabinete do Alex",
+      "position": 1
+    },
+    {
+      "id": "1456796325973856429",
+      "name": "👑・Administrativo ALRI",
+      "position": 2
+    },
+    {
+      "id": "1501322337528844358",
+      "name": "📁・ALRI GITHUB",
+      "position": 3
+    },
+    {
+      "id": "1492711318598451422",
+      "name": "🛡️・ALRI CYBERSECURITY",
+      "position": 4
+    },
+    {
+      "id": "1456796725980172351",
+      "name": "</>・ALRI DEVELOPMENT",
+      "position": 5
+    },
+    {
+      "id": "1521982923677368482",
+      "name": "🛍️・RIPB CLOTHES",
+      "position": 6
+    },
+    {
+      "id": "1474843393598165072",
+      "name": "📁 Windows Mod AROS",
+      "position": 7
+    },
+    {
+      "id": "1456793283245113557",
+      "name": "🌍・Membros",
+      "position": 8
+    },
+    {
+      "id": "1417993045290389666",
+      "name": "🔑・PVD",
+      "position": 9
+    },
+    {
+      "id": "1456792858064322633",
+      "name": "🛬・Visitantes",
+      "position": 10
+    },
+    {
+      "id": "1456798338287403038",
+      "name": "📜・DC LOGS",
+      "position": 11
+    }
+  ],
+  "channels": [
+    {
+      "id": "1431407681662353448",
+      "name": "🔗・pvd-links",
+      "type": "GUILD_TEXT",
+      "position": 0,
+      "parentId": "1417993045290389666",
+      "parentName": "🔑・PVD",
+      "topic": null,
+      "nsfw": false,
+      "slowmode": 0,
+      "permissionOverwrites": [
+        {
+          "id": "1417993044350861374",
+          "kind": "role",
+          "allow": [
+            "ReadMessageHistory"
+          ],
+          "deny": [
+            "ViewChannel"
+          ]
+        },
+        {
+          "id": "1456785638773887167",
+          "kind": "role",
+          "allow": [
+            "ReadMessageHistory",
+            "ViewChannel"
+          ],
+          "deny": []
+        }
+      ]
+    },
+    {
+      "id": "1456792994916204555",
+      "name": "📞・aguardando",
+      "type": "GUILD_VOICE",
+      "position": 0,
+      "parentId": "1456792858064322633",
+      "parentName": "🛬・Visitantes",
+      "topic": null,
+      "nsfw": false,
+      "slowmode": 0,
+      "permissionOverwrites": []
+    },
+    {
+      "id": "1456793083860615240",
+      "name": "💬・visitante",
+      "type": "GUILD_TEXT",
+      "position": 0,
+      "parentId": "1456792858064322633",
+      "parentName": "🛬・Visitantes",
+      "topic": null,
+      "nsfw": false,
+      "slowmode": 0,
+      "permissionOverwrites": []
+    },
+    {
+      "id": "1456793454972506174",
+      "name": "📢・avisos",
+      "type": "GUILD_TEXT",
+      "position": 0,
+      "parentId": "1456793283245113557",
+      "parentName": "🌍・Membros",
+      "topic": null,
+      "nsfw": false,
+      "slowmode": 0,
+      "permissionOverwrites": [
+        {
+          "id": "1417993044350861374",
+          "kind": "role",
+          "allow": [],
+          "deny": [
+            "Connect",
+            "ViewChannel"
+          ]
+        },
+        {
+          "id": "1456785314894053519",
+          "kind": "role",
+          "allow": [
+            "Connect",
+            "ViewChannel"
+          ],
+          "deny": [
+            "SendMessages"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "1456793542276944148",
+      "name": "🌍・CALL GERAL",
+      "type": "GUILD_VOICE",
+      "position": 0,
+      "parentId": "1456793283245113557",
+      "parentName": "🌍・Membros",
+      "topic": null,
+      "nsfw": false,
+      "slowmode": 0,
+      "permissionOverwrites": [
+        {
+          "id": "1417993044350861374",
+          "kind": "role",
+          "allow": [],
+          "deny": [
+            "Connect",
+            "ViewChannel"
+          ]
+        },
+        {
+          "id": "1456785314894053519",
+          "kind": "role",
+          "allow": [
+            "Connect",
+            "ReadMessageHistory",
+            "ViewChannel"
+          ],
+          "deny": []
+        },
+        {
+          "id": "1466077534528475344",
+          "kind": "role",
+          "allow": [
+            "Connect",
+            "ViewChannel"
+          ],
+          "deny": []
+        }
+      ]
+    },
+    {
+      "id": "1456796435327614976",
+      "name": "👑・administrativo-chat",
+      "type": "GUILD_TEXT",
+      "position": 0,
+      "parentId": "1456796325973856429",
+      "parentName": "👑・Administrativo ALRI",
+      "topic": null,
+      "nsfw": false,
+      "slowmode": 0,
+      "permissionOverwrites": [
+        {
+          "id": "1456788135294800131",
+          "kind": "role",
+          "allow": [
+            "Connect",
+            "ViewChannel"
+          ],
+          "deny": []
+        },
+        {
+          "id": "1456791311351808142",
+          "kind": "role",
+          "allow": [
+            "Connect",
+            "ViewChannel"
+          ],
+          "deny": []
+        },
+        {
+          "id": "1456787637888352400",
+          "kind": "role",
+          "allow": [
+            "Connect",
+            "ViewChannel"
+          ],
+          "deny": []
+        },
+        {
+          "id": "1417993044350861374",
+          "kind": "role",
+          "allow": [],
+          "deny": [
+            "Connect",
+            "ViewChannel"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "1456796545491013662",
+      "name": "gabinete do alekks",
+      "type": "GUILD_VOICE",
+      "position": 0,
+      "parentId": "1502683406306115620",
+      "parentName": "👑・Gabinete do Alex",
+      "topic": null,
+      "nsfw": false,
+      "slowmode": 0,
+      "permissionOverwrites": [
+        {
+          "id": "1417993044350861374",
+          "kind": "role",
+          "allow": [],
+          "deny": [
+            "Connect",
+            "ViewChannel"
+          ]
+        },
+        {
+          "id": "1503874261104853234",
+          "kind": "role",
+          "allow": [],
+          "deny": []
+        }
+      ]
+    },
+    {
+      "id": "1456796904640745592",
+      "name": "🖥️・ALRI DEV CALL",
+      "type": "GUILD_VOICE",
+      "position": 0,
+      "parentId": "1456796725980172351",
+      "parentName": "</>・ALRI DEVELOPMENT",
+      "topic": null,
+      "nsfw": false,
+      "slowmode": 0,
+      "permissionOverwrites": [
+        {
+          "id": "1492707487990677614",
+          "kind": "role",
+          "allow": [
+            "Connect",
+            "ViewChannel"
+          ],
+          "deny": []
+        },
+        {
+          "id": "1417993044350861374",
+          "kind": "role",
+          "allow": [],
+          "deny": [
+            "Connect",
+            "ViewChannel"
+          ]
+        },
+        {
+          "id": "1456785314894053519",
+          "kind": "role",
+          "allow": [],
+          "deny": [
+            "Connect",
+            "ViewChannel"
+          ]
+        },
+        {
+          "id": "1466077534528475344",
+          "kind": "role",
+          "allow": [
+            "Connect",
+            "ViewChannel"
+          ],
+          "deny": []
+        }
+      ]
+    },
+    {
+      "id": "1466077267422871696",
+      "name": "🖥️・wmaros-windows",
+      "type": "GUILD_TEXT",
+      "position": 0,
+      "parentId": "1456796725980172351",
+      "parentName": "</>・ALRI DEVELOPMENT",
+      "topic": null,
+      "nsfw": false,
+      "slowmode": 0,
+      "permissionOverwrites": [
+        {
+          "id": "1492707490570440794",
+          "kind": "role",
+          "allow": [
+            "ViewChannel"
+          ],
+          "deny": []
+        },
+        {
+          "id": "1456791311351808142",
+          "kind": "role",
+          "allow": [
+            "Connect",
+            "ViewChannel"
+          ],
+          "deny": []
+        },
+        {
+          "id": "1456788135294800131",
+          "kind": "role",
+          "allow": [
+            "Connect",
+            "ViewChannel"
+          ],
+          "deny": []
+        },
+        {
+          "id": "1456787637888352400",
+          "kind": "role",
+          "allow": [
+            "Connect",
+            "ViewChannel"
+          ],
+          "deny": []
+        },
+        {
+          "id": "1417993044350861374",
+          "kind": "role",
+          "allow": [],
+          "deny": [
+            "Connect",
+            "ViewChannel"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "1474843671642771707",
+      "name": "📄・introdução",
+      "type": "GUILD_TEXT",
+      "position": 0,
+      "parentId": "1474843393598165072",
+      "parentName": "📁 Windows Mod AROS",
+      "topic": null,
+      "nsfw": false,
+      "slowmode": 0,
+      "permissionOverwrites": [
+        {
+          "id": "1417993044350861374",
+          "kind": "role",
+          "allow": [],
+          "deny": [
+            "Connect",
+            "ViewChannel"
+          ]
+        },
+        {
+          "id": "1456785314894053519",
+          "kind": "role",
+          "allow": [
+            "Connect",
+            "ViewChannel"
+          ],
+          "deny": [
+            "SendMessages"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "1492711468918112446",
+      "name": "chat-cybersec",
+      "type": "GUILD_TEXT",
+      "position": 0,
+      "parentId": "1492711318598451422",
+      "parentName": "🛡️・ALRI CYBERSECURITY",
+      "topic": null,
+      "nsfw": false,
+      "slowmode": 0,
+      "permissionOverwrites": [
+        {
+          "id": "1492707474447536291",
+          "kind": "role",
+          "allow": [
+            "Connect",
+            "ViewChannel"
+          ],
+          "deny": []
+        },
+        {
+          "id": "1417993044350861374",
+          "kind": "role",
+          "allow": [],
+          "deny": [
+            "Connect",
+            "ViewChannel"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "1502685085390995546",
+      "name": "alrigroup",
+      "type": "GUILD_TEXT",
+      "position": 0,
+      "parentId": "1502683406306115620",
+      "parentName": "👑・Gabinete do Alex",
+      "topic": null,
+      "nsfw": false,
+      "slowmode": 0,
+      "permissionOverwrites": [
+        {
+          "id": "1417993044350861374",
+          "kind": "role",
+          "allow": [],
+          "deny": [
+            "Connect",
+            "ViewChannel"
+          ]
+        },
+        {
+          "id": "1503874261104853234",
+          "kind": "role",
+          "allow": [],
+          "deny": []
+        }
+      ]
+    },
+    {
+      "id": "1510764377593348146",
+      "name": "𝕸𝖆𝖋𝖎𝖆𓆰♕𓆪",
+      "type": "GUILD_VOICE",
+      "position": 0,
+      "parentId": "1417993045290389666",
+      "parentName": "🔑・PVD",
+      "topic": null,
+      "nsfw": false,
+      "slowmode": 0,
+      "permissionOverwrites": [
+        {
+          "id": "813919820788924427",
+          "kind": "member",
+          "allow": [
+            "Connect",
+            "ViewChannel"
+          ],
+          "deny": []
+        },
+        {
+          "id": "1197992360991277236",
+          "kind": "member",
+          "allow": [
+            "Connect",
+            "ViewChannel"
+          ],
+          "deny": []
+        },
+        {
+          "id": "1282042121234157590",
+          "kind": "member",
+          "allow": [
+            "Connect",
+            "ViewChannel"
+          ],
+          "deny": []
+        },
+        {
+          "id": "1417993044350861374",
+          "kind": "role",
+          "allow": [],
+          "deny": [
+            "Connect",
+            "ViewChannel"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "1521983061820965045",
+      "name": "📍・saves",
+      "type": "GUILD_TEXT",
+      "position": 0,
+      "parentId": "1521982923677368482",
+      "parentName": "🛍️・RIPB CLOTHES",
+      "topic": null,
+      "nsfw": false,
+      "slowmode": 0,
+      "permissionOverwrites": [
+        {
+          "id": "1417993044350861374",
+          "kind": "role",
+          "allow": [],
+          "deny": [
+            "Connect",
+            "ViewChannel"
+          ]
+        },
+        {
+          "id": "1521983165160358018",
+          "kind": "role",
+          "allow": [
+            "ViewChannel"
+          ],
+          "deny": []
+        }
+      ]
+    },
+    {
+      "id": "1522022579005821070",
+      "name": "🛍️・RIPB CALL",
+      "type": "GUILD_VOICE",
+      "position": 0,
+      "parentId": "1521982923677368482",
+      "parentName": "🛍️・RIPB CLOTHES",
+      "topic": null,
+      "nsfw": false,
+      "slowmode": 0,
+      "permissionOverwrites": [
+        {
+          "id": "1417993044350861374",
+          "kind": "role",
+          "allow": [],
+          "deny": [
+            "Connect",
+            "ViewChannel"
+          ]
+        },
+        {
+          "id": "1521983165160358018",
+          "kind": "role",
+          "allow": [
+            "Connect",
+            "Speak",
+            "ViewChannel"
+          ],
+          "deny": []
+        }
+      ]
+    },
+    {
+      "id": "1544573268831244308",
+      "name": "🤖-alri-bot-discord-logs",
+      "type": "GUILD_TEXT",
+      "position": 0,
+      "parentId": "1456798338287403038",
+      "parentName": "📜・DC LOGS",
+      "topic": null,
+      "nsfw": false,
+      "slowmode": 0,
+      "permissionOverwrites": [
+        {
+          "id": "1417993044350861374",
+          "kind": "role",
+          "allow": [],
+          "deny": [
+            "ViewChannel"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "1551574726059630764",
+      "name": "🤖・github-sc-zerohum",
+      "type": "GUILD_TEXT",
+      "position": 0,
+      "parentId": "1501322337528844358",
+      "parentName": "📁・ALRI GITHUB",
+      "topic": null,
+      "nsfw": false,
+      "slowmode": 0,
+      "permissionOverwrites": [
+        {
+          "id": "1456788135294800131",
+          "kind": "role",
+          "allow": [
+            "Connect",
+            "ViewChannel"
+          ],
+          "deny": []
+        },
+        {
+          "id": "1456791311351808142",
+          "kind": "role",
+          "allow": [
+            "Connect",
+            "ViewChannel"
+          ],
+          "deny": []
+        },
+        {
+          "id": "1550011211649912873",
+          "kind": "role",
+          "allow": [
+            "ViewChannel"
+          ],
+          "deny": []
+        },
+        {
+          "id": "1456787637888352400",
+          "kind": "role",
+          "allow": [
+            "Connect",
+            "ViewChannel"
+          ],
+          "deny": []
+        },
+        {
+          "id": "1417993044350861374",
+          "kind": "role",
+          "allow": [],
+          "deny": [
+            "Connect",
+            "ViewChannel"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "1439646177858556026",
+      "name": "👽・pvd-random",
+      "type": "GUILD_TEXT",
+      "position": 1,
+      "parentId": "1417993045290389666",
+      "parentName": "🔑・PVD",
+      "topic": null,
+      "nsfw": false,
+      "slowmode": 0,
+      "permissionOverwrites": [
+        {
+          "id": "1417993044350861374",
+          "kind": "role",
+          "allow": [
+            "ReadMessageHistory"
+          ],
+          "deny": [
+            "ViewChannel"
+          ]
+        },
+        {
+          "id": "1456785638773887167",
+          "kind": "role",
+          "allow": [
+            "ReadMessageHistory",
+            "ViewChannel"
+          ],
+          "deny": []
+        }
+      ]
+    },
+    {
+      "id": "1456793359006830603",
+      "name": "🌍・chat-geral",
+      "type": "GUILD_TEXT",
+      "position": 1,
+      "parentId": "1456793283245113557",
+      "parentName": "🌍・Membros",
+      "topic": null,
+      "nsfw": false,
+      "slowmode": 0,
+      "permissionOverwrites": [
+        {
+          "id": "1417993044350861374",
+          "kind": "role",
+          "allow": [],
+          "deny": [
+            "Connect",
+            "ViewChannel"
+          ]
+        },
+        {
+          "id": "1456785314894053519",
+          "kind": "role",
+          "allow": [
+            "Connect",
+            "ReadMessageHistory",
+            "ViewChannel"
+          ],
+          "deny": []
+        },
+        {
+          "id": "1466077534528475344",
+          "kind": "role",
+          "allow": [
+            "ViewChannel"
+          ],
+          "deny": []
+        }
+      ]
+    },
+    {
+      "id": "1456797105904423143",
+      "name": "🖥️・report-erro",
+      "type": "GUILD_TEXT",
+      "position": 1,
+      "parentId": "1456796725980172351",
+      "parentName": "</>・ALRI DEVELOPMENT",
+      "topic": null,
+      "nsfw": false,
+      "slowmode": 0,
+      "permissionOverwrites": [
+        {
+          "id": "1456788135294800131",
+          "kind": "role",
+          "allow": [
+            "Connect",
+            "ViewChannel"
+          ],
+          "deny": []
+        },
+        {
+          "id": "1456791311351808142",
+          "kind": "role",
+          "allow": [
+            "Connect",
+            "ViewChannel"
+          ],
+          "deny": []
+        },
+        {
+          "id": "1417993044350861374",
+          "kind": "role",
+          "allow": [],
+          "deny": [
+            "Connect",
+            "ViewChannel"
+          ]
+        },
+        {
+          "id": "1456787637888352400",
+          "kind": "role",
+          "allow": [
+            "Connect",
+            "ViewChannel"
+          ],
+          "deny": []
+        }
+      ]
+    },
+    {
+      "id": "1456798161271259201",
+      "name": "dc-mods-apenas",
+      "type": "GUILD_TEXT",
+      "position": 1,
+      "parentId": "1456798338287403038",
+      "parentName": "📜・DC LOGS",
+      "topic": null,
+      "nsfw": false,
+      "slowmode": 0,
+      "permissionOverwrites": [
+        {
+          "id": "1417993044350861374",
+          "kind": "role",
+          "allow": [],
+          "deny": [
+            "Connect",
+            "ViewChannel"
+          ]
+        },
+        {
+          "id": "1456806815269392478",
+          "kind": "role",
+          "allow": [
+            "ReadMessageHistory",
+            "ViewChannel"
+          ],
+          "deny": [
+            "ManageMessages"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "1456798169831575704",
+      "name": "📖・regras",
+      "type": "GUILD_TEXT",
+      "position": 1,
+      "parentId": "1456792858064322633",
+      "parentName": "🛬・Visitantes",
+      "topic": null,
+      "nsfw": false,
+      "slowmode": 0,
+      "permissionOverwrites": [
+        {
+          "id": "1417993044350861374",
+          "kind": "role",
+          "allow": [],
+          "deny": [
+            "SendMessages"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "1458214548145180832",
+      "name": "👑・commands-adm",
+      "type": "GUILD_TEXT",
+      "position": 1,
+      "parentId": "1456796325973856429",
+      "parentName": "👑・Administrativo ALRI",
+      "topic": null,
+      "nsfw": false,
+      "slowmode": 0,
+      "permissionOverwrites": [
+        {
+          "id": "1456788135294800131",
+          "kind": "role",
+          "allow": [
+            "Connect",
+            "ViewChannel"
+          ],
+          "deny": []
+        },
+        {
+          "id": "1456791311351808142",
+          "kind": "role",
+          "allow": [
+            "Connect",
+            "ViewChannel"
+          ],
+          "deny": []
+        },
+        {
+          "id": "1417993044350861374",
+          "kind": "role",
+          "allow": [],
+          "deny": [
+            "Connect",
+            "ViewChannel"
+          ]
+        },
+        {
+          "id": "1456787637888352400",
+          "kind": "role",
+          "allow": [
+            "Connect",
+            "ViewChannel"
+          ],
+          "deny": []
+        }
+      ]
+    },
+    {
+      "id": "1466077951219994839",
+      "name": "🌍・CALL 2",
+      "type": "GUILD_VOICE",
+      "position": 1,
+      "parentId": "1456793283245113557",
+      "parentName": "🌍・Membros",
+      "topic": null,
+      "nsfw": false,
+      "slowmode": 0,
+      "permissionOverwrites": [
+        {
+          "id": "1417993044350861374",
+          "kind": "role",
+          "allow": [],
+          "deny": [
+            "Connect",
+            "ViewChannel"
+          ]
+        },
+        {
+          "id": "1456785314894053519",
+          "kind": "role",
+          "allow": [
+            "Connect",
+            "ReadMessageHistory",
+            "ViewChannel"
+          ],
+          "deny": []
+        },
+        {
+          "id": "1466077534528475344",
+          "kind": "role",
+          "allow": [
+            "ViewChannel"
+          ],
+          "deny": []
+        }
+      ]
+    },
+    {
+      "id": "1475194930312908914",
+      "name": "🔰・changelog",
+      "type": "GUILD_TEXT",
+      "position": 1,
+      "parentId": "1474843393598165072",
+      "parentName": "📁 Windows Mod AROS",
+      "topic": null,
+      "nsfw": false,
+      "slowmode": 0,
+      "permissionOverwrites": [
+        {
+          "id": "1417993044350861374",
+          "kind": "role",
+          "allow": [],
+          "deny": [
+            "Connect",
+            "ViewChannel"
+          ]
+        },
+        {
+          "id": "1456785314894053519",
+          "kind": "role",
+          "allow": [
+            "Connect",
+            "ViewChannel"
+          ],
+          "deny": [
+            "SendMessages"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "1499262556257386547",
+      "name": "📝・alrios-to-do",
+      "type": "GUILD_TEXT",
+      "position": 1,
+      "parentId": "1502683406306115620",
+      "parentName": "👑・Gabinete do Alex",
+      "topic": null,
+      "nsfw": false,
+      "slowmode": 0,
+      "permissionOverwrites": [
+        {
+          "id": "1417993044350861374",
+          "kind": "role",
+          "allow": [],
+          "deny": [
+            "Connect",
+            "ViewChannel"
+          ]
+        },
+        {
+          "id": "1503874261104853234",
+          "kind": "role",
+          "allow": [],
+          "deny": []
+        }
+      ]
+    },
+    {
+      "id": "1521985329232351353",
+      "name": "🛍️・ripb-chat",
+      "type": "GUILD_TEXT",
+      "position": 1,
+      "parentId": "1521982923677368482",
+      "parentName": "🛍️・RIPB CLOTHES",
+      "topic": null,
+      "nsfw": false,
+      "slowmode": 0,
+      "permissionOverwrites": [
+        {
+          "id": "1417993044350861374",
+          "kind": "role",
+          "allow": [],
+          "deny": [
+            "Connect",
+            "ViewChannel"
+          ]
+        },
+        {
+          "id": "1521983165160358018",
+          "kind": "role",
+          "allow": [
+            "ViewChannel"
+          ],
+          "deny": []
+        }
+      ]
+    },
+    {
+      "id": "1544561624722047046",
+      "name": "🤖・github-webhook-alrigroup",
+      "type": "GUILD_TEXT",
+      "position": 1,
+      "parentId": "1501322337528844358",
+      "parentName": "📁・ALRI GITHUB",
+      "topic": null,
+      "nsfw": false,
+      "slowmode": 0,
+      "permissionOverwrites": [
+        {
+          "id": "1492707490570440794",
+          "kind": "role",
+          "allow": [
+            "ReadMessageHistory",
+            "ViewChannel"
+          ],
+          "deny": [
+            "ManageChannels",
+            "SendMessages"
+          ]
+        },
+        {
+          "id": "1417993044350861374",
+          "kind": "role",
+          "allow": [],
+          "deny": [
+            "Connect",
+            "ViewChannel"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "1546264210043052092",
+      "name": "🪓 Segredinhos maldosos",
+      "type": "GUILD_VOICE",
+      "position": 1,
+      "parentId": "1417993045290389666",
+      "parentName": "🔑・PVD",
+      "topic": null,
+      "nsfw": false,
+      "slowmode": 0,
+      "permissionOverwrites": [
+        {
+          "id": "1417993044350861374",
+          "kind": "role",
+          "allow": [],
+          "deny": [
+            "Connect",
+            "ViewChannel"
+          ]
+        },
+        {
+          "id": "1197992360991277236",
+          "kind": "member",
+          "allow": [
+            "Connect",
+            "ViewChannel"
+          ],
+          "deny": []
+        },
+        {
+          "id": "813919820788924427",
+          "kind": "member",
+          "allow": [
+            "Connect",
+            "ViewChannel"
+          ],
+          "deny": []
+        },
+        {
+          "id": "609908408807850004",
+          "kind": "member",
+          "allow": [
+            "Connect",
+            "ViewChannel"
+          ],
+          "deny": []
+        },
+        {
+          "id": "1466077534528475344",
+          "kind": "role",
+          "allow": [
+            "Connect",
+            "Speak",
+            "ViewChannel"
+          ],
+          "deny": []
+        },
+        {
+          "id": "1203433933023477792",
+          "kind": "member",
+          "allow": [
+            "Connect",
+            "ViewChannel"
+          ],
+          "deny": []
+        },
+        {
+          "id": "1282042121234157590",
+          "kind": "member",
+          "allow": [
+            "Connect",
+            "ViewChannel"
+          ],
+          "deny": []
+        },
+        {
+          "id": "1030841339799146537",
+          "kind": "member",
+          "allow": [
+            "Connect",
+            "ViewChannel"
+          ],
+          "deny": []
+        },
+        {
+          "id": "553659904125042688",
+          "kind": "member",
+          "allow": [
+            "Connect",
+            "ViewChannel"
+          ],
+          "deny": []
+        },
+        {
+          "id": "1147217630432854046",
+          "kind": "member",
+          "allow": [
+            "Connect",
+            "ViewChannel"
+          ],
+          "deny": []
+        },
+        {
+          "id": "684773505157431347",
+          "kind": "member",
+          "allow": [
+            "Connect",
+            "ViewChannel"
+          ],
+          "deny": []
+        },
+        {
+          "id": "720768903608926250",
+          "kind": "member",
+          "allow": [
+            "Connect",
+            "ViewChannel"
+          ],
+          "deny": []
+        }
+      ]
+    },
+    {
+      "id": "1456790500173545553",
+      "name": "📞・PVD CHAT CALL",
+      "type": "GUILD_VOICE",
+      "position": 2,
+      "parentId": "1417993045290389666",
+      "parentName": "🔑・PVD",
+      "topic": null,
+      "nsfw": false,
+      "slowmode": 0,
+      "permissionOverwrites": [
+        {
+          "id": "1417993044350861374",
+          "kind": "role",
+          "allow": [
+            "ReadMessageHistory"
+          ],
+          "deny": [
+            "ViewChannel"
+          ]
+        },
+        {
+          "id": "1456785638773887167",
+          "kind": "role",
+          "allow": [
+            "ReadMessageHistory",
+            "ViewChannel"
+          ],
+          "deny": []
+        }
+      ]
+    },
+    {
+      "id": "1456790780739064093",
+      "name": "🗣️・pvd-chat",
+      "type": "GUILD_TEXT",
+      "position": 2,
+      "parentId": "1417993045290389666",
+      "parentName": "🔑・PVD",
+      "topic": null,
+      "nsfw": false,
+      "slowmode": 0,
+      "permissionOverwrites": [
+        {
+          "id": "1417993044350861374",
+          "kind": "role",
+          "allow": [
+            "ReadMessageHistory"
+          ],
+          "deny": [
+            "ViewChannel"
+          ]
+        },
+        {
+          "id": "1456785638773887167",
+          "kind": "role",
+          "allow": [
+            "ReadMessageHistory",
+            "ViewChannel"
+          ],
+          "deny": []
+        }
+      ]
+    },
+    {
+      "id": "1456797750166294764",
+      "name": "🤖・musica",
+      "type": "GUILD_TEXT",
+      "position": 2,
+      "parentId": "1456793283245113557",
+      "parentName": "🌍・Membros",
+      "topic": null,
+      "nsfw": false,
+      "slowmode": 0,
+      "permissionOverwrites": [
+        {
+          "id": "1456791402645291129",
+          "kind": "role",
+          "allow": [
+            "SendMessages",
+            "ViewChannel"
+          ],
+          "deny": []
+        },
+        {
+          "id": "1417993044350861374",
+          "kind": "role",
+          "allow": [],
+          "deny": [
+            "Connect",
+            "ViewChannel"
+          ]
+        },
+        {
+          "id": "1456785314894053519",
+          "kind": "role",
+          "allow": [
+            "Connect",
+            "ViewChannel"
+          ],
+          "deny": [
+            "SendMessages"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "1456798170570035275",
+      "name": "dc-mods-apenas-2",
+      "type": "GUILD_TEXT",
+      "position": 2,
+      "parentId": "1456798338287403038",
+      "parentName": "📜・DC LOGS",
+      "topic": null,
+      "nsfw": false,
+      "slowmode": 0,
+      "permissionOverwrites": [
+        {
+          "id": "1417993044350861374",
+          "kind": "role",
+          "allow": [],
+          "deny": [
+            "Connect",
+            "ViewChannel"
+          ]
+        },
+        {
+          "id": "1456806815269392478",
+          "kind": "role",
+          "allow": [
+            "ReadMessageHistory",
+            "ViewChannel"
+          ],
+          "deny": [
+            "ManageMessages"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "1475209433054183597",
+      "name": "chat-wmaros",
+      "type": "GUILD_TEXT",
+      "position": 2,
+      "parentId": "1474843393598165072",
+      "parentName": "📁 Windows Mod AROS",
+      "topic": null,
+      "nsfw": false,
+      "slowmode": 0,
+      "permissionOverwrites": [
+        {
+          "id": "1417993044350861374",
+          "kind": "role",
+          "allow": [],
+          "deny": [
+            "ViewChannel"
+          ]
+        },
+        {
+          "id": "1456785314894053519",
+          "kind": "role",
+          "allow": [
+            "ViewChannel"
+          ],
+          "deny": []
+        }
+      ]
+    },
+    {
+      "id": "1499260911544827944",
+      "name": "📝・daily",
+      "type": "GUILD_TEXT",
+      "position": 2,
+      "parentId": "1502683406306115620",
+      "parentName": "👑・Gabinete do Alex",
+      "topic": null,
+      "nsfw": false,
+      "slowmode": 0,
+      "permissionOverwrites": [
+        {
+          "id": "1417993044350861374",
+          "kind": "role",
+          "allow": [],
+          "deny": [
+            "Connect",
+            "ViewChannel"
+          ]
+        },
+        {
+          "id": "1503874261104853234",
+          "kind": "role",
+          "allow": [],
+          "deny": []
+        }
+      ]
+    },
+    {
+      "id": "1501329891935785113",
+      "name": "attack-shark",
+      "type": "GUILD_TEXT",
+      "position": 2,
+      "parentId": "1456796325973856429",
+      "parentName": "👑・Administrativo ALRI",
+      "topic": null,
+      "nsfw": false,
+      "slowmode": 0,
+      "permissionOverwrites": [
+        {
+          "id": "1456788135294800131",
+          "kind": "role",
+          "allow": [
+            "Connect",
+            "ViewChannel"
+          ],
+          "deny": []
+        },
+        {
+          "id": "1456791311351808142",
+          "kind": "role",
+          "allow": [
+            "Connect",
+            "ViewChannel"
+          ],
+          "deny": []
+        },
+        {
+          "id": "1417993044350861374",
+          "kind": "role",
+          "allow": [],
+          "deny": [
+            "Connect",
+            "ViewChannel"
+          ]
+        },
+        {
+          "id": "1456787637888352400",
+          "kind": "role",
+          "allow": [
+            "Connect",
+            "ViewChannel"
+          ],
+          "deny": []
+        }
+      ]
+    },
+    {
+      "id": "1522431887568797867",
+      "name": "🛍️・ripb-demandas",
+      "type": "GUILD_TEXT",
+      "position": 2,
+      "parentId": "1521982923677368482",
+      "parentName": "🛍️・RIPB CLOTHES",
+      "topic": null,
+      "nsfw": false,
+      "slowmode": 0,
+      "permissionOverwrites": [
+        {
+          "id": "1417993044350861374",
+          "kind": "role",
+          "allow": [],
+          "deny": [
+            "Connect",
+            "ViewChannel"
+          ]
+        },
+        {
+          "id": "1521983165160358018",
+          "kind": "role",
+          "allow": [
+            "ViewChannel"
+          ],
+          "deny": []
+        }
+      ]
+    },
+    {
+      "id": "1546558213695213709",
+      "name": "🤖・github-webhook-alexsanderalri",
+      "type": "GUILD_TEXT",
+      "position": 2,
+      "parentId": "1501322337528844358",
+      "parentName": "📁・ALRI GITHUB",
+      "topic": null,
+      "nsfw": false,
+      "slowmode": 0,
+      "permissionOverwrites": [
+        {
+          "id": "1492707490570440794",
+          "kind": "role",
+          "allow": [
+            "ReadMessageHistory",
+            "ViewChannel"
+          ],
+          "deny": [
+            "ManageChannels",
+            "SendMessages"
+          ]
+        },
+        {
+          "id": "1417993044350861374",
+          "kind": "role",
+          "allow": [],
+          "deny": [
+            "Connect",
+            "ViewChannel"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "1550010698950647848",
+      "name": "🖥️・sc-zerohum",
+      "type": "GUILD_TEXT",
+      "position": 2,
+      "parentId": "1456796725980172351",
+      "parentName": "</>・ALRI DEVELOPMENT",
+      "topic": null,
+      "nsfw": false,
+      "slowmode": 0,
+      "permissionOverwrites": [
+        {
+          "id": "1456788135294800131",
+          "kind": "role",
+          "allow": [
+            "Connect",
+            "ViewChannel"
+          ],
+          "deny": []
+        },
+        {
+          "id": "1456791311351808142",
+          "kind": "role",
+          "allow": [
+            "Connect",
+            "ViewChannel"
+          ],
+          "deny": []
+        },
+        {
+          "id": "1550011211649912873",
+          "kind": "role",
+          "allow": [
+            "ViewChannel"
+          ],
+          "deny": []
+        },
+        {
+          "id": "1417993044350861374",
+          "kind": "role",
+          "allow": [],
+          "deny": [
+            "Connect",
+            "ViewChannel"
+          ]
+        },
+        {
+          "id": "1456787637888352400",
+          "kind": "role",
+          "allow": [
+            "Connect",
+            "ViewChannel"
+          ],
+          "deny": []
+        }
+      ]
+    },
+    {
+      "id": "1456805759139450920",
+      "name": "message-delete",
+      "type": "GUILD_TEXT",
+      "position": 3,
+      "parentId": "1456798338287403038",
+      "parentName": "📜・DC LOGS",
+      "topic": null,
+      "nsfw": false,
+      "slowmode": 0,
+      "permissionOverwrites": [
+        {
+          "id": "1417993044350861374",
+          "kind": "role",
+          "allow": [],
+          "deny": [
+            "Connect",
+            "ViewChannel"
+          ]
+        },
+        {
+          "id": "1456806815269392478",
+          "kind": "role",
+          "allow": [
+            "ReadMessageHistory",
+            "ViewChannel"
+          ],
+          "deny": [
+            "ManageMessages"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "1466080176952574043",
+      "name": "📥・convite",
+      "type": "GUILD_TEXT",
+      "position": 3,
+      "parentId": "1456793283245113557",
+      "parentName": "🌍・Membros",
+      "topic": null,
+      "nsfw": false,
+      "slowmode": 0,
+      "permissionOverwrites": [
+        {
+          "id": "1417993044350861374",
+          "kind": "role",
+          "allow": [],
+          "deny": [
+            "Connect",
+            "ViewChannel"
+          ]
+        },
+        {
+          "id": "1456785314894053519",
+          "kind": "role",
+          "allow": [
+            "Connect",
+            "ReadMessageHistory",
+            "ViewChannel"
+          ],
+          "deny": [
+            "SendMessages"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "1492902842963464263",
+      "name": "👑・links",
+      "type": "GUILD_TEXT",
+      "position": 3,
+      "parentId": "1502683406306115620",
+      "parentName": "👑・Gabinete do Alex",
+      "topic": null,
+      "nsfw": false,
+      "slowmode": 0,
+      "permissionOverwrites": [
+        {
+          "id": "1417993044350861374",
+          "kind": "role",
+          "allow": [],
+          "deny": [
+            "Connect",
+            "ViewChannel"
+          ]
+        },
+        {
+          "id": "1503874261104853234",
+          "kind": "role",
+          "allow": [],
+          "deny": []
+        }
+      ]
+    },
+    {
+      "id": "1501329598141431860",
+      "name": "gabinete do odio",
+      "type": "GUILD_VOICE",
+      "position": 3,
+      "parentId": "1417993045290389666",
+      "parentName": "🔑・PVD",
+      "topic": null,
+      "nsfw": false,
+      "slowmode": 0,
+      "permissionOverwrites": [
+        {
+          "id": "1456788135294800131",
+          "kind": "role",
+          "allow": [
+            "Connect"
+          ],
+          "deny": []
+        },
+        {
+          "id": "1456791311351808142",
+          "kind": "role",
+          "allow": [
+            "Connect"
+          ],
+          "deny": []
+        },
+        {
+          "id": "813919820788924427",
+          "kind": "member",
+          "allow": [
+            "Connect",
+            "ViewChannel"
+          ],
+          "deny": []
+        },
+        {
+          "id": "1417993044350861374",
+          "kind": "role",
+          "allow": [],
+          "deny": [
+            "Connect",
+            "ViewChannel"
+          ]
+        },
+        {
+          "id": "1456787637888352400",
+          "kind": "role",
+          "allow": [
+            "Connect"
+          ],
+          "deny": []
+        }
+      ]
+    },
+    {
+      "id": "1456789944155770932",
+      "name": "🎮・ PVD GAMES CALL",
+      "type": "GUILD_VOICE",
+      "position": 4,
+      "parentId": "1417993045290389666",
+      "parentName": "🔑・PVD",
+      "topic": null,
+      "nsfw": false,
+      "slowmode": 0,
+      "permissionOverwrites": [
+        {
+          "id": "1417993044350861374",
+          "kind": "role",
+          "allow": [
+            "ReadMessageHistory"
+          ],
+          "deny": [
+            "ViewChannel"
+          ]
+        },
+        {
+          "id": "1456785638773887167",
+          "kind": "role",
+          "allow": [
+            "ReadMessageHistory",
+            "ViewChannel"
+          ],
+          "deny": []
+        }
+      ]
+    },
+    {
+      "id": "1456805773832093726",
+      "name": "message-edit",
+      "type": "GUILD_TEXT",
+      "position": 4,
+      "parentId": "1456798338287403038",
+      "parentName": "📜・DC LOGS",
+      "topic": null,
+      "nsfw": false,
+      "slowmode": 0,
+      "permissionOverwrites": [
+        {
+          "id": "1417993044350861374",
+          "kind": "role",
+          "allow": [],
+          "deny": [
+            "Connect",
+            "ViewChannel"
+          ]
+        },
+        {
+          "id": "1456806815269392478",
+          "kind": "role",
+          "allow": [
+            "ReadMessageHistory",
+            "ViewChannel"
+          ],
+          "deny": [
+            "ManageMessages"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "1456809309936554034",
+      "name": "🤖・comandos",
+      "type": "GUILD_TEXT",
+      "position": 4,
+      "parentId": "1456793283245113557",
+      "parentName": "🌍・Membros",
+      "topic": null,
+      "nsfw": false,
+      "slowmode": 0,
+      "permissionOverwrites": [
+        {
+          "id": "1417993044350861374",
+          "kind": "role",
+          "allow": [],
+          "deny": [
+            "Connect",
+            "ViewChannel"
+          ]
+        },
+        {
+          "id": "1456785314894053519",
+          "kind": "role",
+          "allow": [
+            "Connect",
+            "ReadMessageHistory",
+            "ViewChannel"
+          ],
+          "deny": []
+        },
+        {
+          "id": "1466077534528475344",
+          "kind": "role",
+          "allow": [
+            "ViewChannel"
+          ],
+          "deny": []
+        }
+      ]
+    },
+    {
+      "id": "1502685654545600573",
+      "name": "🔑・keys",
+      "type": "GUILD_TEXT",
+      "position": 4,
+      "parentId": "1502683406306115620",
+      "parentName": "👑・Gabinete do Alex",
+      "topic": null,
+      "nsfw": false,
+      "slowmode": 0,
+      "permissionOverwrites": [
+        {
+          "id": "1417993044350861374",
+          "kind": "role",
+          "allow": [],
+          "deny": [
+            "Connect",
+            "ViewChannel"
+          ]
+        },
+        {
+          "id": "1503874261104853234",
+          "kind": "role",
+          "allow": [],
+          "deny": []
+        }
+      ]
+    },
+    {
+      "id": "1456790592226066442",
+      "name": "😴・AFK PVD",
+      "type": "GUILD_VOICE",
+      "position": 5,
+      "parentId": "1417993045290389666",
+      "parentName": "🔑・PVD",
+      "topic": null,
+      "nsfw": false,
+      "slowmode": 0,
+      "permissionOverwrites": [
+        {
+          "id": "1417993044350861374",
+          "kind": "role",
+          "allow": [
+            "ReadMessageHistory"
+          ],
+          "deny": [
+            "ViewChannel"
+          ]
+        },
+        {
+          "id": "1456785638773887167",
+          "kind": "role",
+          "allow": [
+            "ReadMessageHistory",
+            "ViewChannel"
+          ],
+          "deny": []
+        }
+      ]
+    },
+    {
+      "id": "1456805790764761235",
+      "name": "image-delete",
+      "type": "GUILD_TEXT",
+      "position": 5,
+      "parentId": "1456798338287403038",
+      "parentName": "📜・DC LOGS",
+      "topic": null,
+      "nsfw": false,
+      "slowmode": 0,
+      "permissionOverwrites": [
+        {
+          "id": "1417993044350861374",
+          "kind": "role",
+          "allow": [],
+          "deny": [
+            "Connect",
+            "ViewChannel"
+          ]
+        },
+        {
+          "id": "1456806815269392478",
+          "kind": "role",
+          "allow": [
+            "ReadMessageHistory",
+            "ViewChannel"
+          ],
+          "deny": [
+            "ManageMessages"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "1493737282736488468",
+      "name": "random",
+      "type": "GUILD_TEXT",
+      "position": 5,
+      "parentId": "1502683406306115620",
+      "parentName": "👑・Gabinete do Alex",
+      "topic": null,
+      "nsfw": false,
+      "slowmode": 0,
+      "permissionOverwrites": [
+        {
+          "id": "1417993044350861374",
+          "kind": "role",
+          "allow": [],
+          "deny": [
+            "Connect",
+            "ViewChannel"
+          ]
+        },
+        {
+          "id": "1503874261104853234",
+          "kind": "role",
+          "allow": [],
+          "deny": []
+        }
+      ]
+    },
+    {
+      "id": "1456805807323742309",
+      "name": "bulk-message-delete",
+      "type": "GUILD_TEXT",
+      "position": 6,
+      "parentId": "1456798338287403038",
+      "parentName": "📜・DC LOGS",
+      "topic": null,
+      "nsfw": false,
+      "slowmode": 0,
+      "permissionOverwrites": [
+        {
+          "id": "1417993044350861374",
+          "kind": "role",
+          "allow": [],
+          "deny": [
+            "Connect",
+            "ViewChannel"
+          ]
+        },
+        {
+          "id": "1456806815269392478",
+          "kind": "role",
+          "allow": [
+            "ReadMessageHistory",
+            "ViewChannel"
+          ],
+          "deny": [
+            "ManageMessages"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "1544556507453071432",
+      "name": "bot",
+      "type": "GUILD_TEXT",
+      "position": 6,
+      "parentId": "1502683406306115620",
+      "parentName": "👑・Gabinete do Alex",
+      "topic": null,
+      "nsfw": false,
+      "slowmode": 0,
+      "permissionOverwrites": [
+        {
+          "id": "1417993044350861374",
+          "kind": "role",
+          "allow": [],
+          "deny": [
+            "Connect",
+            "ViewChannel"
+          ]
+        },
+        {
+          "id": "1503874261104853234",
+          "kind": "role",
+          "allow": [],
+          "deny": []
+        }
+      ]
+    },
+    {
+      "id": "1456805825158058269",
+      "name": "log-invitesinvite-info",
+      "type": "GUILD_TEXT",
+      "position": 7,
+      "parentId": "1456798338287403038",
+      "parentName": "📜・DC LOGS",
+      "topic": null,
+      "nsfw": false,
+      "slowmode": 0,
+      "permissionOverwrites": [
+        {
+          "id": "1417993044350861374",
+          "kind": "role",
+          "allow": [],
+          "deny": [
+            "Connect",
+            "ViewChannel"
+          ]
+        },
+        {
+          "id": "1456806815269392478",
+          "kind": "role",
+          "allow": [
+            "ReadMessageHistory",
+            "ViewChannel"
+          ],
+          "deny": [
+            "ManageMessages"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "1456805849870766090",
+      "name": "moderator-commands",
+      "type": "GUILD_TEXT",
+      "position": 8,
+      "parentId": "1456798338287403038",
+      "parentName": "📜・DC LOGS",
+      "topic": null,
+      "nsfw": false,
+      "slowmode": 0,
+      "permissionOverwrites": [
+        {
+          "id": "1417993044350861374",
+          "kind": "role",
+          "allow": [],
+          "deny": [
+            "Connect",
+            "ViewChannel"
+          ]
+        },
+        {
+          "id": "1456806815269392478",
+          "kind": "role",
+          "allow": [
+            "ReadMessageHistory",
+            "ViewChannel"
+          ],
+          "deny": [
+            "ManageMessages"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "1456805879385948266",
+      "name": "member-leave",
+      "type": "GUILD_TEXT",
+      "position": 9,
+      "parentId": "1456798338287403038",
+      "parentName": "📜・DC LOGS",
+      "topic": null,
+      "nsfw": false,
+      "slowmode": 0,
+      "permissionOverwrites": [
+        {
+          "id": "1417993044350861374",
+          "kind": "role",
+          "allow": [],
+          "deny": [
+            "Connect",
+            "ViewChannel"
+          ]
+        },
+        {
+          "id": "1456806815269392478",
+          "kind": "role",
+          "allow": [
+            "ReadMessageHistory",
+            "ViewChannel"
+          ],
+          "deny": [
+            "ManageMessages"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "1456805865943203860",
+      "name": "member-join",
+      "type": "GUILD_TEXT",
+      "position": 10,
+      "parentId": "1456798338287403038",
+      "parentName": "📜・DC LOGS",
+      "topic": null,
+      "nsfw": false,
+      "slowmode": 0,
+      "permissionOverwrites": [
+        {
+          "id": "1417993044350861374",
+          "kind": "role",
+          "allow": [],
+          "deny": [
+            "Connect",
+            "ViewChannel"
+          ]
+        },
+        {
+          "id": "1456806815269392478",
+          "kind": "role",
+          "allow": [
+            "ReadMessageHistory",
+            "ViewChannel"
+          ],
+          "deny": [
+            "ManageMessages"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "1456805896767144080",
+      "name": "member-role-add",
+      "type": "GUILD_TEXT",
+      "position": 11,
+      "parentId": "1456798338287403038",
+      "parentName": "📜・DC LOGS",
+      "topic": null,
+      "nsfw": false,
+      "slowmode": 0,
+      "permissionOverwrites": [
+        {
+          "id": "1417993044350861374",
+          "kind": "role",
+          "allow": [],
+          "deny": [
+            "Connect",
+            "ViewChannel"
+          ]
+        },
+        {
+          "id": "1456806815269392478",
+          "kind": "role",
+          "allow": [
+            "ReadMessageHistory",
+            "ViewChannel"
+          ],
+          "deny": [
+            "ManageMessages"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "1456805911082438676",
+      "name": "member-role-remove",
+      "type": "GUILD_TEXT",
+      "position": 12,
+      "parentId": "1456798338287403038",
+      "parentName": "📜・DC LOGS",
+      "topic": null,
+      "nsfw": false,
+      "slowmode": 0,
+      "permissionOverwrites": [
+        {
+          "id": "1417993044350861374",
+          "kind": "role",
+          "allow": [],
+          "deny": [
+            "Connect",
+            "ViewChannel"
+          ]
+        },
+        {
+          "id": "1456806815269392478",
+          "kind": "role",
+          "allow": [
+            "ReadMessageHistory",
+            "ViewChannel"
+          ],
+          "deny": [
+            "ManageMessages"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "1456805939154915328",
+      "name": "member-timeout",
+      "type": "GUILD_TEXT",
+      "position": 13,
+      "parentId": "1456798338287403038",
+      "parentName": "📜・DC LOGS",
+      "topic": null,
+      "nsfw": false,
+      "slowmode": 0,
+      "permissionOverwrites": [
+        {
+          "id": "1417993044350861374",
+          "kind": "role",
+          "allow": [],
+          "deny": [
+            "Connect",
+            "ViewChannel"
+          ]
+        },
+        {
+          "id": "1456806815269392478",
+          "kind": "role",
+          "allow": [
+            "ReadMessageHistory",
+            "ViewChannel"
+          ],
+          "deny": [
+            "ManageMessages"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "1456805953407160515",
+      "name": "nickname-change",
+      "type": "GUILD_TEXT",
+      "position": 14,
+      "parentId": "1456798338287403038",
+      "parentName": "📜・DC LOGS",
+      "topic": null,
+      "nsfw": false,
+      "slowmode": 0,
+      "permissionOverwrites": [
+        {
+          "id": "1417993044350861374",
+          "kind": "role",
+          "allow": [],
+          "deny": [
+            "Connect",
+            "ViewChannel"
+          ]
+        },
+        {
+          "id": "1456806815269392478",
+          "kind": "role",
+          "allow": [
+            "ReadMessageHistory",
+            "ViewChannel"
+          ],
+          "deny": [
+            "ManageMessages"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "1456805969177612448",
+      "name": "member-ban",
+      "type": "GUILD_TEXT",
+      "position": 15,
+      "parentId": "1456798338287403038",
+      "parentName": "📜・DC LOGS",
+      "topic": null,
+      "nsfw": false,
+      "slowmode": 0,
+      "permissionOverwrites": [
+        {
+          "id": "1417993044350861374",
+          "kind": "role",
+          "allow": [],
+          "deny": [
+            "Connect",
+            "ViewChannel"
+          ]
+        },
+        {
+          "id": "1456806815269392478",
+          "kind": "role",
+          "allow": [
+            "ReadMessageHistory",
+            "ViewChannel"
+          ],
+          "deny": [
+            "ManageMessages"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "1456805983790698605",
+      "name": "member-unban",
+      "type": "GUILD_TEXT",
+      "position": 16,
+      "parentId": "1456798338287403038",
+      "parentName": "📜・DC LOGS",
+      "topic": null,
+      "nsfw": false,
+      "slowmode": 0,
+      "permissionOverwrites": [
+        {
+          "id": "1417993044350861374",
+          "kind": "role",
+          "allow": [],
+          "deny": [
+            "Connect",
+            "ViewChannel"
+          ]
+        },
+        {
+          "id": "1456806815269392478",
+          "kind": "role",
+          "allow": [
+            "ReadMessageHistory",
+            "ViewChannel"
+          ],
+          "deny": [
+            "ManageMessages"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "1456806013846950131",
+      "name": "role-create",
+      "type": "GUILD_TEXT",
+      "position": 17,
+      "parentId": "1456798338287403038",
+      "parentName": "📜・DC LOGS",
+      "topic": null,
+      "nsfw": false,
+      "slowmode": 0,
+      "permissionOverwrites": [
+        {
+          "id": "1417993044350861374",
+          "kind": "role",
+          "allow": [],
+          "deny": [
+            "Connect",
+            "ViewChannel"
+          ]
+        },
+        {
+          "id": "1456806815269392478",
+          "kind": "role",
+          "allow": [
+            "ReadMessageHistory",
+            "ViewChannel"
+          ],
+          "deny": [
+            "ManageMessages"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "1456806028443127839",
+      "name": "role-delete",
+      "type": "GUILD_TEXT",
+      "position": 18,
+      "parentId": "1456798338287403038",
+      "parentName": "📜・DC LOGS",
+      "topic": null,
+      "nsfw": false,
+      "slowmode": 0,
+      "permissionOverwrites": [
+        {
+          "id": "1417993044350861374",
+          "kind": "role",
+          "allow": [],
+          "deny": [
+            "Connect",
+            "ViewChannel"
+          ]
+        },
+        {
+          "id": "1456806815269392478",
+          "kind": "role",
+          "allow": [
+            "ReadMessageHistory",
+            "ViewChannel"
+          ],
+          "deny": [
+            "ManageMessages"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "1456806045761671342",
+      "name": "role-update",
+      "type": "GUILD_TEXT",
+      "position": 19,
+      "parentId": "1456798338287403038",
+      "parentName": "📜・DC LOGS",
+      "topic": null,
+      "nsfw": false,
+      "slowmode": 0,
+      "permissionOverwrites": [
+        {
+          "id": "1417993044350861374",
+          "kind": "role",
+          "allow": [],
+          "deny": [
+            "Connect",
+            "ViewChannel"
+          ]
+        },
+        {
+          "id": "1456806815269392478",
+          "kind": "role",
+          "allow": [
+            "ReadMessageHistory",
+            "ViewChannel"
+          ],
+          "deny": [
+            "ManageMessages"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "1456806060508840090",
+      "name": "channel-create",
+      "type": "GUILD_TEXT",
+      "position": 20,
+      "parentId": "1456798338287403038",
+      "parentName": "📜・DC LOGS",
+      "topic": null,
+      "nsfw": false,
+      "slowmode": 0,
+      "permissionOverwrites": [
+        {
+          "id": "1417993044350861374",
+          "kind": "role",
+          "allow": [],
+          "deny": [
+            "Connect",
+            "ViewChannel"
+          ]
+        },
+        {
+          "id": "1456806815269392478",
+          "kind": "role",
+          "allow": [
+            "ReadMessageHistory",
+            "ViewChannel"
+          ],
+          "deny": [
+            "ManageMessages"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "1456806089160003861",
+      "name": "channel-update",
+      "type": "GUILD_TEXT",
+      "position": 21,
+      "parentId": "1456798338287403038",
+      "parentName": "📜・DC LOGS",
+      "topic": null,
+      "nsfw": false,
+      "slowmode": 0,
+      "permissionOverwrites": [
+        {
+          "id": "1417993044350861374",
+          "kind": "role",
+          "allow": [],
+          "deny": [
+            "Connect",
+            "ViewChannel"
+          ]
+        },
+        {
+          "id": "1456806815269392478",
+          "kind": "role",
+          "allow": [
+            "ReadMessageHistory",
+            "ViewChannel"
+          ],
+          "deny": [
+            "ManageMessages"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "1456806105962250241",
+      "name": "channel-delete",
+      "type": "GUILD_TEXT",
+      "position": 22,
+      "parentId": "1456798338287403038",
+      "parentName": "📜・DC LOGS",
+      "topic": null,
+      "nsfw": false,
+      "slowmode": 0,
+      "permissionOverwrites": [
+        {
+          "id": "1417993044350861374",
+          "kind": "role",
+          "allow": [],
+          "deny": [
+            "Connect",
+            "ViewChannel"
+          ]
+        },
+        {
+          "id": "1456806815269392478",
+          "kind": "role",
+          "allow": [
+            "ReadMessageHistory",
+            "ViewChannel"
+          ],
+          "deny": [
+            "ManageMessages"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "1456806156507938948",
+      "name": "logs-aleatorias",
+      "type": "GUILD_TEXT",
+      "position": 23,
+      "parentId": "1456798338287403038",
+      "parentName": "📜・DC LOGS",
+      "topic": null,
+      "nsfw": false,
+      "slowmode": 0,
+      "permissionOverwrites": [
+        {
+          "id": "1417993044350861374",
+          "kind": "role",
+          "allow": [],
+          "deny": [
+            "Connect",
+            "ViewChannel"
+          ]
+        },
+        {
+          "id": "1456806815269392478",
+          "kind": "role",
+          "allow": [
+            "ReadMessageHistory",
+            "ViewChannel"
+          ],
+          "deny": [
+            "ManageMessages"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "1456806193455566848",
+      "name": "voice-channel-join",
+      "type": "GUILD_TEXT",
+      "position": 24,
+      "parentId": "1456798338287403038",
+      "parentName": "📜・DC LOGS",
+      "topic": null,
+      "nsfw": false,
+      "slowmode": 0,
+      "permissionOverwrites": [
+        {
+          "id": "1417993044350861374",
+          "kind": "role",
+          "allow": [],
+          "deny": [
+            "Connect",
+            "ViewChannel"
+          ]
+        },
+        {
+          "id": "1456806815269392478",
+          "kind": "role",
+          "allow": [
+            "ReadMessageHistory",
+            "ViewChannel"
+          ],
+          "deny": [
+            "ManageMessages"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "1456806209947566204",
+      "name": "voice-channel-leave",
+      "type": "GUILD_TEXT",
+      "position": 25,
+      "parentId": "1456798338287403038",
+      "parentName": "📜・DC LOGS",
+      "topic": null,
+      "nsfw": false,
+      "slowmode": 0,
+      "permissionOverwrites": [
+        {
+          "id": "1417993044350861374",
+          "kind": "role",
+          "allow": [],
+          "deny": [
+            "Connect",
+            "ViewChannel"
+          ]
+        },
+        {
+          "id": "1456806815269392478",
+          "kind": "role",
+          "allow": [
+            "ReadMessageHistory",
+            "ViewChannel"
+          ],
+          "deny": [
+            "ManageMessages"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "1456806233553240114",
+      "name": "voice-channel-move",
+      "type": "GUILD_TEXT",
+      "position": 26,
+      "parentId": "1456798338287403038",
+      "parentName": "📜・DC LOGS",
+      "topic": null,
+      "nsfw": false,
+      "slowmode": 0,
+      "permissionOverwrites": [
+        {
+          "id": "1417993044350861374",
+          "kind": "role",
+          "allow": [],
+          "deny": [
+            "Connect",
+            "ViewChannel"
+          ]
+        },
+        {
+          "id": "1456806815269392478",
+          "kind": "role",
+          "allow": [
+            "ReadMessageHistory",
+            "ViewChannel"
+          ],
+          "deny": [
+            "ManageMessages"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "1475211074637795448",
+      "name": "verificações-dc",
+      "type": "GUILD_TEXT",
+      "position": 27,
+      "parentId": "1456798338287403038",
+      "parentName": "📜・DC LOGS",
+      "topic": null,
+      "nsfw": false,
+      "slowmode": 0,
+      "permissionOverwrites": [
+        {
+          "id": "1417993044350861374",
+          "kind": "role",
+          "allow": [],
+          "deny": [
+            "Connect",
+            "ViewChannel"
+          ]
+        },
+        {
+          "id": "1456806815269392478",
+          "kind": "role",
+          "allow": [
+            "ReadMessageHistory",
+            "ViewChannel"
+          ],
+          "deny": [
+            "ManageMessages"
+          ]
+        }
+      ]
+    }
+  ]
+}
