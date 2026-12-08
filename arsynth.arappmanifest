@@ -1,9 +1,8 @@
 ALRIGROUP@APP
 {
-  "spec_version": 3,
-  "target_spec_version": 3,
+  "alrios_minimal_target": 3,
   "name": "arsynth",
-  "version": "3.0.0",
+  "version": "0.2.02",
   "runtime": "node",
   "entry": "src/index.js",
   "assets": [
