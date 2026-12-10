@@ -17,6 +17,8 @@
 
 ---
 
+> **Company:** ALRI Group | **Division:** ALRI Development | **Team:** Core Infrastructure | **Lead:** @alexsanderalri | **License:** ARGLP
+
 ## Documentação & Guias
 
 | Documento | Conteúdo |
