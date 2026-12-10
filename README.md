@@ -1,8 +1,8 @@
 <p align="center">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://cdn.alrigroup.com/ALRIDEV-SF-W.png">
-    <source media="(prefers-color-scheme: light)" srcset="https://cdn.alrigroup.com/ALRIDEV-SF-B.png">
-    <img alt="ALRI Development Logo" src="https://cdn.alrigroup.com/ALRIDEV-SF-W.png" width="280">
+    <source media="(prefers-color-scheme: dark)" srcset="https://cdn.alrigroup.com/alridev_full-v-white.png">
+    <source media="(prefers-color-scheme: light)" srcset="https://cdn.alrigroup.com/alridev_full-v-black.png">
+    <img alt="ALRI Development Logo" src="https://cdn.alrigroup.com/alridev_full-v-white.png" width="280">
   </picture>
 </p>
 
@@ -372,9 +372,9 @@ WantedBy=multi-user.target
 
 <p align="center">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://cdn.alrigroup.com/ARD-SF-W.png">
-    <source media="(prefers-color-scheme: light)" srcset="https://cdn.alrigroup.com/ARD-SF-B.png">
-    <img alt="ARD Seal" src="https://cdn.alrigroup.com/ARD-SF-W.png" width="80">
+    <source media="(prefers-color-scheme: dark)" srcset="https://cdn.alrigroup.com/alridev_short-v-white.png">
+    <source media="(prefers-color-scheme: light)" srcset="https://cdn.alrigroup.com/alridev_short-v-black.png">
+    <img alt="ARD Seal" src="https://cdn.alrigroup.com/alridev_short-v-white.png" width="80">
   </picture><br>
   <sub>© 2026 ALRI Group and its affiliates. Engineered by ALRI Development.</sub>
 </p>
