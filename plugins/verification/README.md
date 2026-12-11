@@ -5,66 +5,66 @@
 
 ---
 
-## 1. Visão Geral
+## 1. Overview
 
-O plugin `verification` transforma o **ARSYNTH** em uma portaria inteligente estilo Double Counter, protegendo a guilda contra raids, contas alternativas (alts) e invasões com proxies/VPNs:
-- **Portaria Web Soberana (ARWE)**: Links efêmeros assinados via HMAC com validade de 7 minutos que abrem em `https://arsynth.alrigroup.com/verify`.
-- **Coleta Forense Completa**: IP Real, Geolocalização (País, Cidade, ASN, Provedor/ISP), Hardware Fingerprint (Canvas/WebGL) e User-Agent.
-- **Discord OAuth2 Expandido**: Coleta e persistência de `guilds`, `guilds.join` e `connections` (Steam, GitHub, Twitch, YouTube, etc.).
-- **Consultas em Tempo Real**: Comandos que chamam a API oficial do Discord ao vivo via `access_token` com renovação transparente por `refresh_token`.
-- **Transição Segura de Cargos**: Remoção/adição de cargos na primeira verificação e transição limpa na revogação sem perder cargos ganhos.
-- **Portaria em Tempo Real de Chat & Voz**: Expulsão instantânea de chamadas de voz e deleção de mensagens no chat para membros não autenticados, com cache LRU na memória RAM.
+The `verification` plugin turns **ARSYNTH** into an intelligent Double Counter-style gatekeeper, protecting the guild against raids, alternative accounts (alts) and invasions with proxies/VPNs:
+- **Sovereign Web Gatekeeper (ARWE)**: Ephemeral links signed via HMAC with a 7-minute validity that open at `https://arsynth.alrigroup.com/verify`.
+- **Full Forensic Collection**: Real IP, Geolocation (Country, City, ASN, Provider/ISP), Hardware Fingerprint (Canvas/WebGL) and User-Agent.
+- **Expanded Discord OAuth2**: Collection and persistence of `guilds`, `guilds.join` and `connections` (Steam, GitHub, Twitch, YouTube, etc.).
+- **Real-Time Queries**: Commands that call the official Discord API live via `access_token` with transparent renewal via `refresh_token`.
+- **Secure Role Transition**: Removal/addition of roles on the first verification and clean transition on revocation without losing earned roles.
+- **Real-Time Chat & Voice Gatekeeping**: Instant kick from voice calls and deletion of chat messages for unauthenticated members, with an LRU cache in RAM.
 
 ---
 
-## 2. Comandos Administrativos
+## 2. Administrative Commands
 
-| Comando | Permissão Mínima | Descrição |
+| Command | Minimum Permission | Description |
 |---|---|---|
-| `.verifysetup #canal @cargo [#logs]` | `ManageGuild` | Implanta o painel oficial com o botão verde no canal de verificação. |
-| `.verifyroles <etapa> <ação> @cargos...` | `ManageGuild` | Configura as regras finas de transição de cargos (veja detalhes abaixo). |
-| `.verifycheck @usuario` | `ManageRoles` | Inspeciona o resumo da verificação do membro e alts vinculadas. |
-| `.getsynthinfos @usuario` | `Administrator` | Exibe o dossiê forense completo (IP real, Geo, ISP, Dispositivo, Servidores e Conexões). |
-| `.synthliveguilds @usuario` | `Administrator` | Consulta em tempo real na API do Discord a lista atualizada de servidores do membro (com tags `👑 Owner` e `🛡️ Admin`). |
-| `.synthliveconns @usuario` | `Administrator` | Consulta em tempo real as contas externas conectadas ao Discord do usuário. |
-| `.verifyreset @usuario` | `ManageGuild` | Reseta a verificação, remove cargos concedidos e devolve os cargos de não-autenticado. |
+| `.verifysetup #canal @cargo [#logs]` | `ManageGuild` | Deploys the official panel with the green button in the verification channel. |
+| `.verifyroles <step> <action> @roles...` | `ManageGuild` | Configures the fine-grained role transition rules (see details below). |
+| `.verifycheck @usuario` | `ManageRoles` | Inspects the member's verification summary and linked alts. |
+| `.getsynthinfos @usuario` | `Administrator` | Displays the complete forensic dossier (real IP, Geo, ISP, Device, Servers and Connections). |
+| `.synthliveguilds @usuario` | `Administrator` | Queries the Discord API in real time for the member's updated server list (with `👑 Owner` and `🛡️ Admin` tags). |
+| `.synthliveconns @usuario` | `Administrator` | Queries in real time the external accounts connected to the user's Discord. |
+| `.verifyreset @usuario` | `ManageGuild` | Resets the verification, removes granted roles and restores the unauthenticated roles. |
 
 ---
 
-## 3. Matriz de Configuração de Cargos (`.verifyroles`)
+## 3. Role Configuration Matrix (`.verifyroles`)
 
-Permite personalizar a transição de cargos sem interferir em cargos de equipe ou permissões extras do membro:
+Allows customizing the role transition without interfering with staff roles or the member's extra permissions:
 
 ```text
-# 1. Cargos que o membro recebe assim que entra no servidor (via Welcome ou Portaria):
-.verifyroles initial add @Visitante @Não-Autenticado
+# 1. Roles the member receives as soon as they join the server (via Welcome or Gatekeeper):
+.verifyroles initial add @Visitor @Not-Authenticated
 
-# 2. Cargos adicionados quando o membro conclui a verificação com sucesso:
-.verifyroles onverify add @Membro @Autenticado
+# 2. Roles added when the member completes verification successfully:
+.verifyroles onverify add @Member @Authenticated
 
-# 3. Cargos removidos quando o membro conclui a verificação com sucesso:
-.verifyroles onverify remove @Visitante @Não-Autenticado
+# 3. Roles removed when the member completes verification successfully:
+.verifyroles onverify remove @Visitor @Not-Authenticated
 
-# 4. Cargos aplicados caso o membro revogue a autorização ou seja resetado:
-.verifyroles onrevoke add @Não-Autenticado
-.verifyroles onrevoke remove @Autenticado
+# 4. Roles applied if the member revokes authorization or is reset:
+.verifyroles onrevoke add @Not-Authenticated
+.verifyroles onrevoke remove @Authenticated
 ```
-*Na revogação, o cargo `@Membro` e outros cargos (como VIP ou Staff) permanecem intactos, removendo apenas `@Autenticado`.*
+*On revocation, the `@Member` role and other roles (such as VIP or Staff) remain intact, removing only `@Authenticated`.*
 
 ---
 
-## 4. Portaria de Voz e Chat
+## 4. Voice and Chat Gatekeeping
 
-- **Canais de Voz (`voiceStateUpdate`)**: Caso um membro sem o cargo autenticado tente entrar em uma chamada, o bot desconecta o membro imediatamente e envia uma mensagem na DM com o link para verificação.
-- **Canais de Texto (`messageCreate`)**: Mensagens de usuários não verificados são deletadas na hora e um aviso temporário de 5 segundos é enviado no canal.
-- **Cache LRU na RAM**: As permissões são cacheadas em memória para garantir zero impacto de I/O em chats movimentados.
+- **Voice Channels (`voiceStateUpdate`)**: If a member without the authenticated role tries to join a call, the bot disconnects the member immediately and sends a DM with the verification link.
+- **Text Channels (`messageCreate`)**: Messages from unverified users are deleted on the spot and a temporary 5-second warning is sent in the channel.
+- **LRU Cache in RAM**: Permissions are cached in memory to guarantee zero I/O impact on busy chats.
 
 ---
 
-## 5. Estrutura do Banco de Dados Sharded
+## 5. Sharded Database Structure
 
-Os dados de membros e auditoria de cada guilda são armazenados de forma isolada em:
+Member and audit data for each guild is stored in isolation in:
 ```
 data/guilds/{guild_id}.db
 ```
-Tabela principal: `member_verifications`.
+Main table: `member_verifications`.

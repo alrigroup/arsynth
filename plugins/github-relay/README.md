@@ -5,20 +5,20 @@
 
 ---
 
-## 1. Visão Geral
+## 1. Overview
 
-O plugin `github-relay` escuta webhooks brutos enviados pelo GitHub, analisa os payloads de push e cria automaticamente canais de texto dedicados para cada branch e repositório:
-- Monitoramento de canal central de ingestão de webhooks.
-- Provisionamento dinâmico de canais sob a categoria configurada (formato: `📁・github-<org>-<repo>-<branch>`).
-- Embeds elegantes de commits com autor, branch, links diretos e hashes.
-- Limpeza automática da mensagem bruta do webhook para evitar poluição no chat.
+The `github-relay` plugin listens for raw webhooks sent by GitHub, parses push payloads and automatically creates dedicated text channels for each branch and repository:
+- Monitoring of a central webhook ingestion channel.
+- Dynamic provisioning of channels under the configured category (format: `📁・github-<org>-<repo>-<branch>`).
+- Elegant commit embeds with author, branch, direct links and hashes.
+- Automatic cleanup of the raw webhook message to avoid chat clutter.
 
 ---
 
-## 2. Comandos
+## 2. Commands
 
-| Comando | Permissão Mínima | Descrição |
+| Command | Minimum Permission | Description |
 |---|---|---|
-| `.ghset channel <id>` | `ManageGuild` | Configura o ID do canal receptor dos webhooks brutos do GitHub. |
-| `.ghset category <id>` | `ManageGuild` | Configura a categoria onde os canais por repositório serão gerados. |
-| `.ghset org <nome>` | `ManageGuild` | Define o nome da organização oficial do GitHub monitorada. |
+| `.ghset channel <id>` | `ManageGuild` | Sets the ID of the channel that receives raw GitHub webhooks. |
+| `.ghset category <id>` | `ManageGuild` | Sets the category where per-repository channels will be created. |
+| `.ghset org <nome>` | `ManageGuild` | Sets the name of the monitored official GitHub organization. |

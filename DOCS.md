@@ -46,7 +46,7 @@
 
 ## 1. Overview
 
-**ARSYNTH** (identidade pública: **Synth**) is the authoritative, microkernel-architected Discord bot orchestration and security gatekeeper engine built specifically for corporate operations within the **ALRI Group** infrastructure and the **ALRIOS** runtime environment. It abstracts complex Discord Gateway event streams into modular, testable, and hot-swappable plugins while enforcing zero-trust access controls, structured persistence, and resilient error recovery.
+**ARSYNTH** (public identity: **Synth**) is the authoritative, microkernel-architected Discord bot orchestration and security gatekeeper engine built specifically for corporate operations within the **ALRI Group** infrastructure and the **ALRIOS** runtime environment. It abstracts complex Discord Gateway event streams into modular, testable, and hot-swappable plugins while enforcing zero-trust access controls, structured persistence, and resilient error recovery.
 
 Key design paradigms:
 1. **Separation of Concerns**: The core engine manages process lifecycle, database connectivity, and telemetry sinks. All domain behaviors (moderation, ticketing, integrations) exist solely as loadable modules.
@@ -761,53 +761,53 @@ The `formatMessage(template, member)` routine supports real-time interpolation:
 #### Architecture & Specifications
 - **Manifest:** `plugins/verification/plugin.json`
 - **Permissions:** `MANAGE_ROLES`, `MANAGE_CHANNELS`, `MANAGE_MESSAGES`, `SEND_MESSAGES`, `EMBED_LINKS`
-- **Core Functionality:** Proteção soberana de entrada inspirada no Double Counter, integrando portaria no Discord, detecção de VPN/Proxy, hashing criptográfico de IPs, alertas de contas alternativas, consultas em tempo real e persistência isolada por guilda.
+- **Core Functionality:** Sovereign entry protection inspired by Double Counter, integrating a Discord gatekeeper, VPN/Proxy detection, cryptographic hashing of IPs, alternative-account alerts, real-time queries and isolated persistence per guild.
 
 #### Key Mechanics & Endpoints
 1. **Interactive Panel & Ephemeral Tokens**:
-   - Implantação via `.verifysetup #canal @cargo [#logs]`.
-   - Clique no botão `synth_verify_start` gera token criptográfico HMAC com TTL de 7 minutos contendo `{ userId, guildId, timestamp, nonce }`.
-   - Responde com mensagem efêmera com autodestruição em 7 minutos e link seguro para `https://arsynth.alrigroup.com/verify?session=<token>`.
-2. **Receptor Interno de Webhook**:
-   - Escuta na porta interna (`127.0.0.1:3051`) em `/api/verify/complete`.
-   - Exige autenticação estrita de assinatura no header `X-ALRI-Signature` via `crypto.timingSafeEqual`.
-   - Concede os cargos de membro autenticado e registra a verificação no SQLite isolado da guilda (`data/guilds/{guildId}.db`).
-   - **Política Anti-Alt Ativa**: Cruza o hash de IP e hardware fingerprint contra registros existentes na guilda. Se houver colisão, dispara alerta imediato no canal de logs da Staff.
-3. **Portaria de Chat e Voz em Tempo Real**:
-   - `voiceStateUpdate`: Bloqueia e desconecta membros não verificados ao tentarem entrar em chamadas de voz, enviando notificação explicativa na DM.
-   - `messageCreate`: Deleta mensagens de membros não verificados no chat e emite aviso temporário auto-destrutivo de 5 segundos.
-   - `VerificationCache`: Cache em memória RAM com TTL de 15 minutos e ciclo de auto-clean a cada 10 minutos para absorver todas as checagens com latência zero.
-4. **Re-checagem Ativa Periódica (24h)**:
-   - Disparada apenas quando o membro envia mensagens no servidor. Valida na API do Discord se a autorização OAuth2 permanece ativa; se revogada, remove o cargo de autenticado, devolve o cargo de não-autenticado e envia DM.
-5. **Comandos de Auditoria & Real-Time Query**:
-   - `.getsynthinfos @usuario`: Dossiê forense completo (IP real, Geo, ISP, Dispositivo, Fingerprint, Servidores e Conexões).
-   - `.synthliveguilds @usuario`: Consulta em tempo real na API do Discord todas as guilds atuais do membro (detecta Owner e Admin).
-   - `.synthliveconns @usuario`: Consulta ao vivo as contas conectadas do membro (Steam, GitHub, Twitch, YouTube, etc.).
-   - `.verifyroles`: Configuração de matriz de transição de cargos (initial, onverify, onrevoke).
-   - `.verifycheck @usuario`: Resumo rápido do status de verificação.
-   - `.verifyreset @usuario`: Remove o registro, remove os cargos de verificado e devolve os cargos de não-autenticado.
+   - Deployment via `.verifysetup #canal @cargo [#logs]`.
+   - Clicking the `synth_verify_start` button generates an HMAC cryptographic token with a 7-minute TTL containing `{ userId, guildId, timestamp, nonce }`.
+   - Responds with an ephemeral message that self-destructs in 7 minutes and a secure link to `https://arsynth.alrigroup.com/verify?session=<token>`.
+2. **Internal Webhook Receiver**:
+   - Listens on the internal port (`127.0.0.1:3051`) at `/api/verify/complete`.
+   - Requires strict signature authentication in the `X-ALRI-Signature` header via `crypto.timingSafeEqual`.
+   - Grants the authenticated member roles and records the verification in the guild's isolated SQLite (`data/guilds/{guildId}.db`).
+   - **Active Anti-Alt Policy**: Cross-checks the IP hash and hardware fingerprint against existing records in the guild. If there is a collision, it fires an immediate alert in the Staff log channel.
+3. **Real-Time Chat and Voice Gatekeeping**:
+   - `voiceStateUpdate`: Blocks and disconnects unverified members when they try to join voice calls, sending an explanatory notification via DM.
+   - `messageCreate`: Deletes messages from unverified members in chat and emits a temporary self-destructing 5-second warning.
+   - `VerificationCache`: In-RAM memory cache with a 15-minute TTL and an auto-clean cycle every 10 minutes to absorb all checks with zero latency.
+4. **Periodic Active Re-check (24h)**:
+   - Triggered only when the member sends messages in the server. Validates with the Discord API whether the OAuth2 authorization is still active; if revoked, it removes the authenticated role, restores the unauthenticated role and sends a DM.
+5. **Audit Commands & Real-Time Query**:
+   - `.getsynthinfos @usuario`: Complete forensic dossier (real IP, Geo, ISP, Device, Fingerprint, Servers and Connections).
+   - `.synthliveguilds @usuario`: Real-time query to the Discord API for all the member's current guilds (detects Owner and Admin).
+   - `.synthliveconns @usuario`: Live query of the member's connected accounts (Steam, GitHub, Twitch, YouTube, etc.).
+   - `.verifyroles`: Role transition matrix configuration (initial, onverify, onrevoke).
+   - `.verifycheck @usuario`: Quick summary of the verification status.
+   - `.verifyreset @usuario`: Removes the record, removes the verified roles and restores the unauthenticated roles.
 
 ---
 
 ## 9. ARWE Web Portal & Verification API
 
-### 9.1 Portal Oficial ARWE (`apps/arsynth-web`)
-- **Arquivo de Configuração:** `apps/arsynth-web/config.arwe`.
-- **Modo de Operação:** Compilado e servido pelo motor **ARWE** (Zero-Disk I/O diretamente da RAM).
-- **Rotas:**
-  - `/`: Landing Page oficial do Synth (apresentação, estatísticas, botão de convite).
-  - `/verify`: Interface de verificação de portaria com coleta de hardware fingerprint (Canvas, WebGL, Screen) e botão de autorização.
+### 9.1 Official ARWE Portal (`apps/arsynth-web`)
+- **Configuration File:** `apps/arsynth-web/config.arwe`.
+- **Operation Mode:** Compiled and served by the **ARWE** engine (Zero-Disk I/O directly from RAM).
+- **Routes:**
+  - `/`: Official Synth Landing Page (presentation, statistics, invite button).
+  - `/verify`: Gatekeeper verification interface with hardware fingerprint collection (Canvas, WebGL, Screen) and an authorization button.
 
-### 9.2 API de Autenticação (`services/verify-api`)
-- **Localização:** `services/verify-api/src/server.js`.
-- **Porta Padrão:** `3052` (acessível via reverse proxy na rota `/api`).
-- **Detecção de VPN / Proxy:**
-  - Headers do Cloudflare WAF (`CF-IPCountry`, `CF-Threat-Score`).
-  - Consulta assíncrona com timeout e cache em memória (LRU 24h) à API da **ProxyCheck.io**.
-- **Fluxo OAuth2 do Discord (`identify`)**:
-  - Troca segura de `code` por `access_token` e consulta a `GET /users/@me`.
-  - Validação cruzada estrita entre o usuário que autorizou e o solicitante original da sessão.
-  - Hashing determinístico do IP: `HMAC-SHA256(ip, PEPPER)`.
+### 9.2 Authentication API (`services/verify-api`)
+- **Location:** `services/verify-api/src/server.js`.
+- **Default Port:** `3052` (accessible via reverse proxy on the `/api` route).
+- **VPN / Proxy Detection:**
+  - Cloudflare WAF headers (`CF-IPCountry`, `CF-Threat-Score`).
+  - Asynchronous query with timeout and in-memory cache (LRU 24h) to the **ProxyCheck.io** API.
+- **Discord OAuth2 Flow (`identify`)**:
+  - Secure exchange of `code` for `access_token` and query to `GET /users/@me`.
+  - Strict cross-validation between the user who authorized and the original requester of the session.
+  - Deterministic hashing of the IP: `HMAC-SHA256(ip, PEPPER)`.
 
 ---
 

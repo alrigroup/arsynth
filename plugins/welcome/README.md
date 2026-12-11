@@ -5,29 +5,29 @@
 
 ---
 
-## 1. Visão Geral
+## 1. Overview
 
-O plugin `welcome` gerencia o ciclo de vida de entrada e saída de membros na guilda:
-- Mensagens personalizadas de boas-vindas com thumbnail de avatar e contagem de membros em tempo real.
-- Atribuição automática de múltiplos cargos na entrada (`initial_add`).
-- Registro e notificação de saídas de membros no canal de despedidas.
+The `welcome` plugin manages the member join and leave lifecycle in the guild:
+- Custom welcome messages with avatar thumbnail and real-time member count.
+- Automatic assignment of multiple roles on join (`initial_add`).
+- Logging and notification of member departures in the farewell channel.
 
 ---
 
-## 2. Comandos
+## 2. Commands
 
-| Comando | Permissão Mínima | Descrição |
+| Command | Minimum Permission | Description |
 |---|---|---|
-| `.setwelcome #canal` | `ManageGuild` | Define o canal onde as mensagens de boas-vindas serão enviadas. |
-| `.setrole @cargo1 [@cargo2...]` | `ManageGuild` | Configura um ou mais cargos automáticos concedidos na entrada. |
-| `.welcome` | `ManageGuild` | Simula e envia uma prévia do embed de boas-vindas no canal atual. |
+| `.setwelcome #canal` | `ManageGuild` | Sets the channel where welcome messages will be sent. |
+| `.setrole @cargo1 [@cargo2...]` | `ManageGuild` | Configures one or more automatic roles granted on join. |
+| `.welcome` | `ManageGuild` | Simulates and sends a preview of the welcome embed in the current channel. |
 
 ---
 
-## 3. Variáveis de Template
+## 3. Template Variables
 
-Ao configurar a mensagem de boas-vindas ou despedida, as seguintes variáveis são interpoladas dinamicamente:
-- `{user}`: Menção direta do membro (`<@id>`).
-- `{username}`: Nome de usuário limpo.
-- `{server}`: Nome oficial do servidor/guilda.
-- `{count}`: Contagem total atualizada de membros.
+When configuring the welcome or farewell message, the following variables are interpolated dynamically:
+- `{user}`: Direct mention of the member (`<@id>`).
+- `{username}`: Clean username.
+- `{server}`: Official name of the server/guild.
+- `{count}`: Updated total member count.

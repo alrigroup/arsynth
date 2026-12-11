@@ -19,157 +19,157 @@
 
 > **Company:** ALRI Group | **Division:** ALRI Development | **Team:** Core Infrastructure | **Lead:** @alexsanderalri | **License:** ARGLP
 
-## Documentação & Guias
+## Documentation & Guides
 
-| Documento | Conteúdo |
+| Document | Contents |
 |---|---|
-| **[`DOCS.md`](./DOCS.md)** | Manual Técnico de Referência completo (Arquitetura, Core API, `PluginAPI` v2, Dashboard Isomórfico, Segurança) |
-| **[`AGENTS.md`](./AGENTS.md)** | Regras de engenharia, padrões de código e fronteiras arquiteturais do repositório |
-| **[`plugins/verification/README.md`](./plugins/verification/README.md)** | Portaria Gatekeeper Anti-Alt & VPN (OAuth2, fingerprint, voz, bloqueio e bulk sync) |
-| **[`plugins/ticket/README.md`](./plugins/ticket/README.md)** | Sistema de Tickets interativo por botões e permissões isoladas |
-| **[`plugins/welcome/README.md`](./plugins/welcome/README.md)** | Motor de Boas-vindas, despedida e Auto-Role |
-| **[`plugins/github-relay/README.md`](./plugins/github-relay/README.md)** | Relé de Webhooks do GitHub com canais dinâmicos por repositório/branch |
-| **[`LICENSE`](./LICENSE)** | Termos completos da licença **ARGLP (ALRI Group License Permissive)** |
+| **[`DOCS.md`](./DOCS.md)** | Complete Technical Reference Manual (Architecture, Core API, `PluginAPI` v2, Isomorphic Dashboard, Security) |
+| **[`AGENTS.md`](./AGENTS.md)** | Engineering rules, code standards and architectural boundaries of the repository |
+| **[`plugins/verification/README.md`](./plugins/verification/README.md)** | Anti-Alt & VPN Gatekeeper (OAuth2, fingerprint, voice, blocking and bulk sync) |
+| **[`plugins/ticket/README.md`](./plugins/ticket/README.md)** | Interactive ticket system with buttons and isolated permissions |
+| **[`plugins/welcome/README.md`](./plugins/welcome/README.md)** | Welcome, farewell and Auto-Role engine |
+| **[`plugins/github-relay/README.md`](./plugins/github-relay/README.md)** | GitHub Webhook Relay with dynamic channels per repository/branch |
+| **[`LICENSE`](./LICENSE)** | Full terms of the **ARGLP (ALRI Group License Permissive)** license |
 
 ---
 
-## Visão Geral (Overview)
+## Overview
 
-O **ARSYNTH** (identidade pública: **Synth**) é a plataforma modular de orquestração de bots, portaria de segurança e painel web soberano desenvolvida pela **ALRI Development** para o ecossistema **ALRIOS**.
+**ARSYNTH** (public identity: **Synth**) is the modular bot orchestration platform, security gatekeeper and sovereign web dashboard developed by **ALRI Development** for the **ALRIOS** ecosystem.
 
-Projetado para operar em modelo **BYOB (Bring Your Own Bot) self-hosted**, cada operador executa sua própria instância privada com controle total de credenciais, banco de dados e servidores:
+Designed to operate in a **BYOB (Bring Your Own Bot) self-hosted** model, each operator runs their own private instance with full control of credentials, database and servers:
 
-- **Microkernel Desacoplado**: Núcleo enxuto em **Node.js (>= 18)** e **discord.js v14** que gerencia ciclo de vida, configuração, telemetria e loaders dinâmicos (`commands`, `events`, `plugins`).
-- **Persistência SQLite em WASM (`sql.js`)**: Banco relacional embarcado sem dependências nativas C++, portátil entre Linux e Windows.
-- **Sovereign Web Dashboard (`/dashboard`)**: Painel administrativo web com plugins isomórficos (Bot + Web), servido via **ARWE** (`apps/arsynth-web`) e integrado ao bot pelo **CoreBridge** (`src/core/bridge.js`, loopback `127.0.0.1:3051`) e BFF OAuth2 (`services/verify-api`, porta `3052`).
-- **Portaria Gatekeeper Anti-Alt & VPN**: Verificação por OAuth2 do Discord, análise de VPN/Proxy, bloqueio de mensagens/voz para não-verificados e sincronização em massa.
-
----
-
-## Principais Recursos
-
-- ⚡ **Motor de Plugins Modular (`PluginAPI` v2)**: Carregamento, descarregamento e hot-reload em runtime sem derrubar a sessão do Gateway, com rotas web escopadas por guilda e eventos SSE em tempo real.
-- 🖥️ **Dashboard Web Isomórfico**: Plugins podem expor UI declarativa via `plugin.json` (`settingsSchema`) ou módulos ES nativos (`web/client.js` + `web/style.css`) com validação de hierarquia de cargos.
-- 🛡️ **Portaria Anti-Alt & VPN (`plugins/verification`)**:
-  - Fluxo OAuth2 (`identify`) com proteção HMAC-SHA256 e detecção de VPN/Proxy (Cloudflare WAF + ProxyCheck.io).
-  - Suporte a múltiplos cargos (verificado / não-verificado), expulsão automática de canais de voz e remoção de mensagens de usuários não autenticados.
-  - Sincronização em massa (`bulk sync`) para aplicar cargos pendentes em servidores existentes.
-- 🎫 **Sistema de Tickets (`plugins/ticket`)**: Fluxo com botões interativos, criação dinâmica de canais com overwrites estritos, limite de tickets simultâneos por usuário e logs de auditoria.
-- 👋 **Boas-vindas & Auto-Role (`plugins/welcome`)**: Templates parametrizados (`{user}`, `{username}`, `{server}`, `{count}`), atribuição automática de cargo na entrada e registro de saídas.
-- 📡 **GitHub Webhook Relay (`plugins/github-relay`)**: Normaliza embeds de webhooks do GitHub e organiza changelogs em canais dedicados por repositório e branch (`📁・github-<org>-<repo>-<branch>`).
-- ⌨️ **Comandos Híbridos (`.` + `/`)**: Suporte simultâneo a prefixo (padrão `.`) e Slash Commands sincronizáveis via `/syncslash` / `.syncslash`.
-- 📝 **Telemetria & Discord Sink**: Fila de logs com debounce (`1500ms`), agrupamento e fatiamento automático (`1900` caracteres) para evitar rate-limits da API do Discord.
+- **Decoupled Microkernel**: Lean core in **Node.js (>= 18)** and **discord.js v14** that manages lifecycle, configuration, telemetry and dynamic loaders (`commands`, `events`, `plugins`).
+- **SQLite Persistence in WASM (`sql.js`)**: Embedded relational database with no native C++ dependencies, portable between Linux and Windows.
+- **Sovereign Web Dashboard (`/dashboard`)**: Web administrative panel with isomorphic plugins (Bot + Web), served via **ARWE** (`apps/arsynth-web`) and integrated with the bot through the **CoreBridge** (`src/core/bridge.js`, loopback `127.0.0.1:3051`) and the OAuth2 BFF (`services/verify-api`, port `3052`).
+- **Anti-Alt & VPN Gatekeeper**: Discord OAuth2 verification, VPN/Proxy analysis, message/voice blocking for unverified members and bulk synchronization.
 
 ---
 
-## Arquitetura & Estrutura
+## Key Features
+
+- ⚡ **Modular Plugin Engine (`PluginAPI` v2)**: Loading, unloading and hot-reload at runtime without bringing down the Gateway session, with guild-scoped web routes and real-time SSE events.
+- 🖥️ **Isomorphic Web Dashboard**: Plugins can expose declarative UI via `plugin.json` (`settingsSchema`) or native ES modules (`web/client.js` + `web/style.css`) with role hierarchy validation.
+- 🛡️ **Anti-Alt & VPN Gatekeeper (`plugins/verification`)**:
+  - OAuth2 flow (`identify`) with HMAC-SHA256 protection and VPN/Proxy detection (Cloudflare WAF + ProxyCheck.io).
+  - Support for multiple roles (verified / unverified), automatic kick from voice channels and removal of messages from unauthenticated users.
+  - Bulk synchronization (`bulk sync`) to apply pending roles on existing servers.
+- 🎫 **Ticket System (`plugins/ticket`)**: Flow with interactive buttons, dynamic channel creation with strict overwrites, limit of simultaneous tickets per user and audit logs.
+- 👋 **Welcome & Auto-Role (`plugins/welcome`)**: Parameterized templates (`{user}`, `{username}`, `{server}`, `{count}`), automatic role assignment on join and logging of departures.
+- 📡 **GitHub Webhook Relay (`plugins/github-relay`)**: Normalizes GitHub webhook embeds and organizes changelogs into dedicated channels per repository and branch (`📁・github-<org>-<repo>-<branch>`).
+- ⌨️ **Hybrid Commands (`.` + `/`)**: Simultaneous support for prefix (default `.`) and Slash Commands syncable via `/syncslash` / `.syncslash`.
+- 📝 **Telemetry & Discord Sink**: Log queue with debounce (`1500ms`), grouping and automatic slicing (`1900` characters) to avoid Discord API rate limits.
+
+---
+
+## Architecture & Structure
 
 ```text
 arsynth/
 ├── src/
-│   ├── index.js                 # Bootstrap e tratamento de sinais
+│   ├── index.js                 # Bootstrap and signal handling
 │   ├── core/
-│   │   ├── bot.js               # Núcleo do bot, loaders e lifecycle
+│   │   ├── bot.js               # Bot core, loaders and lifecycle
 │   │   ├── bridge.js            # CoreBridge HTTP loopback (127.0.0.1:3051)
-│   │   ├── config.js            # Carregamento e persistência de config.json / plugins.json
-│   │   ├── database.js          # Motor SQLite WASM (sql.js)
-│   │   └── logger.js            # Logger stdout + arquivo + Discord Sink
-│   ├── commands/                # Comandos built-in (.ping, .help, .syncslash) e loader
-│   ├── events/                  # Handlers de Gateway (ready, messageCreate, interactionCreate)
+│   │   ├── config.js            # Loading and persistence of config.json / plugins.json
+│   │   ├── database.js          # SQLite WASM engine (sql.js)
+│   │   └── logger.js            # stdout logger + file + Discord Sink
+│   ├── commands/                # Built-in commands (.ping, .help, .syncslash) and loader
+│   ├── events/                  # Gateway handlers (ready, messageCreate, interactionCreate)
 │   ├── plugins/                 # PluginLoader & PluginAPI v2
-│   └── utils/                   # Utilitários e resolvedores
+│   └── utils/                   # Utilities and resolvers
 ├── plugins/
-│   ├── verification/            # Portaria Gatekeeper Anti-Alt & VPN + UI Web
-│   ├── ticket/                  # Sistema de Tickets + UI Web
-│   ├── welcome/                 # Boas-vindas & Auto-Role + UI Web
-│   └── github-relay/            # Relé de Webhooks do GitHub
+│   ├── verification/            # Anti-Alt & VPN Gatekeeper + Web UI
+│   ├── ticket/                  # Ticket System + Web UI
+│   ├── welcome/                 # Welcome & Auto-Role + Web UI
+│   └── github-relay/            # GitHub Webhook Relay
 ├── apps/
-│   └── arsynth-web/             # Portal web, /verify e /dashboard (ARWE + Vite/React)
+│   └── arsynth-web/             # Web portal, /verify and /dashboard (ARWE + Vite/React)
 ├── services/
-│   └── verify-api/              # BFF OAuth2, ProxyCheck e proxy autenticado para o CoreBridge
+│   └── verify-api/              # OAuth2 BFF, ProxyCheck and authenticated proxy for the CoreBridge
 ├── config/
-│   ├── config.json              # Configuração principal do bot
-│   └── plugins.json             # Estado e overrides dos plugins
-└── arsynth.arappmake            # Manifesto de empacotamento ALRIOS (.arapp)
+│   ├── config.json              # Main bot configuration
+│   └── plugins.json             # Plugin state and overrides
+└── arsynth.arappmake            # ALRIOS packaging manifest (.arapp)
 ```
 
-> Para diagramas detalhados de fluxo de dados, contratos do `PluginAPI` e modelo de ameaças, consulte [`DOCS.md`](./DOCS.md).
+> For detailed data-flow diagrams, `PluginAPI` contracts and the threat model, see [`DOCS.md`](./DOCS.md).
 
 ---
 
-## Requisitos
+## Requirements
 
-- **Runtime**: Node.js `18.0.0` ou superior (LTS recomendado).
-- **Gerenciador de Pacotes**: `npm` (v9+) ou ALRIOS `arpm`.
-- **Memória / Disco**: Mínimo 128 MB RAM (256 MB recomendado) e acesso de escrita em `./data/` e `./logs/`.
-- **Aplicação Discord Developer**:
-  - Gateway Intents habilitadas: `SERVER MEMBERS INTENT` (`GuildMembers`) e `MESSAGE CONTENT INTENT` (`MessageContent`).
-  - OAuth2 Redirect URI configurada apontando para `<SYNTH_WEB_URL>/api/auth/callback` (quando usar o portal web/dashboard).
+- **Runtime**: Node.js `18.0.0` or higher (LTS recommended).
+- **Package Manager**: `npm` (v9+) or ALRIOS `arpm`.
+- **Memory / Disk**: Minimum 128 MB RAM (256 MB recommended) and write access to `./data/` and `./logs/`.
+- **Discord Developer Application**:
+  - Gateway Intents enabled: `SERVER MEMBERS INTENT` (`GuildMembers`) and `MESSAGE CONTENT INTENT` (`MessageContent`).
+  - OAuth2 Redirect URI configured pointing to `<SYNTH_WEB_URL>/api/auth/callback` (when using the web portal/dashboard).
 
 ---
 
-## Instalação & Configuração
+## Installation & Configuration
 
-### 1. Instalar dependências
+### 1. Install dependencies
 
 ```bash
-# Núcleo do bot
+# Bot core
 npm install --production --ignore-scripts
 
-# (Opcional) BFF OAuth2 / Dashboard API
+# (Optional) OAuth2 BFF / Dashboard API
 cd services/verify-api && npm install --production --ignore-scripts
 ```
 
-### 2. Variáveis de Ambiente (`.env`)
+### 2. Environment Variables (`.env`)
 
-Nunca armazene tokens ou segredos em arquivos versionados. Copie o template [`.env.template`](./.env.template) e restrinja as permissões:
+Never store tokens or secrets in versioned files. Copy the [`.env.template`](./.env.template) template and restrict permissions:
 
 ```bash
 cp .env.template .env
 chmod 600 .env
 ```
 
-| Variável | Obrigatória | Descrição |
+| Variable | Required | Description |
 |---|---|---|
-| `DISCORD_TOKEN` | **Sim** | Token oficial do Bot no Discord Developer Portal. |
-| `DISCORD_CLIENT_ID` | Para Web/OAuth2 | Client ID da aplicação Discord. |
-| `DISCORD_CLIENT_SECRET` | Para Web/OAuth2 | Client Secret OAuth2 da aplicação Discord. |
-| `SYNTH_WEB_URL` | Para Web/OAuth2 | URL pública do portal web (ex.: `https://seu-dominio.com`). |
-| `SYNTH_API_URL` | Para Web/OAuth2 | URL pública da API (ex.: `https://seu-dominio.com/api`). |
-| `VERIFY_API_PORT` | Opcional | Porta HTTP do `verify-api` (padrão: `3052`). |
-| `VERIFY_INTERNAL_PORT` | Opcional | Porta loopback do `CoreBridge` (padrão: `3051`). |
-| `BOT_INTERNAL_WEBHOOK_URL` | Opcional | URL interna de callback para o `CoreBridge` (`http://127.0.0.1:3051/api/verify/complete`). |
-| `VERIFY_SECRET_PEPPER` | Para Gatekeeper | Chave hexadecimal aleatória (32 bytes) para hash HMAC de IPs. |
-| `VERIFY_INTERNAL_SECRET` | Para Bridge | Segredo HMAC compartilhado entre `verify-api` e `CoreBridge`. |
-| `PROXYCHECK_API_KEY` | Opcional | Chave da API ProxyCheck.io para detecção de VPN/Proxy. |
+| `DISCORD_TOKEN` | **Yes** | Official Bot token in the Discord Developer Portal. |
+| `DISCORD_CLIENT_ID` | For Web/OAuth2 | Client ID of the Discord application. |
+| `DISCORD_CLIENT_SECRET` | For Web/OAuth2 | OAuth2 Client Secret of the Discord application. |
+| `SYNTH_WEB_URL` | For Web/OAuth2 | Public URL of the web portal (e.g.: `https://your-domain.com`). |
+| `SYNTH_API_URL` | For Web/OAuth2 | Public URL of the API (e.g.: `https://your-domain.com/api`). |
+| `VERIFY_API_PORT` | Optional | HTTP port of `verify-api` (default: `3052`). |
+| `VERIFY_INTERNAL_PORT` | Optional | Loopback port of the `CoreBridge` (default: `3051`). |
+| `BOT_INTERNAL_WEBHOOK_URL` | Optional | Internal callback URL for the `CoreBridge` (`http://127.0.0.1:3051/api/verify/complete`). |
+| `VERIFY_SECRET_PEPPER` | For Gatekeeper | Random hexadecimal key (32 bytes) for HMAC hashing of IPs. |
+| `VERIFY_INTERNAL_SECRET` | For Bridge | Shared HMAC secret between `verify-api` and `CoreBridge`. |
+| `PROXYCHECK_API_KEY` | Optional | ProxyCheck.io API key for VPN/Proxy detection. |
 
-### 3. Configuração do Bot ([`config/config.json`](./config/config.json))
+### 3. Bot Configuration ([`config/config.json`](./config/config.json))
 
-Controla prefixo, status, intents, caminho do banco SQLite, `permissions.owner_ids` (administradores da instância no Dashboard e no bot) e canal de logs do Discord.
+Controls prefix, status, intents, SQLite database path, `permissions.owner_ids` (instance administrators in the Dashboard and in the bot) and the Discord log channel.
 
-### 4. Executar
+### 4. Run
 
 ```bash
-# Modo produção
+# Production mode
 npm start
 
-# Modo desenvolvimento (watch)
+# Development mode (watch)
 npm run dev
 ```
 
-Se estiver usando o portal web com **ARWE** (`apps/arsynth-web/config.arwe`), certifique-se também de iniciar `services/verify-api` e servir `apps/arsynth-web` pelo gateway ARWS/ARWE.
+If you are using the web portal with **ARWE** (`apps/arsynth-web/config.arwe`), make sure to also start `services/verify-api` and serve `apps/arsynth-web` through the ARWS/ARWE gateway.
 
 ---
 
 ## Build & Deploy (ALRIOS `arpm` & Systemd)
 
-O empacotamento nativo para o ecossistema **ALRIOS** é definido em [`arsynth.arappmake`](./arsynth.arappmake):
+Native packaging for the **ALRIOS** ecosystem is defined in [`arsynth.arappmake`](./arsynth.arappmake):
 
 ```bash
 arpm build arsynth.arappmake --release
 ```
 
-Para execução contínua em servidores Linux via `systemd`:
+For continuous execution on Linux servers via `systemd`:
 
 ```ini
 [Unit]
@@ -179,11 +179,11 @@ After=network.target
 [Service]
 Type=simple
 User=alrios
-WorkingDirectory=/caminho/para/arsynth
+WorkingDirectory=/path/to/arsynth
 ExecStart=/usr/bin/node src/index.js
 Restart=always
 RestartSec=5
-EnvironmentFile=/caminho/para/arsynth/.env
+EnvironmentFile=/path/to/arsynth/.env
 
 [Install]
 WantedBy=multi-user.target
@@ -193,15 +193,15 @@ WantedBy=multi-user.target
 
 ## Part of ALRIOS
 
-ARSYNTH integra o ecossistema do **[ALRIOS Operating System](https://github.com/alrigroup/alrios)**, utilizando **ARWE** para empacotamento/entrega do portal web e **arpm** (`arsynth.arappmake`) para distribuição de serviços.
+ARSYNTH is part of the **[ALRIOS Operating System](https://github.com/alrigroup/alrios)** ecosystem, using **ARWE** for packaging/delivery of the web portal and **arpm** (`arsynth.arappmake`) for service distribution.
 
 ---
 
 ## License
 
-Este projeto é distribuído sob a licença **ARGLP (ALRI Group License Permissive)** — consulte o arquivo [`LICENSE`](./LICENSE) para os termos completos.
+This project is distributed under the **ARGLP (ALRI Group License Permissive)** license — see the [`LICENSE`](./LICENSE) file for the full terms.
 
-*Uso comercial e corporativo é permitido. Consulte a Seção 3 do [`LICENSE`](./LICENSE) para regras de atribuição e works derivados.*
+*Commercial and corporate use is permitted. See Section 3 of the [`LICENSE`](./LICENSE) for attribution rules and derivative works.*
 
 ---
 

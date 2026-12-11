@@ -5,20 +5,20 @@
 
 ---
 
-## 1. Visão Geral
+## 1. Overview
 
-O plugin `ticket` oferece suporte ao cliente e moderação através de canais privados dinâmicos com botões Discord (`ButtonBuilder`):
-- Painel interativo com botão "Abrir Ticket".
-- Canais isolados criados sob categoria configurada com permissões restritas ao solicitante e à equipe de Staff.
-- Limite máximo de tickets concorrentes por membro para evitar flood.
-- Fechamento com auditoria e transcrição de logs.
+The `ticket` plugin provides customer support and moderation through dynamic private channels with Discord buttons (`ButtonBuilder`):
+- Interactive panel with an "Open Ticket" button.
+- Isolated channels created under the configured category with permissions restricted to the requester and the Staff team.
+- Maximum limit of concurrent tickets per member to prevent flooding.
+- Closure with audit and log transcription.
 
 ---
 
-## 2. Comandos
+## 2. Commands
 
-| Comando | Permissão Mínima | Descrição |
+| Command | Minimum Permission | Description |
 |---|---|---|
-| `.ticketsetup #canal` | `ManageGuild` | Envia o painel oficial com botão interativo para abertura de tickets. |
-| `.ticket [motivo]` | Nenhuma | Abre diretamente um canal privado de suporte. |
-| `.close [motivo]` | `ManageChannels` | Encerra e remove o canal de ticket atual. |
+| `.ticketsetup #canal` | `ManageGuild` | Sends the official panel with an interactive button for opening tickets. |
+| `.ticket [motivo]` | None | Opens a private support channel directly. |
+| `.close [motivo]` | `ManageChannels` | Closes and removes the current ticket channel. |
