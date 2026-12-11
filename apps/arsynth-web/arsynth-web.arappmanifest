@@ -1,0 +1,16 @@
+ALRIGROUP@APP
+{
+  "alrios_minimal_target": 3,
+  "name": "arsynth-web",
+  "version": "0.1.0",
+  "runtime": "native",
+  "entry": "arsynth_web",
+  "assets": [
+    "config.arwe",
+    "build/main.arweb"
+  ],
+  "secrets": [],
+  "permissions": [
+    "net:listen:3050"
+  ]
+}
