@@ -40,6 +40,7 @@ ALRIGROUP@APPMAKE
   "files": [
     "arsynth_web",
     "config.arwe",
-    "build/main.arweb"
+    "build/main.arweb",
+    "build/notfound.arweb"
   ]
 }
