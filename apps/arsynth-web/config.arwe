@@ -8,7 +8,7 @@ copyright=/* Copyright (c) 2026 ALRIGROUP and its affiliates. All rights reserve
 
 [arws]
 gateway=127.0.0.1:9500
-route.host=arsynth.alrigroup.com, localhost, 127.0.0.1
+route.host=arsynth.alri.dev, arsynth.alrigroup.com, localhost, 127.0.0.1
 route.path=/*
 route.mode=production
 

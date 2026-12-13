@@ -89,4 +89,4 @@ Disallow: /
 User-agent: Omgilibot
 Disallow: /
 
-Sitemap: https://arsynth.alrigroup.com/sitemap.xml
+Sitemap: https://arsynth.alri.dev/sitemap.xml

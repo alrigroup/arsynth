@@ -18,7 +18,7 @@
 - **Sandboxed Plugin Architecture**: Decoupled plugins (`ticket`, `welcome`, `github-relay`, `verification`) implementing the formal `PluginAPI` contract with lifecycle hooks (`onLoad`, `onUnload`).
 - **Telemetry Debouncing**: Terminal log output coupled with an asynchronous rate-limited Discord sink batching up to 8 messages per payload with a 1500ms debounce and circuit breaker.
 - **Dynamic Loaders**: Decoupled loaders for slash commands (`src/commands/loader.js`), gateway events (`src/events/loader.js`), and plugins (`src/plugins/loader.js`).
-- **Sovereign Web Portal (ARWE)**: Official landing page and member verification interface hosted via ARWE memory containers (`arsynth.alrigroup.com`).
+- **Sovereign Web Portal (ARWE)**: Official landing page and member verification interface hosted via ARWE memory containers (`arsynth.alri.dev`).
 
 ---
 

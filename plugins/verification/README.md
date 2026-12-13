@@ -8,7 +8,7 @@
 ## 1. Overview
 
 The `verification` plugin turns **ARSYNTH** into an intelligent Double Counter-style gatekeeper, protecting the guild against raids, alternative accounts (alts) and invasions with proxies/VPNs:
-- **Sovereign Web Gatekeeper (ARWE)**: Ephemeral links signed via HMAC with a 7-minute validity that open at `https://arsynth.alrigroup.com/verify`.
+- **Sovereign Web Gatekeeper (ARWE)**: Ephemeral links signed via HMAC with a 7-minute validity that open at `https://arsynth.alri.dev/verify`.
 - **Full Forensic Collection**: Real IP, Geolocation (Country, City, ASN, Provider/ISP), Hardware Fingerprint (Canvas/WebGL) and User-Agent.
 - **Expanded Discord OAuth2**: Collection and persistence of `guilds`, `guilds.join` and `connections` (Steam, GitHub, Twitch, YouTube, etc.).
 - **Real-Time Queries**: Commands that call the official Discord API live via `access_token` with transparent renewal via `refresh_token`.
