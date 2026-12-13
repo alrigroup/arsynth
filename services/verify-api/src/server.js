@@ -100,7 +100,7 @@ function serveStaticAsset(req, res, pathname) {
 const DEFAULT_SECRET = 'alri-dev-synth-insecure-secret-replace-in-env';
 const PEPPER = process.env.VERIFY_SECRET_PEPPER || DEFAULT_SECRET;
 const WEBHOOK_SECRET = process.env.VERIFY_INTERNAL_SECRET || DEFAULT_SECRET;
-const WEB_URL = process.env.SYNTH_WEB_URL || 'https://arsynth.alrigroup.com';
+const WEB_URL = process.env.SYNTH_WEB_URL || 'https://arsynth.alri.dev';
 const API_URL = process.env.SYNTH_API_URL || 'http://localhost:3052';
 const BOT_WEBHOOK_URL = process.env.BOT_INTERNAL_WEBHOOK_URL || 'http://127.0.0.1:3051/api/verify/complete';
 
@@ -431,7 +431,7 @@ server.listen(PORT, process.env.HOST || '127.0.0.1', () => {
 function registerWithArws() {
   const socket = net.createConnection({ host: '127.0.0.1', port: 9500 }, () => {
     // 1. Rota da API
-    const p1 = `arsynth-api /api/* * arsynth.alrigroup.com production proxy=http://127.0.0.1:${PORT} type=proxy\0`;
+    const p1 = `arsynth-api /api/* * arsynth.alri.dev production proxy=http://127.0.0.1:${PORT} type=proxy\0`;
     const b1 = Buffer.from(p1, 'utf8');
     const h1 = Buffer.alloc(5);
     h1.writeUInt32BE(b1.length, 0);
@@ -439,7 +439,7 @@ function registerWithArws() {
     socket.write(Buffer.concat([h1, b1]));
 
     // 2. Rota de Assets e Mídias
-    const p2 = `arsynth-assets /assets/* * arsynth.alrigroup.com production proxy=http://127.0.0.1:${PORT} type=proxy\0`;
+    const p2 = `arsynth-assets /assets/* * arsynth.alri.dev production proxy=http://127.0.0.1:${PORT} type=proxy\0`;
     const b2 = Buffer.from(p2, 'utf8');
     const h2 = Buffer.alloc(5);
     h2.writeUInt32BE(b2.length, 0);

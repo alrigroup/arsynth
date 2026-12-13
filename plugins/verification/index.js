@@ -782,7 +782,7 @@ async function handleInteraction(interaction) {
 
   // Gera token assinado com TTL de 7 minutos
   const secret = process.env.VERIFY_SECRET_PEPPER || DEFAULT_SECRET;
-  const webBaseUrl = process.env.SYNTH_WEB_URL || config.web_url || 'https://arsynth.alrigroup.com';
+  const webBaseUrl = process.env.SYNTH_WEB_URL || config.web_url || 'https://arsynth.alri.dev';
 
   const payload = {
     u: interaction.user.id,
@@ -1311,7 +1311,7 @@ async function handleSetup(message, args) {
   config.verify_channel = targetChannel.id;
   config.role_id = targetRole.id;
   config.log_channel = logChannel ? logChannel.id : null;
-  config.web_url = process.env.SYNTH_WEB_URL || 'https://arsynth.alrigroup.com';
+  config.web_url = process.env.SYNTH_WEB_URL || 'https://arsynth.alri.dev';
 
   if (!config.roles) {
     config.roles = {

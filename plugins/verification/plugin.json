@@ -26,7 +26,7 @@
     "role_id": null,
     "log_channel": null,
     "internal_port": 3051,
-    "web_url": "https://arsynth.alrigroup.com",
+    "web_url": "https://arsynth.alri.dev",
     "active_check_interval_hours": 24,
     "enforce_chat_gatekeeper": true
   },

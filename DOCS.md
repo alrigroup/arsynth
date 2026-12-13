@@ -767,7 +767,7 @@ The `formatMessage(template, member)` routine supports real-time interpolation:
 1. **Interactive Panel & Ephemeral Tokens**:
    - Deployment via `.verifysetup #canal @cargo [#logs]`.
    - Clicking the `synth_verify_start` button generates an HMAC cryptographic token with a 7-minute TTL containing `{ userId, guildId, timestamp, nonce }`.
-   - Responds with an ephemeral message that self-destructs in 7 minutes and a secure link to `https://arsynth.alrigroup.com/verify?session=<token>`.
+   - Responds with an ephemeral message that self-destructs in 7 minutes and a secure link to `https://arsynth.alri.dev/verify?session=<token>`.
 2. **Internal Webhook Receiver**:
    - Listens on the internal port (`127.0.0.1:3051`) at `/api/verify/complete`.
    - Requires strict signature authentication in the `X-ALRI-Signature` header via `crypto.timingSafeEqual`.
