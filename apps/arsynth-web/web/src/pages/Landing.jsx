@@ -336,13 +336,13 @@ export default function Landing({ onNavigate, onManageCookies }) {
           <div className="footer-brand">
             <div style={{ display: 'flex', alignItems: 'center', gap: '1rem', marginBottom: '1.25rem' }}>
               <picture>
-                <source media="(prefers-color-scheme: dark)" srcSet="https://cdn.alrigroup.com/ALRIDEV-SF-W.png" />
-                <source media="(prefers-color-scheme: light)" srcSet="https://cdn.alrigroup.com/ALRIDEV-SF-B.png" />
+                <source media="(prefers-color-scheme: dark)" srcSet="https://cdn.alrigroup.com/alridev_short-v-white.png" />
+                <source media="(prefers-color-scheme: light)" srcSet="https://cdn.alrigroup.com/alridev_short-v-black.png" />
                 <img
-                  src="https://cdn.alrigroup.com/ALRIDEV-SF-W.png"
+                  src="https://cdn.alrigroup.com/alridev_short-v-white.png"
                   alt="ALRI Development Logo"
                   style={{
-                    height: '52px',
+                    height: '64px',
                     width: 'auto',
                     objectFit: 'contain',
                     filter: 'drop-shadow(0 4px 14px rgba(0, 0, 0, 0.6))'
