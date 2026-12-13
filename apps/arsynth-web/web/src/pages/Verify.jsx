@@ -57,7 +57,10 @@ async function computeDeviceFingerprint() {
   }
 }
 
-export default function Verify() {
+import { LEGAL_UI_COPY } from '../legal/legalData.js';
+
+export default function Verify({ onNavigate, onManageCookies }) {
+  const legal = LEGAL_UI_COPY.en.footer;
   const [session, setSession] = useState('');
   const [status, setStatus] = useState('');
   const [errorMsg, setErrorMsg] = useState('');
@@ -289,6 +292,20 @@ export default function Verify() {
       <footer>
         <div className="footer-bottom" style={{ borderTop: 'none', padding: '1rem 0' }}>
           <span>© 2026 ALRI GROUP and its affiliates. All rights reserved.</span>
+          <div className="alri-footer-legal">
+            <button type="button" className="alri-footer-legal-btn" onClick={() => onNavigate?.('/legal/terms')}>
+              {legal.terms}
+            </button>
+            <button type="button" className="alri-footer-legal-btn" onClick={() => onNavigate?.('/legal/privacy')}>
+              {legal.privacy}
+            </button>
+            <button type="button" className="alri-footer-legal-btn" onClick={() => onNavigate?.('/legal/cookies')}>
+              {legal.cookies}
+            </button>
+            <button type="button" className="alri-footer-legal-btn" onClick={() => onManageCookies?.()}>
+              {legal.manage}
+            </button>
+          </div>
           <span className="font-mono">ARSYNTH GATEKEEPER</span>
         </div>
       </footer>

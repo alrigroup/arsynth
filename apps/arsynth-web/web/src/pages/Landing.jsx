@@ -9,7 +9,10 @@
 
 import React, { useRef } from 'react';
 
-export default function Landing() {
+import { LEGAL_UI_COPY } from '../legal/legalData.js';
+
+export default function Landing({ onNavigate, onManageCookies }) {
+  const legal = LEGAL_UI_COPY.en.footer;
   const videoRef = useRef(null);
 
   return (
@@ -422,6 +425,20 @@ export default function Landing() {
 
         <div className="footer-bottom">
           <span>© 2026 ALRI GROUP and its affiliates. All rights reserved.</span>
+          <div className="alri-footer-legal">
+            <button type="button" className="alri-footer-legal-btn" onClick={() => onNavigate?.('/legal/terms')}>
+              {legal.terms}
+            </button>
+            <button type="button" className="alri-footer-legal-btn" onClick={() => onNavigate?.('/legal/privacy')}>
+              {legal.privacy}
+            </button>
+            <button type="button" className="alri-footer-legal-btn" onClick={() => onNavigate?.('/legal/cookies')}>
+              {legal.cookies}
+            </button>
+            <button type="button" className="alri-footer-legal-btn" onClick={() => onManageCookies?.()}>
+              {legal.manage}
+            </button>
+          </div>
           <span className="font-mono">ARSYNTH RUNTIME v0.3.00</span>
         </div>
       </footer>
