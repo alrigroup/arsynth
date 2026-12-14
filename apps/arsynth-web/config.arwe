@@ -25,4 +25,5 @@ obfuscate=yes
 source=web/dist/
 entry=404.html
 route=/404
+compile.lang=html
 obfuscate=no
